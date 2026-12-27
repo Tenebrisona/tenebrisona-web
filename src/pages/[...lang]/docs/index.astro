@@ -9,15 +9,34 @@ export const getStaticPaths = langPaths
 interface Props { lang: Lang }
 
 const { lang } = Astro.props
-const { meta, docsPage: t } = texts(lang)
+const { meta, nav, docsPage: t } = texts(lang)
 const list = await chapters(lang)
 ---
 
 <Layout lang={lang} title={meta.docs.title} description={meta.docs.description}>
   <div class="wrap">
     <header class="page-head"><h1>{t.title}</h1><p>{t.lead}</p></header>
-    <ol class="index section">
-      {list.map(({ slug, title, description }) => <li><a href={localPath(lang, `/docs/${slug}/`)}><strong>{title}</strong><span>{description}</span></a></li>)}
+    <search class="filter">
+      <label for="chapter-filter">{t.filter}</label>
+      <input type="search" id="chapter-filter" class="field" placeholder={t.filterHint} autocomplete="off" />
+      <p id="chapter-count" class="visually-hidden" role="status" data-text={t.filterCount}></p>
+    </search>
+    <ol class="index section" id="chapter-list">
+      {list.map(({ slug, title, description, keywords }) => <li data-text={[title, description, ...keywords].join(' ')}><a href={localPath(lang, `/docs/${slug}/`)}><strong>{title}</strong><span>{description}</span></a></li>)}
     </ol>
+    <p id="chapter-none" class="section" hidden>{t.filterEmpty} <a href={localPath(lang, '/community/')}>{nav.community}</a></p>
   </div>
 </Layout>
+<script>
+  import { matches } from '../../../lib/filter'
+
+  const field = document.querySelector<HTMLInputElement>('#chapter-filter')!
+  const count = document.getElementById('chapter-count')!
+  const chapters = [...document.querySelectorAll<HTMLElement>('#chapter-list > li')]
+  field.addEventListener('input', () => {
+    for (const chapter of chapters) chapter.hidden = !matches(chapter.dataset.text!, field.value)
+    const found = chapters.filter(({ hidden }) => !hidden).length
+    document.getElementById('chapter-none')!.hidden = found > 0
+    count.textContent = count.dataset.text!.replace('{count}', String(found))
+  })
+</script>

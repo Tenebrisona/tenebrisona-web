@@ -1,17 +1,10 @@
+import { rehypeHeadingIds } from '@astrojs/markdown-remark'
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import { defineConfig } from 'astro/config'
 import { cspHashes } from './scripts/csp-hashes.mjs'
-
-/** A long line of code scrolls, so the keyboard must reach it. */
-const focusableCode = () => (tree) => {
-  const visit = (node) => {
-    if (node.tagName === 'pre') node.properties.tabIndex = 0
-    node.children?.forEach(visit)
-  }
-  visit(tree)
-}
+import { rehypeManual } from './scripts/rehype-manual.mjs'
 
 export default defineConfig({
   site: 'https://tenebrisona.com',
@@ -26,6 +19,6 @@ export default defineConfig({
     }),
     cspHashes()
   ],
-  markdown: { syntaxHighlight: false, rehypePlugins: [focusableCode] },
+  markdown: { syntaxHighlight: false, rehypePlugins: [rehypeHeadingIds, rehypeManual] },
   devToolbar: { enabled: false }
 })
