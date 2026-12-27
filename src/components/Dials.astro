@@ -1,0 +1,14 @@
+---
+import '../styles/dials.css'
+import type { CustomVoiceData, VoiceParamId } from '../lib/voice-schema'
+import Dial from './Dial.astro'
+
+/** The plaque with the main knobs of a voice. */
+interface Props { voice: CustomVoiceData; labels: Partial<Record<VoiceParamId, string>>; label?: string }
+
+const { voice, labels, label } = Astro.props
+---
+
+<div class="dials" role={label ? 'group' : undefined} aria-label={label}>
+  {(Object.entries(labels) as [VoiceParamId, string][]).map(([id, text]) => <Dial id={id} value={voice[id]} label={text} />)}
+</div>
