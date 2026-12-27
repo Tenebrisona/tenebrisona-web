@@ -27,6 +27,14 @@ export const en = {
       title: 'Tenebrisona changelog',
       description: 'What changed in each version of Tenebrisona, for Keepers.'
     },
+    privacy: {
+      title: 'Privacy · Tenebrisona',
+      description: 'What the Tenebrisona app, this website and the Archivist bot on Discord do with your data, and how to ask for a removal.'
+    },
+    terms: {
+      title: 'Terms · Tenebrisona',
+      description: 'The terms of the Tenebrisona app, website, community and Discord bot: open license, shared creations and fan material.'
+    },
     notFound: { title: 'Page not found · Tenebrisona', description: 'This page does not exist.' }
   },
 
@@ -60,6 +68,9 @@ export const en = {
     siteSource: 'Code of this site',
     license: 'Apache License 2.0',
     rss: 'New versions by RSS',
+    discord: 'Discord server',
+    privacy: 'Privacy',
+    terms: 'Terms',
     creditsTitle: 'Credits',
     credits: 'Icons by {gameIcons} (CC BY 3.0) and {phosphor} (MIT). Letters: Aon Cari Celtic by Cari Buziak, IM Fell English and Source Sans 3 (OFL).',
     legalTitle: 'Fan material notice',
@@ -388,7 +399,8 @@ export const en = {
       question: { title: 'Ask a question', text: 'Setup, sound cards, rules. No question is too small.' },
       idea: { title: 'Suggest an idea', text: 'What did your last session need?' },
       show: { title: 'Show your table', text: 'Packs, voices and stories of who did not make it.' },
-      bug: { title: 'Report a problem', text: 'With a guided form, in English or Portuguese.' }
+      bug: { title: 'Report a problem', text: 'With a guided form, in English or Portuguese.' },
+      discord: { title: 'Sit with us', text: 'Our Discord server, with voices, stories and playtests.' }
     },
     boardTitle: 'What the table asks for',
     ideasTitle: 'Most voted ideas',
@@ -417,6 +429,126 @@ export const en = {
     inDevelopment: 'In development, with no installer published',
     onGitHub: 'See on GitHub',
     fullHistory: 'All releases on GitHub'
+  },
+
+  legalPages: {
+    updated: 'Last changed on {date}',
+    onThisPage: 'On this page',
+    links: {
+      discussions: 'GitHub Discussions',
+      organization: 'the Tenebrisona organization on GitHub',
+      license: 'Apache License 2.0',
+      conduct: 'Code of Conduct',
+      policy: 'Fan Material Policy',
+      privacy: 'privacy policy',
+      discordPrivacy: 'Discord’s privacy policy',
+      discordTerms: 'Discord’s terms',
+      githubPrivacy: 'GitHub’s privacy statement',
+      cloudflarePrivacy: 'Cloudflare’s privacy policy'
+    }
+  },
+
+  privacyPage: {
+    title: 'Privacy',
+    lead: 'What stays with you, what leaves your computer, and what the Archivist writes down.',
+    sections: {
+      short: {
+        title: 'In short',
+        text: [
+          'Tenebrisona is a free project, made by volunteers. It has no accounts, no ads and no telemetry, and it does not sell data or build profiles of anyone.',
+          'There are three things with this name, and each treats data in its own way: the app, this website and the bot of our Discord server.'
+        ]
+      },
+      app: {
+        title: 'The desktop app',
+        text: [
+          'The app runs on the Keeper’s computer. Investigations, sheets, sounds and settings stay there, in a local database and in ordinary files. We have no server that receives them, and we cannot see them.',
+          'The internet comes in only for what you use. The search for covers sends words from the title of a sound to public image and music catalogs. Importing from a link contacts the site of that link. Your own Discord bot talks to Discord. Table Headphones and the Foundry VTT bridge work between the devices of your table.',
+          'Tokens that you paste, such as the one of your own Discord bot, stay on your computer, encrypted by the operating system. On a system that offers no such encryption, they stay in the local database without it.',
+          'To erase everything, remove the app and its data folder.'
+        ]
+      },
+      site: {
+        title: 'This website',
+        text: [
+          'tenebrisona.com is a set of static pages. It uses no tracking cookies, no ads and no visitor analytics. Your browser keeps two things for itself: the language you chose and, until you close the tab, a copy of public lists from GitHub.',
+          'The pages are delivered by Cloudflare, which handles your IP address to do so, under {cloudflarePrivacy}. Some pages ask GitHub for the latest release and the open ideas, and GitHub sees that request.',
+          'The comments of the community page are GitHub Discussions, shown by Giscus. To write one, you sign in with your GitHub account, and what you write is public there, under {githubPrivacy}.'
+        ]
+      },
+      bot: {
+        title: 'Tenebrisona Archivist, on Discord',
+        text: [
+          'When you use a command or a button, Discord sends the bot your user ID, your language and what you filled in. The bot uses this to answer, and keeps no history of commands or dice.',
+          'Outside our community server, that is all it does. It ignores, and does not keep, anything else that Discord tells it about the people, roles and channels of other servers.',
+          'In our server, it also gives the roles you choose, greets new posts in the forums, and records arrivals in a log channel, with the name and the ID of who came in. When a story receives five candles, the bot reads that message and posts an excerpt of up to 600 characters, with its author and a link, in the Sealed Archive. When the team approves a creation, the bot reads that post and its file, and announces it with the name of its author.',
+          'Its memory is one small file. It holds the IDs of messages already sealed and of creations already approved, and markers of what it has already told from GitHub. It holds no names and no text of messages.',
+          'We do not sell this data, make profiles from it or share it with anyone. The messages themselves are on Discord, under {discordPrivacy}.'
+        ]
+      },
+      rights: {
+        title: 'Ask for a removal',
+        text: [
+          'You can ask what the bot holds about you, or ask us to remove an ID, a log entry, an excerpt or an announcement. Deleting your original message does not delete the excerpt, so tell us about it.',
+          'Write to the team in our Discord server, or open a conversation in {discussions}. Discussions are public: say only what you need, and leave out personal data. The people behind the project are in {organization}.'
+        ]
+      },
+      changes: {
+        title: 'When this page changes',
+        text: ['The date at the top changes with it, and every earlier version stays in the public history of this site on GitHub.']
+      }
+    }
+  },
+
+  termsPage: {
+    title: 'Terms',
+    lead: 'What you can expect from Tenebrisona, and what the table expects from you.',
+    sections: {
+      about: {
+        title: 'What these terms cover',
+        text: ['The Tenebrisona app, this website, the community spaces of the project and the Tenebrisona Archivist bot on Discord. By using one of them, you agree with what is here. If you do not agree, do not use it.']
+      },
+      software: {
+        title: 'The software',
+        text: [
+          'The code is free and open, under the {license}. You can use it, study it, change it and share it, as the license says. If this page and the license ever disagree about the code, the license wins.',
+          'It is offered as is, without warranties of any kind. Volunteers make it, and it can fail in the middle of a session. Keep a copy of what matters to you. To the extent the law allows, the project does not answer for damage that comes from its use.'
+        ]
+      },
+      bot: {
+        title: 'The Archivist on Discord',
+        text: [
+          'The bot rolls dice, suggests voices and helps you find your way in the app. It is free, and it can stop, change or lose a command without notice.',
+          'Do not use it to disturb other people, to try to break it, or to get around the rules of a server. We can block its use in those cases. {discordTerms} also apply to everything that happens there.',
+          'What the bot does with your data is in the {privacy}.'
+        ]
+      },
+      community: {
+        title: 'Around the table',
+        text: [
+          'Horror stays in the fiction. Treat people with respect: harassment, hate and spam have no place here, and the team can remove messages and people. The {conduct} applies in every space of the project.'
+        ]
+      },
+      creations: {
+        title: 'Packs and voices that you share',
+        text: [
+          'Share only what you made, or what you may share, under CC0 or CC BY 4.0. Say which license it is, and give the author and the source of each audio file.',
+          'Do not send audio from films, games or commercial albums, pirated material, or text from the rulebooks. We remove what breaks this rule.',
+          'What you make is still yours. The license you choose is what lets other tables use it. If something of yours was published here without permission, tell us in {discussions}, and we will take it down.'
+        ]
+      },
+      chaosium: {
+        title: 'Call of Cthulhu and Chaosium',
+        text: [
+          'Tenebrisona is fan material. Call of Cthulhu is a trademark of Chaosium Inc., and we use it under their {policy}. Chaosium does not publish, endorse or specifically approve this project.',
+          'The project charges for nothing and does not replace the books. To play, you need the rules of the game, which are sold by Chaosium.'
+        ]
+      },
+      changes: {
+        title: 'When these terms change',
+        text: ['The date at the top changes with them, and every earlier version stays in the public history of this site on GitHub. Questions are welcome in {discussions}.']
+      }
+    }
   },
 
   notFound: {

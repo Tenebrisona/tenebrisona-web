@@ -51,3 +51,12 @@ describe('routes', () => {
     expect(localPath('pt-br', '/')).toBe('/pt-br/')
   })
 })
+
+describe('privacy and terms', () => {
+  it('has every link that the texts ask for, and a page for each', () => {
+    const { legalPages, privacyPage, termsPage } = en
+    const wanted = [...flatten({ privacyPage, termsPage }).values()].flatMap(placeholders).map((name) => name.slice(1, -1))
+    expect([...new Set(wanted)].sort()).toEqual(Object.keys(legalPages.links).sort())
+    expect(readdirSync('src/pages/[...lang]')).toEqual(expect.arrayContaining(['privacy.astro', 'terms.astro']))
+  })
+})

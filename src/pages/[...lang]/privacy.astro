@@ -1,0 +1,10 @@
+---
+import LegalPage from '../../components/LegalPage.astro'
+import { langPaths } from '../../i18n'
+import type { Lang } from '../../i18n'
+
+export const getStaticPaths = langPaths
+interface Props { lang: Lang }
+---
+
+<LegalPage lang={Astro.props.lang} page="privacy" updated="2026-12-27" />

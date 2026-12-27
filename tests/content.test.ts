@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { DISCORD_URL } from '../src/config/site'
 import { parseChangelog } from '../src/lib/changelog'
 import { readBoard } from '../src/lib/issues'
 import { voiceFileProblems } from '../src/lib/voice-file'
@@ -55,6 +56,13 @@ describe('board', () => {
     expect(board.helpWanted.map(({ number }) => number)).toEqual([2, 4])
   })
   it('is empty when the API fails', () => expect(readBoard({ message: 'limit' })).toEqual({ ideas: [], helpWanted: [] }))
+})
+
+describe('invitation to Discord', () => {
+  it('is the same in the pages and in the address that the app opens', () => {
+    expect(DISCORD_URL).toMatch(/^https:\/\/discord\.gg\/\w+$/)
+    expect(read('public/_redirects').trim().split(/\r?\n/)).toEqual([`/discord ${DISCORD_URL} 302`, `/discord/ ${DISCORD_URL} 302`])
+  })
 })
 
 describe('headers', () => {

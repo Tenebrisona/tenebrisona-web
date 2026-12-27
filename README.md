@@ -45,6 +45,8 @@ After the first deploy, add `tenebrisona.com` in the project, in **Custom domain
 
 The same workflow looks for a new release of the app every 15 minutes, and publishes again when it finds one. It needs no token. GitHub can delay it, and turns it off after 60 days without activity in the repository: the **Actions** tab turns it on again. The download button does not wait for it, because it asks GitHub in the browser.
 
+**Discord.** The invitation is in `src/config/site.ts` and in `public/_redirects`, and never expires. `tenebrisona.com/discord` leads to it, and it is the address that the app opens. Once a week, `.github/workflows/invite.yml` checks that it still works, and fails if somebody deleted it.
+
 **Comments.** Install the [giscus app](https://github.com/apps/giscus) in `tenebrisona-app` and run the deploy again. The ids are already in `src/config/site.ts`, and the build notices the installation.
 
 ## License

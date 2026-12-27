@@ -1,0 +1,53 @@
+---
+import '../styles/pages.css'
+import { CODE_OF_CONDUCT_URL, DISCUSSIONS_URL, FAN_POLICY_URL, LICENSE_URL, ORG_URL } from '../config/site'
+import { HTML_LANG, fill, localPath, texts } from '../i18n'
+import type { Lang } from '../i18n'
+import Layout from '../layouts/Layout.astro'
+import Rich from './Rich.astro'
+
+/** The privacy policy and the terms: two pages of the same archive. */
+interface Props {
+  lang: Lang
+  page: 'privacy' | 'terms'
+  /** The day of the last change of the text, as `2026-12-27`. */
+  updated: string
+}
+
+const { lang, page, updated } = Astro.props
+const { meta, legalPages, privacyPage, termsPage } = texts(lang)
+const { title, lead, sections } = page === 'privacy' ? privacyPage : termsPage
+const date = new Intl.DateTimeFormat(HTML_LANG[lang], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(updated))
+const names = legalPages.links
+const links: Record<string, [string, string]> = {
+  discussions: [DISCUSSIONS_URL, names.discussions],
+  organization: [ORG_URL, names.organization],
+  license: [LICENSE_URL, names.license],
+  conduct: [CODE_OF_CONDUCT_URL.replace(/\.md$/, lang === 'en' ? '.md' : '.pt-BR.md'), names.conduct],
+  policy: [FAN_POLICY_URL, names.policy],
+  privacy: [localPath(lang, '/privacy/'), names.privacy],
+  discordPrivacy: ['https://discord.com/privacy', names.discordPrivacy],
+  discordTerms: ['https://discord.com/terms', names.discordTerms],
+  githubPrivacy: ['https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement', names.githubPrivacy],
+  cloudflarePrivacy: ['https://www.cloudflare.com/privacypolicy/', names.cloudflarePrivacy]
+}
+const entries = Object.entries(sections)
+---
+
+<Layout lang={lang} title={meta[page].title} description={meta[page].description}>
+  <div class="wrap">
+    <header class="page-head"><h1>{title}</h1><p>{lead}</p></header>
+    <nav class="sections" aria-label={legalPages.onThisPage}>
+      <p class="quiet">{fill(legalPages.updated, { date })}</p>
+      <ul>{entries.map(([id, section]) => <li><a href={`#${id}`}>{section.title}</a></li>)}</ul>
+    </nav>
+    <div class="prose">
+      {entries.map(([id, section]) => (
+        <>
+          <h2 id={id}>{section.title}</h2>
+          {section.text.map((text) => <p><Rich text={text} links={links} /></p>)}
+        </>
+      ))}
+    </div>
+  </div>
+</Layout>
