@@ -2,8 +2,9 @@
 import '../../../styles/pages.css'
 import { render } from 'astro:content'
 import { WEB_URL } from '../../../config/site'
-import { langPaths, localPath, texts } from '../../../i18n'
+import { fill, langPaths, localPath, texts } from '../../../i18n'
 import type { Lang } from '../../../i18n'
+import { PiCaretRightBold } from 'react-icons/pi'
 import Layout from '../../../layouts/Layout.astro'
 import { chapters } from '../../../lib/chapters'
 
@@ -19,24 +20,38 @@ const { docsPage: t } = texts(lang)
 const list = await chapters(lang)
 const at = list.findIndex((chapter) => chapter.slug === slug)
 const { title, description, entry } = list[at]
-const { Content } = await render(entry)
+const { Content, headings } = await render(entry)
+const sections = headings.filter(({ depth }) => depth === 2)
 const sides = [{ chapter: list[at - 1], label: t.previous }, { chapter: list[at + 1], label: t.next }]
 ---
 
 <Layout lang={lang} title={`${title} · Tenebrisona`} description={description}>
   <div class="wrap manual section">
+    <details class="chapters-fold">
+      <summary><PiCaretRightBold aria-hidden="true" />{fill(t.position, { at: at + 1, total: list.length })}</summary>
+      <nav class="chapters" aria-label={t.navLabel}><ol>{list.map((chapter) => <li><a href={localPath(lang, `/docs/${chapter.slug}/`)} aria-current={chapter.slug === slug ? 'page' : undefined}>{chapter.title}</a></li>)}</ol></nav>
+    </details>
     <article class="chapter plaque">
       <h1>{title}</h1>
       <p class="lede">{description}</p>
+      {sections.length > 1 && (
+        <nav class="sections" aria-labelledby="sections-title">
+          <h2 id="sections-title">{t.onThisPage}</h2>
+          <ul>{sections.map(({ slug: id, text }) => <li><a href={`#${id}`}>{text}</a></li>)}</ul>
+        </nav>
+      )}
       <div class="prose"><Content /></div>
       <a class="edit" href={`${WEB_URL}/edit/main/src/content/docs/${lang}/${slug}.mdx`}>{t.edit}</a>
       <nav class="chapter-foot" aria-label={`${t.previous}, ${t.next}`}>
         {sides.map(({ chapter, label }) => chapter ? <a class="button" href={localPath(lang, `/docs/${chapter.slug}/`)}><small>{label}</small>{chapter.title}</a> : <span></span>)}
       </nav>
     </article>
-    <nav class="chapters" aria-label={t.navLabel}>
+    <nav class="chapters is-side" aria-label={t.navLabel}>
       <h2><a href={localPath(lang, '/docs/')} style="padding-left: 0; font-size: inherit">{t.title}</a></h2>
       <ol>{list.map((chapter) => <li><a href={localPath(lang, `/docs/${chapter.slug}/`)} aria-current={chapter.slug === slug ? 'page' : undefined}>{chapter.title}</a></li>)}</ol>
     </nav>
   </div>
 </Layout>
+<script>
+  import '../../../scripts/copy-code'
+</script>

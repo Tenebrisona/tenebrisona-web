@@ -9,11 +9,12 @@ interface Props { lang: Lang }
 const { lang } = Astro.props
 const { nav } = texts(lang)
 const path = withoutLang(Astro.url.pathname).replace(/^\/404(\.html)?\/$/, '/')
+const isHome = path === '/' && !Astro.url.pathname.includes('/404')
 const links = [['/download/', nav.download], ['/packs/', nav.packs], ['/docs/', nav.docs], ['/community/', nav.community], ['/changelog/', nav.changelog]]
 const languages = [{ id: 'en', short: 'EN', name: nav.english }, { id: 'pt-br', short: 'PT-BR', name: nav.portuguese }] as const
 ---
 
-<header class="site-header">
+<header class:list={['site-header', { 'is-home': isHome }]}>
   <div class="wrap">
     <a class="brand" href={localPath(lang)} aria-label={nav.home}>
       <img src="/emblem.webp" alt="" width="256" height="256" />
@@ -21,7 +22,7 @@ const languages = [{ id: 'en', short: 'EN', name: nav.english }, { id: 'pt-br', 
     </a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label={nav.menu}><PiListBold /></button>
     <nav class="site-nav" id="site-nav" aria-label={nav.label}>
-      {links.map(([href, label]) => <a href={localPath(lang, href)} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+      {links.map(([href, label]) => <a class:list={{ 'nav-download': href === '/download/' }} href={localPath(lang, href)} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
       <a class="icon-link" href={APP_URL} aria-label={nav.github} title={nav.github}><PiGithubLogoFill /></a>
     </nav>
     <nav class="languages" aria-label={nav.language}>

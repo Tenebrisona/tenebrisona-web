@@ -1,7 +1,8 @@
 ---
 import '../../styles/pages.css'
+import Code from '../../components/Code.astro'
 import Rich from '../../components/Rich.astro'
-import { APP_URL, FOUNDRY_MODULE_URL } from '../../config/site'
+import { APP_URL, FOUNDRY_MODULE_URL, RELEASES_URL } from '../../config/site'
 import { HTML_LANG, langPaths, localPath, texts } from '../../i18n'
 import type { Lang } from '../../i18n'
 import PackageTable from '../../islands/PackageTable'
@@ -12,7 +13,7 @@ export const getStaticPaths = langPaths
 interface Props { lang: Lang }
 
 const { lang } = Astro.props
-const { meta, downloadPage: t, download } = texts(lang)
+const { meta, downloadPage: t, download, copy } = texts(lang)
 const { release } = await githubSnapshot()
 const checkHash = 'Get-FileHash .\\Tenebrisona.Setup.*.exe -Algorithm SHA256'
 const runAppImage = 'sha256sum Tenebrisona-*.AppImage\nchmod +x Tenebrisona-*.AppImage\n./Tenebrisona-*.AppImage'
@@ -24,15 +25,15 @@ const forEachSystem = 'npm run dist:win\nnpm run dist:linux\nnpm run dist:mac'
   <div class="wrap">
     <header class="page-head"><h1>{t.title}</h1><p>{t.lead}</p></header>
 
-    <div class="section" id="packages"><PackageTable client:load texts={t} initial={release} locale={HTML_LANG[lang]} /></div>
+    <div class="section" id="packages"><PackageTable client:load texts={t} copy={copy} initial={release} locale={HTML_LANG[lang]} releasesUrl={RELEASES_URL} fromSource={fromSource} /></div>
 
     <section class="section" id="source">
       <h2>{t.sourceTitle}</h2>
       <div class="measure">
         <p><Rich text={t.sourceLead} links={{ git: ['https://git-scm.com', 'Git'], node: ['https://nodejs.org', 'Node.js'] }} /></p>
-        <pre class="code" tabindex="0">{fromSource}</pre>
+        <Code lang={lang} code={fromSource} />
         <p>{t.sourceNote}</p>
-        <pre class="code" tabindex="0">{forEachSystem}</pre>
+        <Code lang={lang} code={forEachSystem} />
       </div>
     </section>
 
@@ -42,12 +43,12 @@ const forEachSystem = 'npm run dist:win\nnpm run dist:linux\nnpm run dist:mac'
         <div>
           <h3>{t.install.windows.title}</h3>
           <ol class="steps">{t.install.windows.steps.map((step) => <li>{step}</li>)}</ol>
-          <pre class="code" tabindex="0">{checkHash}</pre>
+          <Code lang={lang} code={checkHash} />
         </div>
         <div>
           <h3>{t.install.linux.title}</h3>
           <ol class="steps">{t.install.linux.steps.map((step) => <li>{step}</li>)}</ol>
-          <pre class="code" tabindex="0">{runAppImage}</pre>
+          <Code lang={lang} code={runAppImage} />
         </div>
       </div>
     </section>

@@ -5,6 +5,6 @@ import type { Lang } from '../i18n'
 export async function chapters(lang: Lang) {
   const entries = await getCollection('docs', ({ id }) => id.startsWith(`${lang}/`))
   return entries
-    .map((entry) => ({ slug: entry.id.slice(lang.length + 1), title: entry.data.title, description: entry.data.description, entry }))
+    .map((entry) => ({ slug: entry.id.slice(lang.length + 1), title: entry.data.title, description: entry.data.description, keywords: entry.data.keywords, entry }))
     .sort((a, b) => a.entry.data.order - b.entry.data.order)
 }

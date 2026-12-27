@@ -12,7 +12,7 @@ for (const { name, width, height, scale, quality } of STILLS) {
   await page.goto(DEV)
   await page.waitForSelector('.cosmic-eye.is-awake', { timeout: 60_000 })
   await page.addStyleTag({ content: `
-    .hero-text, .site-header, .film, .suggestion, .after-hero { display: none !important }
+    .hero-text, .site-header, .film, .suggestion { display: none !important }
     .hero { height: ${height}px !important; min-height: 0 !important; margin: 0 !important }` })
   await page.waitForTimeout(5000)
   const picture = await page.screenshot({ clip: { x: 0, y: 0, width, height } })

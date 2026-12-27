@@ -1,0 +1,18 @@
+---
+import type { Lang } from '../i18n'
+import { texts } from '../i18n'
+
+/** Commands to copy. The blocks of the manual get the same markup from scripts/rehype-manual.mjs. */
+interface Props { lang: Lang; code: string }
+
+const { lang, code } = Astro.props
+const { copy } = texts(lang)
+---
+
+<div class="code-block">
+  <button type="button" class="code-copy" data-done={copy.copied}><span aria-live="polite">{copy.copy}</span></button>
+  <pre class="code" tabindex="0">{code}</pre>
+</div>
+<script>
+  import '../scripts/copy-code'
+</script>

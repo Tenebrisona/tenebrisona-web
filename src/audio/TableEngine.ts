@@ -46,8 +46,8 @@ interface Chase {
  *   drone, heart, chase, whispers ────────────────────┴ gate → master → limiter → analyser → out
  *   stings and residual hum ────────────────────────────────────┘
  *
- * There is one AudioContext, made by the click that lights the lantern. Every change of
- * gain is a ramp, so nothing clicks.
+ * The AudioContext belongs to the page (page-audio.ts). Every change of gain is a ramp, so
+ * nothing clicks.
  */
 export class TableEngine {
   readonly analyser: AnalyserNode
@@ -60,6 +60,9 @@ export class TableEngine {
   private readonly duck: GainNode
   private readonly gate: GainNode
   private readonly master: GainNode
+  private readonly swing: OscillatorNode
+  private volume = 1
+  private isMuted = false
 
   private bed: { kind: Bed; handles: SoundHandle[]; level: GainNode } | null = null
   private threshold: SanityThreshold = 'normal'
@@ -77,9 +80,9 @@ export class TableEngine {
     this.filter = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: SANITY_SOUNDS.normal.cutoff })
     const wow = new DelayNode(ctx, { delayTime: 0.03 })
     this.wowDepth = new GainNode(ctx, { gain: 0 })
-    const swing = new OscillatorNode(ctx, { frequency: WOW_HZ })
-    swing.connect(this.wowDepth).connect(wow.delayTime)
-    swing.start()
+    this.swing = new OscillatorNode(ctx, { frequency: WOW_HZ })
+    this.swing.connect(this.wowDepth).connect(wow.delayTime)
+    this.swing.start()
     this.skips = new RecordSkips(ctx)
 
     const delay = new DelayNode(ctx, { delayTime: ECHO_DELAY })
@@ -224,10 +227,17 @@ export class TableEngine {
   }
 
   setMuted(isMuted: boolean): void {
-    this.ramp(this.master.gain, isMuted ? 0 : MASTER, 0.12)
+    this.isMuted = isMuted
+    this.ramp(this.master.gain, this.masterLevel(), 0.12)
   }
 
-  /** Everything ends, and the context closes once the last sound has faded. */
+  /** From 0 to 1, as the slider shows it. */
+  setVolume(volume: number): void {
+    this.volume = volume
+    this.ramp(this.master.gain, this.masterLevel(), 0.05)
+  }
+
+  /** Everything fades out and lets go of its nodes. The context stays, for whoever plays next. */
   async destroy(): Promise<void> {
     this.clearTimers()
     this.ramp(this.master.gain, 0, 0.25)
@@ -235,7 +245,15 @@ export class TableEngine {
     this.skips.stop()
     const sounds = [...(this.bed?.handles ?? []), this.whispers, this.omen, this.encounter, this.hum, this.heart, this.chase?.pulse, this.chase?.pursuer]
     for (const sound of sounds) sound?.stop(0)
-    await this.ctx.close()
+    this.chase?.orbit.stop()
+    this.swing.stop()
+    this.master.disconnect()
+    this.analyser.disconnect()
+  }
+
+  /** The ear hears levels in ratios: the square makes half of the slider sound like half. */
+  private masterLevel(): number {
+    return this.isMuted ? 0 : MASTER * this.volume ** 2
   }
 
   private startChase(pace: number): Chase {

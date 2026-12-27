@@ -1,0 +1,21 @@
+---
+import { PiCaretRightBold } from 'react-icons/pi'
+import type { Lang } from '../i18n'
+import { texts } from '../i18n'
+
+interface Props { lang: Lang }
+
+const { faq } = texts(Astro.props.lang).home
+---
+
+<section class="faq wrap" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">{faq.title}</h2>
+  <div class="faq-list">
+    {faq.items.map(({ question, answer }) => (
+      <details>
+        <summary><PiCaretRightBold aria-hidden="true" /><h3>{question}</h3></summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>

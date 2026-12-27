@@ -23,7 +23,7 @@ const packs = defineCollection({
 
 const docs = defineCollection({
   loader: glob({ pattern: '{en,pt-br}/*.mdx', base: './src/content/docs' }),
-  schema: z.object({ title: z.string(), description: z.string(), order: z.number() })
+  schema: z.object({ title: z.string(), description: z.string(), order: z.number(), keywords: z.array(z.string()) })
 })
 
 const CHANGELOGS = { en: 'CHANGELOG.md', 'pt-br': 'CHANGELOG.pt-BR.md' }

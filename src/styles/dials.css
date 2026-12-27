@@ -2,3 +2,14 @@
 .dial { display: grid; justify-items: center; color: var(--color-bone-dim); font-size: var(--text-s); line-height: 1.3; text-align: center; }
 .dial svg { width: 3.75rem; height: 3.75rem; }
 .dial b { color: var(--color-bone-bright); font-size: var(--text-m); font-weight: 600; }
+
+/* A prévia: ouvir, e trocar entre a voz limpa e a transformada no meio da frase */
+.voice-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+.voice-preview .hear { min-width: 8.5rem; border-color: var(--color-brass); }
+.voice-preview .sides { display: flex; }
+.voice-preview .sides .key { padding-inline: 0.8rem; }
+.voice-preview .sides .key:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.voice-preview .sides .key:last-child { margin-left: -1px; border-radius: 0 var(--radius) var(--radius) 0; }
+.voice-preview .sides .key[aria-pressed='true'] { z-index: 1; }
+.voice-preview > p { flex-basis: 100%; color: var(--danger-text); font-size: var(--text-m); }
+@media (max-width: 26rem) { .voice-preview > *, .voice-preview .sides .key { flex: 1 1 auto; } }

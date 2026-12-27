@@ -5,16 +5,20 @@ import '../../styles/console.css'
 import { readFile } from 'node:fs/promises'
 import { getEntry } from 'astro:content'
 import Dials from '../../components/Dials.astro'
+import Faq from '../../components/Faq.astro'
+import Lightbox from '../../components/Lightbox.astro'
 import Shot from '../../components/Shot.astro'
 import { GiBrokenSkull, GiPortal, GiMusicalScore, GiMicrophone, GiRun, GiSpellBook } from 'react-icons/gi'
-import { PiCaretRightBold, PiWaveformFill } from 'react-icons/pi'
+import { PiWaveformFill } from 'react-icons/pi'
 import Seal from '../../components/Seal'
-import { APP_URL, LICENSE_URL, RELEASES_URL, SITE } from '../../config/site'
+import { APP_URL, LICENSE_URL, OG_IMAGE, RELEASES_URL, SITE } from '../../config/site'
 import { HTML_LANG, fill, langPaths, localPath, texts } from '../../i18n'
 import type { Lang } from '../../i18n'
 import AudioConsole from '../../islands/AudioConsole'
 import CosmicEye from '../../islands/CosmicEye'
 import DownloadButton from '../../islands/DownloadButton'
+import VoicePreview from '../../islands/VoicePreview'
+import { voiceParams } from '../../audio/voice/voice-chain'
 import Layout from '../../layouts/Layout.astro'
 import { githubSnapshot } from '../../lib/github-build'
 import type { VoiceFile } from '../../lib/voice-file'
@@ -24,7 +28,7 @@ interface Props { lang: Lang }
 
 const { lang } = Astro.props
 const t = texts(lang)
-const { hero, console: table, pillars, closing } = t.home
+const { hero, console: table, pillars, faq, closing } = t.home
 const { release, stars } = await githubSnapshot()
 
 /** The voice whose knobs illustrate the Voice Creator. */
@@ -42,30 +46,42 @@ const spreads: { id: PillarId; layout: string; icon: typeof GiRun; sizes: string
   { id: 'foundry', layout: 'is-right', icon: GiPortal, sizes: '(min-width: 56rem) 40rem, 92vw', href: '/docs/foundry-vtt/' }
 ]
 
-const schema = {
-  '@context': 'https://schema.org',
+const badges = [
+  { text: hero.badges.sanity, icon: GiBrokenSkull },
+  { text: hero.badges.scenes, icon: GiMusicalScore },
+  { text: hero.badges.voice, icon: GiMicrophone },
+  { text: hero.badges.bridge, icon: GiPortal }
+]
+
+const app = {
   '@type': 'SoftwareApplication',
   name: 'Tenebrisona',
   description: t.meta.home.description,
   url: SITE + localPath(lang),
-  image: `${SITE}/og-image.png`,
+  image: SITE + OG_IMAGE[lang],
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Windows 11, Linux',
   inLanguage: ['en', 'pt-BR'],
   isAccessibleForFree: true,
   license: LICENSE_URL,
-  downloadUrl: `${SITE}/download/`,
+  downloadUrl: `${SITE}${localPath(lang, '/download/')}`,
   sameAs: APP_URL,
   ...(release.latest && { softwareVersion: release.latest.version }),
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
 }
+const questions = {
+  '@type': 'FAQPage',
+  inLanguage: HTML_LANG[lang],
+  mainEntity: faq.items.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } }))
+}
+const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
 ---
 
 <Layout lang={lang} title={t.meta.home.title} description={t.meta.home.description} schema={schema}>
   <Fragment slot="head">
     <link rel="preload" as="image" href="/eye-wide.webp" type="image/webp" media="(min-width: 40.01rem)" fetchpriority="high" />
     <link rel="preload" as="image" href="/eye-tall.webp" type="image/webp" media="(max-width: 40rem)" fetchpriority="high" />
-    <link rel="preload" href="/fonts/AONCC___.TTF" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/aon-cari-celtic.woff2" as="font" type="font/woff2" crossorigin />
   </Fragment>
 
   <section class="hero">
@@ -79,7 +95,9 @@ const schema = {
     </div>
     <div class="hero-text">
       <h1>TENEBRISONA</h1>
+      <p class="kicker">{hero.kicker}</p>
       <p class="hero-subtitle">{hero.subtitle.split(/(?<=\.) /).map((sentence, i) => <>{i > 0 && <br />}{sentence}</>)}</p>
+      <ul class="hero-badges" aria-label={hero.badgesLabel}>{badges.map(({ text, icon: Icon }) => <li><Icon aria-hidden="true" />{text}</li>)}</ul>
       <div class="hero-actions">
         <DownloadButton
           client:idle texts={t.download} initial={release} stars={stars} locale={HTML_LANG[lang]}
@@ -89,15 +107,6 @@ const schema = {
       </div>
     </div>
   </section>
-
-  {release.latest && (
-    <div class="wrap after-hero">
-      <details class="smartscreen">
-        <summary><PiCaretRightBold />{t.download.smartScreenTitle}</summary>
-        <div>{t.download.smartScreen.map((text) => <p>{text}</p>)}</div>
-      </details>
-    </div>
-  )}
 
   <section class="table-section" id="table" aria-labelledby="table-title">
     <div class="wrap">
@@ -127,13 +136,15 @@ const schema = {
           </div>
           <figure>
             {id === 'voice'
-              ? <><Dials voice={voice} labels={t.packsPage.dials} label={fill(pillar.alt, { name: voiceName })} /><figcaption>{voiceName}</figcaption></>
+              ? <><Dials voice={voice} labels={t.packsPage.dials} label={fill(pillar.alt, { name: voiceName })} /><figcaption>{voiceName}</figcaption><VoicePreview client:visible texts={t.voicePreview} name={voiceName} params={voiceParams(voice)} /></>
               : <Shot lang={lang} name={id} alt={pillar.alt} sizes={sizes} />}
           </figure>
         </article>
       )
     })}
   </section>
+
+  <Faq lang={lang} />
 
   <section class="closing wrap">
     <img class="closing-eye" src="/eye-wide.webp" alt="" width="1920" height="1080" loading="lazy" />
@@ -144,4 +155,5 @@ const schema = {
       <a class="button" href={localPath(lang, '/docs/')}>{closing.manual}</a>
     </div>
   </section>
+  <Lightbox lang={lang} />
 </Layout>

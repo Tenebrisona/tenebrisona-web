@@ -7,6 +7,9 @@ import {
 } from 'react-icons/pi'
 import type { ChaseDistance } from '../audio/chase.types'
 import type { TableEngine } from '../audio/TableEngine'
+import { endTurn, hasTurn, takeTurn } from '../audio/page-audio'
+import type { Turn } from '../audio/page-audio'
+import { shortcutOf } from '../audio/shortcuts'
 import { SANITY_STOPS, chaseBpm, sanityThreshold } from '../audio/table-rules'
 import type { Bed, MythosLevel } from '../audio/table-rules'
 import Seal from '../components/Seal'
@@ -31,16 +34,18 @@ const START = { bed: 'waltz' as Bed, sanity: 75, mythos: 1 as MythosLevel, isVac
 const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key]))
 
-/** The mini-table. The click that lights the lantern makes the only AudioContext of the page. */
+/** The mini-table. The lantern takes the sound of the page, and gives it back when something else starts. */
 export default function AudioConsole({ texts }: { texts: Texts }) {
   const [light, setLight] = useState<Light>('off')
   const [problem, setProblem] = useState<Problem>(null)
   const [table, setTable] = useState(START)
   const [isMuted, setIsMuted] = useState(false)
+  const [volume, setVolume] = useState(100)
   const [heard, setHeard] = useState('')
   const [isInView, setIsInView] = useState(true)
   const [engine, setEngine] = useState<TableEngine | null>(null)
   const engineRef = useRef<TableEngine | null>(null)
+  const turnRef = useRef<Turn | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   const lightRef = useRef<HTMLButtonElement>(null)
 
@@ -53,8 +58,18 @@ export default function AudioConsole({ texts }: { texts: Texts }) {
     return () => {
       observer.disconnect()
       void engineRef.current?.destroy()
+      if (turnRef.current) endTurn(turnRef.current)
     }
   }, [])
+
+  const fadeOut = () => {
+    void engineRef.current?.destroy()
+    engineRef.current = null
+    setEngine(null)
+    setTable(START)
+    setHeard('')
+    setLight('off')
+  }
 
   const lightUp = async () => {
     if (!('AudioContext' in window) || !('StereoPannerNode' in window)) {
@@ -64,11 +79,15 @@ export default function AudioConsole({ texts }: { texts: Texts }) {
     setProblem(null)
     setLight('lighting')
     // Before any wait: only a click may start the sound
-    const ctx = new AudioContext({ latencyHint: 'interactive' })
+    const turn = { onLost: fadeOut }
+    turnRef.current = turn
+    const ctx = takeTurn(turn)
     try {
       await ctx.resume()
       const { TableEngine } = await import('../audio/TableEngine')
+      if (!hasTurn(turn)) return
       const next = new TableEngine(ctx)
+      next.setVolume(volume / 100)
       next.setBed(START.bed)
       engineRef.current = next
       setEngine(next)
@@ -77,25 +96,28 @@ export default function AudioConsole({ texts }: { texts: Texts }) {
       setHeard(texts.sanity.hear.normal)
       setLight('on')
     } catch {
-      void ctx.close()
+      if (!hasTurn(turn)) return
+      endTurn(turn)
       setProblem('failed')
       setLight('off')
     }
   }
 
   const putOut = () => {
-    void engineRef.current?.destroy()
-    engineRef.current = null
-    setEngine(null)
-    setTable(START)
-    setHeard('')
-    setLight('off')
+    fadeOut()
+    if (turnRef.current) endTurn(turnRef.current)
     requestAnimationFrame(() => lightRef.current?.focus({ preventScroll: true }))
   }
 
   const toggleMute = () => {
     engine?.setMuted(!isMuted)
     setIsMuted(!isMuted)
+  }
+
+  const changeVolume = (next: number) => {
+    engine?.setVolume(next / 100)
+    if (isMuted) toggleMute()
+    setVolume(next)
   }
 
   const leaveVacuum = () => engine?.setVacuum(false)
@@ -160,6 +182,47 @@ export default function AudioConsole({ texts }: { texts: Texts }) {
     setTable((now) => ({ ...now, chase: null }))
   }
 
+  // The keys of the app. The listener is always the one of the last render, which knows the table as it is
+  const onKey = useRef<(e: KeyboardEvent) => void>(() => {})
+  useEffect(() => {
+    onKey.current = (e) => {
+      const shortcut = shortcutOf(e)
+      if (!shortcut || document.querySelector('dialog[open]')) return
+      if (typeof shortcut === 'number') changeMythos(shortcut)
+      else if (shortcut === 'vacuum') toggleVacuum()
+      else if (shortcut === 'hold') togglePush()
+      else if (table.isHeld) endPush(shortcut)
+    }
+  })
+  useEffect(() => {
+    if (!isOn) return
+    const listen = (e: KeyboardEvent) => onKey.current(e)
+    addEventListener('keydown', listen)
+    return () => removeEventListener('keydown', listen)
+  }, [isOn])
+
+  const playing = table.isVacuum
+    ? texts.mythos.vacuum
+    : [
+        texts.sanity.stops[threshold],
+        fill(texts.mythos.level, { level: NUMERALS[table.mythos - 1] }),
+        table.isHeld && texts.push.holding,
+        table.chase !== null && `${texts.chase.title} ${table.chase}`
+      ].filter(Boolean).join(' · ')
+
+  const sound = (
+    <div className="volume">
+      <button type="button" className="key" aria-pressed={isMuted} disabled={!isOn} onClick={toggleMute}>
+        {isMuted ? <PiSpeakerSlashFill aria-hidden /> : <PiSpeakerHighFill aria-hidden />}
+        <span>{isMuted ? texts.unmute : texts.mute}</span>
+      </button>
+      <input
+        type="range" min={0} max={100} value={volume} disabled={!isOn} className="slider" aria-label={texts.volume} aria-valuetext={`${volume}%`}
+        style={{ '--fill': `${volume}%` } as React.CSSProperties} onChange={(e) => changeVolume(Number(e.target.value))}
+      />
+    </div>
+  )
+
   return (
     <div ref={rootRef} className="console" data-light={light} data-sanity={isOn ? threshold : 'normal'} data-vacuum={table.isVacuum || undefined}>
       <div className="console-top">
@@ -169,11 +232,8 @@ export default function AudioConsole({ texts }: { texts: Texts }) {
           <span className="console-heard-text">{isOn ? heard : texts.off}</span>
         </p>
         <div className="console-power">
-          <button type="button" className="key is-square" aria-pressed={isMuted} disabled={!isOn} onClick={toggleMute}>
-            {isMuted ? <PiSpeakerSlashFill aria-hidden /> : <PiSpeakerHighFill aria-hidden />}
-            <span>{isMuted ? texts.unmute : texts.mute}</span>
-          </button>
-          <button type="button" className="key is-square" disabled={!isOn} onClick={putOut}>
+          {sound}
+          <button type="button" className="key" disabled={!isOn} onClick={putOut}>
             <PiStopFill aria-hidden />
             <span>{texts.stop}</span>
           </button>
@@ -224,34 +284,37 @@ export default function AudioConsole({ texts }: { texts: Texts }) {
             {LEVELS.map((level, i) => (
               <label key={level} className="level" data-level={level}>
                 <input
-                  type="radio" name="table-mythos" checked={table.mythos === level && !table.isVacuum}
+                  type="radio" name="table-mythos" aria-keyshortcuts={'QWE'[i]} checked={table.mythos === level && !table.isVacuum}
                   onChange={() => changeMythos(level)} onClick={() => table.isVacuum && changeMythos(level)}
                 />
                 <span className="level-face">
                   <span className="numeral" aria-hidden="true">{NUMERALS[i]}</span>
                   <span><strong>{texts.mythos.levels[i]}</strong><small>{texts.mythos.details[i]}</small></span>
+                  <kbd aria-hidden="true">{'QWE'[i]}</kbd>
                 </span>
               </label>
             ))}
-            <button type="button" className="key vacuum" aria-pressed={table.isVacuum} onClick={toggleVacuum}>
+            <button type="button" className="key vacuum" aria-keyshortcuts="V" aria-pressed={table.isVacuum} onClick={toggleVacuum}>
               <PiSpeakerSlashFill aria-hidden />
               <span><strong>{texts.mythos.vacuum}</strong><small>{texts.mythos.vacuumDetail}</small></span>
+              <kbd aria-hidden="true">V</kbd>
             </button>
           </fieldset>
 
           <fieldset className="module module-push">
             <legend>{texts.push.title}</legend>
             <p className="module-lead">{texts.push.lead}</p>
-            <button type="button" className="key hold" aria-pressed={table.isHeld} onClick={togglePush}>
+            <button type="button" className="key hold" aria-keyshortcuts="R" aria-pressed={table.isHeld} onClick={togglePush}>
               <PiDiceFiveFill aria-hidden />
               <span>{table.isHeld ? texts.push.holding : texts.push.hold}</span>
+              <kbd aria-hidden="true">R</kbd>
             </button>
             <div className="pair">
-              <button type="button" className="key" disabled={!table.isHeld} onClick={() => endPush('success')}>
-                <PiArrowUpBold aria-hidden /><span>{texts.push.success}</span>
+              <button type="button" className="key" aria-keyshortcuts="S" disabled={!table.isHeld} onClick={() => endPush('success')}>
+                <PiArrowUpBold aria-hidden /><span>{texts.push.success}</span><kbd aria-hidden="true">S</kbd>
               </button>
-              <button type="button" className="key is-dire" disabled={!table.isHeld} onClick={() => endPush('fail')}>
-                <PiArrowDownBold aria-hidden /><span>{texts.push.fail}</span>
+              <button type="button" className="key is-dire" aria-keyshortcuts="F" disabled={!table.isHeld} onClick={() => endPush('fail')}>
+                <PiArrowDownBold aria-hidden /><span>{texts.push.fail}</span><kbd aria-hidden="true">F</kbd>
               </button>
             </div>
           </fieldset>
@@ -288,14 +351,12 @@ export default function AudioConsole({ texts }: { texts: Texts }) {
           </div>
         )}
       </div>
-      <p className="console-note">{texts.note}</p>
+      <p className="console-note">{texts.note} <span className="keys-hint">{texts.keysHint}</span></p>
 
       {isOn && !isInView && (
         <div className="console-floating" role="group" aria-label={texts.floating}>
-          <button type="button" className="key" aria-pressed={isMuted} onClick={toggleMute}>
-            {isMuted ? <PiSpeakerSlashFill aria-hidden /> : <PiSpeakerHighFill aria-hidden />}
-            <span>{isMuted ? texts.unmute : texts.mute}</span>
-          </button>
+          <p><span>{texts.playing}</span> <strong>{playing}</strong></p>
+          {sound}
           <button type="button" className="key" onClick={putOut}><PiStopFill aria-hidden /><span>{texts.stop}</span></button>
           <a className="key" href="#table">{texts.backToTable}</a>
         </div>
