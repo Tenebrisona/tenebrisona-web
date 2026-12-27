@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Tenebrisona, the app
+    url: https://github.com/Tenebrisona/tenebrisona-app/issues/new/choose
+    about: Problems and ideas about the desktop app. Problemas e ideias sobre o aplicativo.
+  - name: Send a voice or a sound pack
+    url: https://tenebrisona.com/packs/#submit
+    about: A guided form, with no need to know Git. Um formulário guiado, sem precisar de Git.
