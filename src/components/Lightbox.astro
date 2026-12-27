@@ -1,0 +1,34 @@
+---
+import '../styles/lightbox.css'
+import { PiXBold } from 'react-icons/pi'
+import type { Lang } from '../i18n'
+import { texts } from '../i18n'
+
+/** One dialog for every picture of the page. Each Shot opens it. */
+interface Props { lang: Lang }
+
+const { shot } = texts(Astro.props.lang)
+---
+
+<dialog class="lightbox" id="lightbox" aria-label={shot.view}>
+  <form method="dialog"><button type="submit" class="key" autofocus><PiXBold aria-hidden="true" /> {shot.close}</button></form>
+  <div class="lightbox-view" tabindex="0" role="group" aria-label={shot.view}><img alt="" /></div>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#lightbox')!
+  const picture = dialog.querySelector('img')!
+  document.addEventListener('click', (e) => {
+    const shot = (e.target as Element).closest<HTMLElement>('.shot')
+    if (!shot) return
+    picture.width = Number(shot.dataset.width)
+    picture.height = Number(shot.dataset.height)
+    picture.alt = shot.querySelector('img')!.alt
+    picture.src = shot.dataset.full!
+    dialog.showModal()
+  })
+  // The dialog covers only the picture, so a click on itself is a click on the veil
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close()
+  })
+  dialog.addEventListener('close', () => picture.removeAttribute('src'))
+</script>
