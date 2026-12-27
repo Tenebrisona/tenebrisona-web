@@ -1,0 +1,30 @@
+# The index is already LF; this keeps it that way on every machine
+* text=auto eol=lf
+
+# Windows interpreters expect CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.TTF binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.flac binary
+*.m4a binary
+*.aac binary
+*.opus binary
+*.pdf binary
+*.zip binary
+*.db binary
+*.sqlite binary
