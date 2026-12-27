@@ -254,7 +254,7 @@ export const ptBr: Dictionary = {
       items: [
         { question: 'Uso meus próprios arquivos MP3, WAV, FLAC ou OGG, ou preciso baixar pacotes?', answer: 'Os seus próprios arquivos. Traga MP3, WAV, FLAC, OGG, Opus, M4A, AAC ou WebM para a biblioteca, e os originais nunca mudam. Nenhum pacote é obrigatório: o app também sintetiza sussurros, drones, batimentos e outros efeitos, então ele toca até com a biblioteca vazia.' },
         { question: 'Consome muita RAM ou CPU junto com o Foundry VTT e o Discord?', answer: 'Ele foi feito para dividir o computador. Músicas e ambientes longos são lidos do disco em partes, em vez de abertos inteiros na memória, e só os efeitos curtos ficam carregados. Não publicamos uma medição de RAM ou CPU, porque isso depende da cena e do computador, então experimente com o seu Foundry e o seu Discord abertos antes da sessão.' },
-        { question: 'É 100% gratuito mesmo? Exige conta ou internet, ou coleta dados?', answer: 'Sim, é gratuito e de código aberto, sob a licença Apache 2.0, sem versão paga. Não há conta nem coleta de dados, e as suas campanhas ficam no seu computador. A internet só é necessária para o que depende dela: o Discord, a busca de capas e os sons trazidos de um link.' },
+        { question: 'É 100% gratuito mesmo? Exige conta ou internet, ou coleta dados?', answer: 'Sim, é gratuito e de código aberto, sob a licença Apache 2.0, sem versão paga. Não há conta nem coleta de dados, e as suas campanhas ficam no seu computador. A internet só é necessária para o que depende dela: o Discord, a busca de capas, os sons trazidos de um link e as versões novas.' },
         { question: 'Funciona em outros RPGs, como Delta Green, Vaesen, Ordem Paranormal, Kult ou Alien?', answer: 'Sim, para o som. A biblioteca, as cenas, os níveis de tensão, a perseguição e as vozes não dependem de regra nenhuma. O que é específico de Call of Cthulhu 7ª edição é o controle de Sanidade, com os surtos de loucura, e a leitura automática das fichas no Foundry, que precisa do sistema CoC7.' },
         { question: 'Serve para mesa presencial ou on-line?', answer: 'Para as duas. Na presencial, a mesa ouve uma saída e o Guardião pode escutar outra, e os sussurros privados chegam aos celulares dos jogadores pelo Wi-Fi. Na on-line, um bot seu do Discord toca a sessão no canal de voz, e o módulo do Foundry VTT leva os sussurros a cada jogador.' }
       ]
@@ -310,7 +310,7 @@ export const ptBr: Dictionary = {
           'Baixe o instalador acima. Se preferir não instalar nada, leve a versão portátil.',
           'Compare o SHA-256, com o comando abaixo. Ele precisa ser igual ao publicado.',
           'Abra o arquivo. Se o SmartScreen mostrar um aviso, escolha “Mais informações” e depois “Executar assim mesmo”.',
-          'Para atualizar, instale a versão nova por cima da antiga. As suas campanhas ficam, e o banco ganha uma cópia antes de cada mudança de formato.'
+          'A partir da versão 0.3.0, o app instalado avisa quando há versão nova e se atualiza quando você pede. Em uma mais antiga, ou na versão portátil, baixe a nova aqui. As suas campanhas ficam, e o banco ganha uma cópia antes de cada mudança de formato.'
         ]
       },
       linux: {
@@ -318,7 +318,7 @@ export const ptBr: Dictionary = {
         steps: [
           'Baixe o AppImage acima.',
           'Torne-o executável e abra-o, com os comandos abaixo.',
-          'Para atualizar, troque o arquivo pelo novo.'
+          'A partir da versão 0.3.0, o app avisa quando há versão nova e se atualiza quando você pede. Em uma mais antiga, troque o arquivo pelo novo.'
         ]
       }
     },
@@ -327,7 +327,7 @@ export const ptBr: Dictionary = {
       ['Sistema', 'O Windows 11 de 64 bits é onde ele é desenvolvido e testado. O Linux é experimental.'],
       ['Tela', '800 × 600 ou maior. Foi desenhado para um notebook ao lado do escudo do Guardião.'],
       ['Som', 'Uma saída basta. Com duas, o Guardião escuta um som antes da mesa.'],
-      ['Internet', 'Não é preciso para jogar. Só para o Discord, as capas e o que se baixa de um link.']
+      ['Internet', 'Não é preciso para jogar. Só para o Discord, as capas, o que se baixa de um link e as versões novas.']
     ],
     sourceTitle: 'Rodar pelo código-fonte',
     sourceLead: 'Você precisa do {git} e do {node} 24.15 ou mais novo, da linha 24. Depois:',
@@ -464,7 +464,7 @@ export const ptBr: Dictionary = {
         title: 'O app para computador',
         text: [
           'O app roda no computador do Guardião. Investigações, fichas, sons e ajustes ficam ali, em um banco de dados local e em arquivos comuns. Não temos um servidor que os receba, e não podemos vê-los.',
-          'A internet só entra no que você usa. A busca de capas envia palavras do título de um som a catálogos públicos de imagens e de música. Importar de um link acessa o site daquele link. O seu próprio bot do Discord fala com o Discord. Os Fones da Mesa e a ponte com o Foundry VTT funcionam entre os aparelhos da sua mesa.',
+          'A internet só entra no que você usa, com uma exceção: ao abrir, o app instalado pergunta ao GitHub o número da última versão. Dá para desligar isso em Configurações. Uma versão nova só é baixada, também do GitHub, quando você pede. A busca de capas envia palavras do título de um som a catálogos públicos de imagens e de música. Importar de um link acessa o site daquele link. O seu próprio bot do Discord fala com o Discord. Os Fones da Mesa e a ponte com o Foundry VTT funcionam entre os aparelhos da sua mesa.',
           'Os tokens que você cola, como o do seu próprio bot do Discord, ficam no seu computador, cifrados pelo sistema operacional. Em um sistema que não oferece essa cifra, ficam no banco de dados local sem ela.',
           'Para apagar tudo, remova o app e a pasta de dados dele.'
         ]

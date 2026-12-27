@@ -253,7 +253,7 @@ export const en = {
       items: [
         { question: 'Do I use my own MP3, WAV, FLAC or OGG files, or do I need to download packs?', answer: 'Your own files. Bring MP3, WAV, FLAC, OGG, Opus, M4A, AAC or WebM into the library, and the originals are never changed. No pack is required: the app also synthesizes whispers, drones, heartbeats and other effects, so it plays even with an empty library.' },
         { question: 'Does it use a lot of RAM or CPU next to Foundry VTT and Discord?', answer: 'It was made to share the computer. Long music and ambiences are read from the disk in parts, instead of being opened whole in memory, and only short effects stay loaded. We have not published a measurement of RAM or CPU, because it depends on the scene and on the computer, so try it with your Foundry and Discord open before the session.' },
-        { question: 'Is it really 100% free? Does it need an account or the internet, or collect data?', answer: 'Yes, it is free and open source, under the Apache 2.0 license, with no paid version. There is no account and no data collection, and your campaigns stay on your computer. The internet is only needed for what depends on it: Discord, cover search and sounds brought from a link.' },
+        { question: 'Is it really 100% free? Does it need an account or the internet, or collect data?', answer: 'Yes, it is free and open source, under the Apache 2.0 license, with no paid version. There is no account and no data collection, and your campaigns stay on your computer. The internet is only needed for what depends on it: Discord, cover search, sounds brought from a link and new versions.' },
         { question: 'Does it work with other RPGs, such as Delta Green, Vaesen, Ordem Paranormal, Kult or Alien?', answer: 'Yes, for the sound. The library, the scenes, the tension levels, the chase and the voices do not depend on any rules. What is specific to Call of Cthulhu 7th Edition is the Sanity tracking, with its bouts of madness, and the automatic reading of the sheets in Foundry, which needs the CoC7 system.' },
         { question: 'Is it for a table in person or online?', answer: 'Both. In person, the table hears one output and the Keeper can listen to another, and private whispers reach the phones of the players over Wi-Fi. Online, a Discord bot of your own plays the session in the voice channel, and the Foundry VTT module takes the whispers to each player.' }
       ]
@@ -309,7 +309,7 @@ export const en = {
           'Download the installer above. If you prefer not to install anything, take the portable version.',
           'Compare the SHA-256, with the command below. It must be equal to the published one.',
           'Open the file. If SmartScreen shows a warning, choose “More info” and then “Run anyway”.',
-          'To update, install the new version over the old one. Your campaigns stay, and the database gets a backup before each change of format.'
+          'From version 0.3.0 on, the installed app tells you when there is a new version, and updates itself when you ask. In an older one, or in the portable version, download the new one here. Your campaigns stay, and the database gets a backup before each change of format.'
         ]
       },
       linux: {
@@ -317,7 +317,7 @@ export const en = {
         steps: [
           'Download the AppImage above.',
           'Make it executable and open it, with the commands below.',
-          'To update, replace the file with the new one.'
+          'From version 0.3.0 on, the app tells you when there is a new version, and updates itself when you ask. In an older one, replace the file with the new one.'
         ]
       }
     },
@@ -326,7 +326,7 @@ export const en = {
       ['System', 'Windows 11, 64 bits, is where it is developed and tested. Linux is experimental.'],
       ['Screen', '800 × 600 or larger. It was designed for a notebook next to the Keeper’s screen.'],
       ['Sound', 'One output is enough. With two, the Keeper listens to a sound before the table does.'],
-      ['Internet', 'Not needed to play. Only for Discord, covers and downloads from a link.']
+      ['Internet', 'Not needed to play. Only for Discord, covers, downloads from a link and new versions.']
     ],
     sourceTitle: 'Run from the source code',
     sourceLead: 'You need {git} and {node} 24.15 or newer, in the 24 line. Then:',
@@ -463,7 +463,7 @@ export const en = {
         title: 'The desktop app',
         text: [
           'The app runs on the Keeper’s computer. Investigations, sheets, sounds and settings stay there, in a local database and in ordinary files. We have no server that receives them, and we cannot see them.',
-          'The internet comes in only for what you use. The search for covers sends words from the title of a sound to public image and music catalogs. Importing from a link contacts the site of that link. Your own Discord bot talks to Discord. Table Headphones and the Foundry VTT bridge work between the devices of your table.',
+          'The internet comes in only for what you use, with one exception: when it opens, the installed app asks GitHub for the number of the latest version. You can turn that off in Settings. A new version is only downloaded, also from GitHub, when you ask. The search for covers sends words from the title of a sound to public image and music catalogs. Importing from a link contacts the site of that link. Your own Discord bot talks to Discord. Table Headphones and the Foundry VTT bridge work between the devices of your table.',
           'Tokens that you paste, such as the one of your own Discord bot, stay on your computer, encrypted by the operating system. On a system that offers no such encryption, they stay in the local database without it.',
           'To erase everything, remove the app and its data folder.'
         ]
