@@ -1,0 +1,40 @@
+---
+title: Como contribuir
+description: Jeitos de ajudar o projeto, com ou sem código.
+order: 8
+---
+O Tenebrisona é de quem usa. O código é aberto, sob a licença Apache 2.0, e não é preciso programar para ajudar.
+
+## Sem escrever código
+
+- **Conte uma sessão.** O que ajudou, o que atrapalhou, o que fez falta. Use as [Discussions](https://github.com/Tenebrisona/tenebrisona-app/discussions).
+- **Relate um problema.** O [formulário](https://github.com/Tenebrisona/tenebrisona-app/issues/new?template=bug.yml) pergunta o que precisamos saber.
+- **Mande uma voz ou um pack de sons.** Veja [como enviar](/pt-br/packs/#submit).
+- **Teste no seu equipamento.** Celulares, placas de som, Linux e Foundry VTT precisam de mesas de verdade.
+- **Melhore este manual.** Cada capítulo tem, no fim, um link para editá-lo no GitHub.
+
+## Com código
+
+O app usa Electron, React, TypeScript e Web Audio.
+
+```text
+git clone https://github.com/<seu-usuario>/tenebrisona-app.git
+cd tenebrisona-app
+npm ci
+npm run dev
+```
+
+1. Procure uma tarefa marcada com [good first issue](https://github.com/Tenebrisona/tenebrisona-app/labels/good%20first%20issue) ou [help wanted](https://github.com/Tenebrisona/tenebrisona-app/labels/help%20wanted).
+2. Antes de uma mudança grande, abra uma issue, para ninguém trabalhar à toa.
+3. Trabalhe em uma branch, e rode `typecheck`, `lint`, `test` e `build` antes do pull request.
+4. Todo texto visível precisa existir em inglês e em português.
+
+O [guia de contribuição](https://github.com/Tenebrisona/tenebrisona-app/blob/main/CONTRIBUTING.md) tem a arquitetura e as regras que toda mudança respeita. Este site também é aberto, em [tenebrisona-web](https://github.com/Tenebrisona/tenebrisona-web).
+
+## O que não pode entrar
+
+- Texto ou arte dos livros de regras.
+- Gravações de filmes, jogos ou discos comerciais.
+- Sons, fontes e imagens sem uma licença que permita compartilhar. Escreva de onde veio cada arquivo.
+
+Vulnerabilidades são relatadas [em particular](https://github.com/Tenebrisona/tenebrisona-app/security), nunca em uma issue.

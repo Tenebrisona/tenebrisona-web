@@ -1,0 +1,59 @@
+---
+title: Conectar ao Foundry VTT
+description: Sanidade, rolagens forçadas, combate e perseguições do sistema CoC7 chegam ao app sozinhos.
+order: 5
+---
+A ponte funciona entre dois programas no computador do Guardião. O módulo é gratuito e vem dentro do app.
+
+Ele precisa do Foundry 12 a 14, com o sistema CoC7. O CoC7 9.2 exige o Foundry 13.
+
+## Instalar
+
+1. No Tenebrisona, abra as **Configurações**, ligue a ponte do VTT e escolha **Copiar token**.
+2. Escolha **Exportar módulo Foundry VTT** e salve na pasta `Data/modules` do Foundry. Reinicie o Foundry.
+3. No seu mundo, ative o módulo **Tenebrisona**. Em **Configurar ajustes**, cole o token e marque **Ligar ao Tenebrisona**.
+4. Olhe as Configurações do app: aparece **Conectado**, com as versões.
+
+Para atualizar, exporte o módulo de novo por cima do antigo e reinicie o Foundry.
+
+## O endereço importa
+
+A ponte só atende dentro do seu computador, e o navegador decide quem chega lá.
+
+| Como você abre o Foundry | Funciona? |
+|---|---|
+| No app do Foundry, ou em `http://localhost:30000` | Sim. É o melhor jeito. |
+| `https://…`, como no The Forge | No Chrome e no Edge, aceite o pedido de acesso a apps deste dispositivo. O Safari bloqueia. |
+| `http://192.168.…:30000` | Não. Use `localhost` no computador do Guardião. |
+
+## O que chega sozinho
+
+- Perdas e ganhos de Sanidade nas fichas dos jogadores, e a perícia Mythos de Cthulhu.
+- O teste de INT, o surto e o fim dele, pela carta de Sanidade do CoC7 9.
+- Rolagens forçadas, quando a carta recebe a segunda rolagem.
+- O começo e o fim do combate, se você quiser.
+- A perseguição do CoC7 9: começo, distância, obstáculos e fim.
+
+Cada um tem o seu ajuste. Nada do que você faz no Tenebrisona muda as fichas do Foundry.
+
+## Mapas e Journals
+
+Na configuração de um mapa, escolha a cena e o nível que começam quando ele é ativado.
+
+Em um Journal, escreva uma destas linhas, e ela vira um botão só para você:
+
+```text
+@Tenebrisona[scene:O Porão]{Descer}
+@Tenebrisona[mythos:2]
+@Tenebrisona[vacuum:on]
+@Tenebrisona[chase:foot:3]
+@Tenebrisona[chase:end:escaped]
+```
+
+## Sussurros para quem joga on-line
+
+Surtos privados e sussurros tocam no navegador do dono do personagem. Cada jogador precisa clicar uma vez na página do Foundry depois de abri-la, ou o navegador fica mudo.
+
+> A ponte é testada por programas automáticos, e ainda não em muitas mesas reais. Se algo não bater, [conte para nós](https://github.com/Tenebrisona/tenebrisona-app/issues) as suas versões do Foundry e do CoC7.
+
+O [guia completo do módulo](https://github.com/Tenebrisona/tenebrisona-app/tree/main/integrations/foundry-tenebrisona) traz também as macros.

@@ -1,0 +1,59 @@
+---
+title: Connecting to Foundry VTT
+description: Sanity, pushed rolls, combat and chases of the CoC7 system reach the app by themselves.
+order: 5
+---
+The bridge works between two programs on the Keeper's computer. The module is free and comes inside the app.
+
+It needs Foundry 12 to 14, with the CoC7 system. CoC7 9.2 asks for Foundry 13.
+
+## Install
+
+1. In Tenebrisona, open **Settings**, turn on the VTT bridge and choose **Copy token**.
+2. Choose **Export Foundry VTT module** and save it in the `Data/modules` folder of Foundry. Restart Foundry.
+3. In your world, activate the **Tenebrisona** module. In **Configure Settings**, paste the token and mark the connection to Tenebrisona.
+4. Look at the Settings of the app: it says **Connected**, with the versions.
+
+To update, export the module again over the old one and restart Foundry.
+
+## The address matters
+
+The bridge only answers inside your computer, and the browser decides who may reach it.
+
+| How you open Foundry | Does it work? |
+|---|---|
+| The Foundry app, or `http://localhost:30000` | Yes. This is the best way. |
+| `https://…`, as in The Forge | In Chrome and Edge, accept the request to access apps on this device. Safari blocks it. |
+| `http://192.168.…:30000` | No. Use `localhost` on the Keeper's computer. |
+
+## What arrives by itself
+
+- Sanity losses and gains on the sheets of the players, and the Cthulhu Mythos skill.
+- The INT roll, the bout and its end, from the Sanity card of CoC7 9.
+- Pushed rolls, when the card gets its second roll.
+- The start and end of combat, if you want.
+- The chase of CoC7 9: start, distance, obstacles and end.
+
+Each has its own switch. Nothing you do in Tenebrisona changes the sheets in Foundry.
+
+## Maps and Journals
+
+In the configuration of a map, choose the scene and the level that start when it is activated.
+
+In a Journal, write one of these, and it becomes a button only for you:
+
+```text
+@Tenebrisona[scene:The Cellar]{Go down}
+@Tenebrisona[mythos:2]
+@Tenebrisona[vacuum:on]
+@Tenebrisona[chase:foot:3]
+@Tenebrisona[chase:end:escaped]
+```
+
+## Whispers for those who play online
+
+Private bouts and whispers play in the browser of the owner of the character. Each player must click once on the Foundry page after opening it, or the browser keeps silent.
+
+> The bridge is tested by automated programs, and not yet in many real tables. If something does not match, [tell us](https://github.com/Tenebrisona/tenebrisona-app/issues) your versions of Foundry and CoC7.
+
+The [full guide of the module](https://github.com/Tenebrisona/tenebrisona-app/tree/main/integrations/foundry-tenebrisona), with the macros, is in Portuguese.

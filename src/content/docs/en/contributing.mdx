@@ -1,0 +1,40 @@
+---
+title: Contributing
+description: Ways to help the project, with or without code.
+order: 8
+---
+Tenebrisona belongs to whoever uses it. The code is open, under the Apache 2.0 license, and you do not need to be a programmer to help.
+
+## Without writing code
+
+- **Tell us about a session.** What helped, what got in the way, what you missed. Use the [Discussions](https://github.com/Tenebrisona/tenebrisona-app/discussions).
+- **Report a problem.** The [form](https://github.com/Tenebrisona/tenebrisona-app/issues/new?template=bug.yml) asks for what we need to know.
+- **Send a voice or a sound pack.** See [how to submit](/packs/#submit).
+- **Test on your equipment.** Phones, sound cards, Linux and Foundry VTT need real tables.
+- **Improve this manual.** Each chapter has a link at the end to edit it on GitHub.
+
+## With code
+
+The app uses Electron, React, TypeScript and Web Audio.
+
+```text
+git clone https://github.com/<your-user>/tenebrisona-app.git
+cd tenebrisona-app
+npm ci
+npm run dev
+```
+
+1. Look for a task marked [good first issue](https://github.com/Tenebrisona/tenebrisona-app/labels/good%20first%20issue) or [help wanted](https://github.com/Tenebrisona/tenebrisona-app/labels/help%20wanted).
+2. For a large change, open an issue first, so nobody works in vain.
+3. Work in a branch, and run `typecheck`, `lint`, `test` and `build` before the pull request.
+4. Every visible text must exist in English and in Portuguese.
+
+The [contribution guide](https://github.com/Tenebrisona/tenebrisona-app/blob/main/CONTRIBUTING.md) has the architecture and the rules that every change keeps. This site is open too, in [tenebrisona-web](https://github.com/Tenebrisona/tenebrisona-web).
+
+## What cannot come in
+
+- Text or art from the rulebooks.
+- Recordings from films, games or commercial records.
+- Sounds, fonts and images without a license that allows sharing. Write where each file came from.
+
+Vulnerabilities are reported [in private](https://github.com/Tenebrisona/tenebrisona-app/security), never in an issue.
