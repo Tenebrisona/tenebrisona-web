@@ -43,11 +43,7 @@ The build reads the releases, the issues and the changelog of the app from GitHu
 
 After the first deploy, add `tenebrisona.com` in the project, in **Custom domains**.
 
-To publish again when the app has a new version, its release workflow sends an event, with a token that can write to this repository:
-
-```text
-gh api repos/Tenebrisona/tenebrisona-web/dispatches -f event_type=app-release
-```
+The same workflow looks for a new release of the app every 15 minutes, and publishes again when it finds one. It needs no token. GitHub can delay it, and turns it off after 60 days without activity in the repository: the **Actions** tab turns it on again. The download button does not wait for it, because it asks GitHub in the browser.
 
 **Comments.** Install the [giscus app](https://github.com/apps/giscus) in `tenebrisona-app` and run the deploy again. The ids are already in `src/config/site.ts`, and the build notices the installation.
 
