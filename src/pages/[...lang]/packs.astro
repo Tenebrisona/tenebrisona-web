@@ -8,6 +8,8 @@ import { WEB_URL, newDiscussionUrl } from '../../config/site'
 import { langPaths, texts } from '../../i18n'
 import type { Lang } from '../../i18n'
 import PackSketch from '../../islands/PackSketch'
+import VoicePreview from '../../islands/VoicePreview'
+import { voiceParams } from '../../audio/voice/voice-chain'
 import Layout from '../../layouts/Layout.astro'
 import type { VoiceFile } from '../../lib/voice-file'
 
@@ -15,7 +17,7 @@ export const getStaticPaths = langPaths
 interface Props { lang: Lang }
 
 const { lang } = Astro.props
-const { meta, packsPage: t } = texts(lang)
+const { meta, packsPage: t, voicePreview } = texts(lang)
 const packs = (await getCollection('packs')).sort((a, b) => a.data.order - b.data.order)
 const audioPacks = packs.filter(({ data }) => data.kind === 'audio')
 const voices = await Promise.all(packs.filter(({ data }) => data.kind === 'voice').map(async (pack) => {
@@ -35,13 +37,14 @@ const submitUrl = newDiscussionUrl('show-and-tell', t.submissionTitle, t.submiss
 
     <section class="section">
       <h2>{t.voicesTitle}</h2>
-      <p class="measure">{t.voicesLead}</p>
+      <div class="measure"><p>{t.voicesLead}</p><p class="quiet">{t.voicePreviewNote}</p></div>
       <div class="voices" style="margin-top: 2rem">
         {voices.map(({ id, data, voice }) => (
           <article class="voice">
             <div>
               <h3>{data.name[lang]}</h3>
               <p class="summary">{data.summary[lang]}</p>
+              <VoicePreview client:visible texts={voicePreview} name={data.name[lang]} params={voiceParams(voice)} />
               <details><summary>{t.acting}</summary><p>{voice.acting_notes}</p></details>
               <div class="voice-meta">
                 <a class="button" href={`/voices/${lang}/${id}.json`} download={`${id}.json`} aria-label={`${t.downloadVoice}: ${data.name[lang]}`}><PiDownloadSimpleBold /> {t.downloadVoice}</a>

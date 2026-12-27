@@ -1,5 +1,7 @@
 ---
 import '../styles/pages.css'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
 import { HTML_LANG, LANGS, localPath, texts } from '../i18n'
 import Layout from '../layouts/Layout.astro'
 
@@ -13,12 +15,39 @@ const { meta } = texts('en')
       const { notFound } = texts(lang)
       const Heading = lang === 'en' ? 'h1' : 'h2'
       return (
-        <div lang={HTML_LANG[lang]}>
+        <div lang={HTML_LANG[lang]} data-lost={lang}>
           <Heading>{notFound.title}</Heading>
           <p>{notFound.text}</p>
-          <div class="actions" style="justify-content: center"><a class="button" href={localPath(lang)} data-language={lang}>{notFound.home}</a></div>
+          <div class="actions" style="justify-content: center"><a class:list={['button', { 'is-primary': lang === 'en' }]} href={localPath(lang)} data-language={lang}>{notFound.home}</a></div>
         </div>
       )
     })}
   </div>
+  {/* There is one page for every wrong address, so who reads in Portuguese gets this header and footer in the browser */}
+  <template id="in-portuguese" data-title={texts('pt-br').meta.notFound.title}><Header lang="pt-br" /><Footer lang="pt-br" /></template>
 </Layout>
+<script>
+  import { prefersPortuguese } from '../lib/lost'
+
+  let saved: string | null = null
+  try {
+    saved = localStorage.getItem('tenebrisona.language')
+  } catch {
+    // Blocked storage: the address decides
+  }
+  if (prefersPortuguese(location.pathname, saved)) {
+    const template = document.querySelector<HTMLTemplateElement>('#in-portuguese')!
+    document.documentElement.lang = 'pt-BR'
+    document.title = template.dataset.title!
+    document.getElementById('language-suggestion')?.remove()
+    for (const part of ['.site-header', '.site-footer']) document.querySelector(`body > ${part}`)!.replaceWith(template.content.querySelector(part)!)
+    const [english, portuguese] = ['en', 'pt-br'].map((lang) => document.querySelector(`[data-lost="${lang}"]`)!)
+    english.before(portuguese)
+    for (const [block, tag] of [[portuguese, 'h1'], [english, 'h2']] as const) {
+      const heading = document.createElement(tag)
+      heading.textContent = block.querySelector('h1, h2')!.textContent
+      block.querySelector('h1, h2')!.replaceWith(heading)
+      block.querySelector('.button')!.classList.toggle('is-primary', tag === 'h1')
+    }
+  }
+</script>

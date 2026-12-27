@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'AonCariCeltic';
-  src: url('/fonts/AONCC___.TTF') format('truetype');
+  src: url('/fonts/aon-cari-celtic.woff2') format('woff2');
   font-display: swap;
 }
 @font-face {
@@ -150,7 +150,7 @@ button, input { font: inherit; }
 
 /* Cabeçalho */
 .site-header { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid transparent; transition: background-color var(--time-fast), border-color var(--time-fast); }
-.site-header.is-over { border-color: var(--line-soft); background: var(--backdrop); }
+.site-header:is(.is-over, :has(.site-nav.is-open)) { border-color: var(--line-soft); background: var(--backdrop); }
 .site-header .wrap { display: flex; align-items: center; gap: 1rem 1.5rem; min-height: 4.75rem; }
 .brand { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: var(--color-bone-bright); font-family: var(--font-title); font-size: 1.5rem; line-height: 1; text-decoration: none; }
 .brand img { width: 2.75rem; height: 2.75rem; }
@@ -169,6 +169,10 @@ button, input { font: inherit; }
 }
 .site-nav a:hover { color: var(--color-lamp); }
 .site-nav a[aria-current] { border-color: var(--color-lamp); color: var(--color-bone-bright); }
+/* Baixar vira botão onde a página não tem o seu: em todas, menos no alto da inicial */
+.site-nav a.nav-download { padding: 0 1rem; margin-right: 0.4rem; border: 1px solid transparent; border-radius: var(--radius); }
+.site-header:not(.is-home:not(.is-over)) a.nav-download { border-color: var(--color-brass); background: var(--surface-raised); box-shadow: var(--key-light); color: var(--color-bone-bright); }
+.site-header:not(.is-home:not(.is-over)) a.nav-download:hover, .site-header a.nav-download[aria-current] { border-color: var(--color-lamp); background: var(--surface-selected); color: var(--color-lamp); }
 .icon-link { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--color-bone); font-size: 1.5rem; }
 .languages { display: flex; flex: none; border: 1px solid var(--line-control); border-radius: var(--radius); background: color-mix(in srgb, var(--surface-sunken) 80%, transparent); }
 .languages a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.75rem; color: var(--color-bone); font-size: var(--text-s); font-weight: 600; text-decoration: none; }
@@ -188,6 +192,7 @@ button, input { font: inherit; }
   .site-nav { display: none; flex-basis: 100%; order: 5; flex-direction: column; align-items: stretch; padding: 0.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--color-leather); }
   .site-nav.is-open { display: flex; max-height: calc(100dvh - 6rem); overflow-y: auto; }
   .site-nav a:not(.icon-link) { min-height: 3rem; }
+  .site-nav a.nav-download { padding-inline: 0.6rem; margin: 0 0 0.25rem; }
 }
 @media (scripting: none) and (max-width: 62rem) {
   .nav-toggle { display: none; }
@@ -202,8 +207,8 @@ button, input { font: inherit; }
 
 /* Sugestão de idioma */
 .suggestion {
-  position: absolute;
-  z-index: 4;
+  position: fixed;
+  z-index: 6;
   top: 5.25rem;
   right: max(var(--gutter), calc(50% - var(--page) / 2));
   display: flex;
@@ -217,7 +222,8 @@ button, input { font: inherit; }
   background: var(--surface);
   box-shadow: var(--shadow-raised);
 }
-.suggestion[hidden] { display: none; }
+/* O menu aberto do celular ocupa o mesmo lugar */
+.suggestion[hidden], .site-header:has(.site-nav.is-open) ~ .suggestion { display: none; }
 .suggestion span { flex-basis: 100%; }
 .suggestion .button { flex: 1 1 auto; padding-inline: 0.5rem; white-space: nowrap; }
 /* A ponta que mostra de onde vem: o seletor de idioma */
@@ -245,6 +251,14 @@ button, input { font: inherit; }
   color: var(--color-bone-bright);
   font: 0.9375rem/1.7 ui-monospace, 'Cascadia Code', Consolas, monospace;
 }
+/* A tecla de copiar tem a sua própria faixa, para não cobrir o código */
+.code-block { position: relative; max-width: 100%; }
+.code-block > pre { padding-top: 3.25rem; }
+.code-block > .code-copy, .code-block > .copy { position: absolute; top: 1px; right: 1px; min-width: 5.5rem; min-height: 2.75rem; padding: 0 1rem; border: 0; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); border-radius: 0 calc(var(--radius) - 1px) 0 var(--radius); background: var(--surface-raised); box-shadow: none; color: var(--color-bone); font: 400 var(--text-m)/1.25 var(--font-ui); cursor: pointer; }
+.code-block > :is(.code-copy, .copy):hover { background: var(--surface-selected); color: var(--color-lamp); }
+.code-copy.is-done { color: var(--color-lamp); }
+.code-copy.is-done span::before { content: '✓ '; }
+@media (scripting: none) { .code-copy { display: none; } .code-block > pre { padding-top: 1rem; } }
 code, kbd { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 0.88em; }
 :not(pre) > code { padding: 0.1em 0.35em; border-radius: var(--radius-s); background: var(--surface-raised); overflow-wrap: anywhere; }
 kbd { display: inline-block; min-width: 1.9em; padding: 0.15em 0.5em; border: 1px solid var(--line-control); border-bottom-width: 2px; border-radius: var(--radius-s); background: var(--surface-raised); color: var(--color-bone-bright); text-align: center; }
@@ -253,6 +267,10 @@ kbd { display: inline-block; min-width: 1.9em; padding: 0.15em 0.5em; border: 1p
 .prose { max-width: 42rem; }
 .prose > * + * { margin-top: 1.1rem; }
 .prose h2 { margin-top: 3rem; padding-bottom: 0.5rem; background: var(--rule-brass) left bottom / 100% 1px no-repeat; font-size: 1.875rem; }
+.anchor { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-block: -0.75rem; color: var(--color-brass); font-size: 1.25rem; text-decoration: none; vertical-align: middle; }
+.anchor::before { content: '#'; font-family: var(--font-ui); }
+.anchor:hover { color: var(--color-lamp); }
+@media (hover: hover) { .anchor { opacity: 0; } :is(h2:hover > .anchor, .anchor:focus-visible) { opacity: 1; } }
 .prose h3 { margin-top: 2rem; font-size: 1.4375rem; }
 .prose ul, .prose ol { padding-left: 1.4rem; }
 .prose li + li { margin-top: 0.45rem; }
