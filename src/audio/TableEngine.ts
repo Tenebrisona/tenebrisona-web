@@ -1,0 +1,321 @@
+import { RecordSkips } from './RecordSkips'
+import type { ChaseDistance } from './chase.types'
+import { createLimiter } from './limiter'
+import { CHASE_BPM, CHASE_SPOTS, SANITY_SOUNDS, VACUUM_SECONDS, chasePace, safeRamp } from './table-rules'
+import type { Bed, MythosLevel, SanityThreshold } from './table-rules'
+import { playCaughtImpact, playEscapeRelief, startChasePulse, startChasePursuer } from './sounds/chase'
+import type { PacedHandle } from './sounds/chase'
+import { startDrone } from './sounds/drone'
+import { startHeartbeat } from './sounds/heartbeat'
+import { startResidualHum } from './sounds/hum'
+import { startOldRecord } from './sounds/record'
+import { startRoomTone } from './sounds/room'
+import { playFuneralBell, playImpact, playReliefChord } from './sounds/stingers'
+import type { SoundHandle } from './sounds/types'
+import { startWhispers } from './sounds/whispers'
+
+const FALL_SECONDS = 1.5
+const WOW_HZ = 0.17
+const ECHO_DELAY = 0.42
+const ECHO_FEEDBACK = 0.45
+const MASTER = 0.9
+const BED_LEVEL: Record<Exclude<Bed, 'none'>, number> = { waltz: 0.95, cosmic: 1.5 }
+const HEART = { bpm: 62, fastBpm: 170, seconds: 13 }
+/** Between the silence of a disaster and its blow. */
+const DISASTER_WAIT_MS = 900
+const DISASTER_MUSIC_WAIT_MS = 4500
+/** Over the bass of the pulse, when the pursuer is at the heels. */
+const BASS_CUT_DB = -4.5
+
+interface Chase {
+  pulse: PacedHandle
+  pursuer: PacedHandle
+  pulseTone: BiquadFilterNode
+  pulseLevel: GainNode
+  pursuerTone: BiquadFilterNode
+  pursuerLevel: GainNode
+  orbit: OscillatorNode
+  width: GainNode
+  nodes: AudioNode[]
+}
+
+/**
+ * The sound of the mini-table: the same graph of the app, reduced to one screen.
+ *
+ *   bed → low-pass → wow → skips → echo → bass → duck ┐
+ *   drone, heart, chase, whispers ────────────────────┴ gate → master → limiter → analyser → out
+ *   stings and residual hum ────────────────────────────────────┘
+ *
+ * There is one AudioContext, made by the click that lights the lantern. Every change of
+ * gain is a ramp, so nothing clicks.
+ */
+export class TableEngine {
+  readonly analyser: AnalyserNode
+  private readonly music: GainNode
+  private readonly filter: BiquadFilterNode
+  private readonly wowDepth: GainNode
+  private readonly echo: GainNode
+  private readonly skips: RecordSkips
+  private readonly bass: BiquadFilterNode
+  private readonly duck: GainNode
+  private readonly gate: GainNode
+  private readonly master: GainNode
+
+  private bed: { kind: Bed; handles: SoundHandle[]; level: GainNode } | null = null
+  private threshold: SanityThreshold = 'normal'
+  private whispers: SoundHandle | null = null
+  private mythos: MythosLevel = 1
+  private omen: SoundHandle | null = null
+  private encounter: SoundHandle | null = null
+  private hum: SoundHandle | null = null
+  private heart: SoundHandle | null = null
+  private chase: Chase | null = null
+  private readonly timers = new Set<ReturnType<typeof setTimeout>>()
+
+  constructor(readonly ctx: AudioContext) {
+    this.music = new GainNode(ctx)
+    this.filter = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: SANITY_SOUNDS.normal.cutoff })
+    const wow = new DelayNode(ctx, { delayTime: 0.03 })
+    this.wowDepth = new GainNode(ctx, { gain: 0 })
+    const swing = new OscillatorNode(ctx, { frequency: WOW_HZ })
+    swing.connect(this.wowDepth).connect(wow.delayTime)
+    swing.start()
+    this.skips = new RecordSkips(ctx)
+
+    const delay = new DelayNode(ctx, { delayTime: ECHO_DELAY })
+    const feedback = new GainNode(ctx, { gain: ECHO_FEEDBACK })
+    const dull = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 2200 })
+    this.echo = new GainNode(ctx, { gain: 0 })
+    this.bass = new BiquadFilterNode(ctx, { type: 'lowshelf', frequency: 180, gain: 0 })
+    this.duck = new GainNode(ctx)
+    this.gate = new GainNode(ctx)
+    this.master = new GainNode(ctx, { gain: 0 })
+
+    this.music.connect(this.filter).connect(wow).connect(this.skips.input)
+    this.skips.output.connect(this.bass)
+    this.skips.output.connect(this.echo).connect(delay).connect(dull).connect(this.bass)
+    dull.connect(feedback).connect(delay)
+    this.bass.connect(this.duck).connect(this.gate).connect(this.master)
+
+    const limiter = createLimiter(ctx)
+    this.analyser = new AnalyserNode(ctx, { fftSize: 1024, smoothingTimeConstant: 0.75 })
+    this.master.connect(limiter.input)
+    limiter.output.connect(this.analyser).connect(ctx.destination)
+    this.ramp(this.master.gain, MASTER, 0.6)
+  }
+
+  setBed(kind: Bed): void {
+    if (kind === (this.bed?.kind ?? 'none')) return
+    const old = this.bed
+    this.bed = null
+    if (old) {
+      this.ramp(old.level.gain, 0, 0.8)
+      for (const handle of old.handles) handle.stop(1)
+      setTimeout(() => old.level.disconnect(), 2500)
+    }
+    if (kind === 'none') return
+    const level = new GainNode(this.ctx, { gain: 0 })
+    level.connect(this.music)
+    this.ramp(level.gain, BED_LEVEL[kind], kind === 'waltz' ? 0.6 : 1.5)
+    const handles = kind === 'waltz'
+      ? [startOldRecord(this.ctx, level), startCrackle(this.ctx, level)]
+      : [startDrone(this.ctx, level, { pitch: 46 }), startRoomTone(this.ctx, level)]
+    this.bed = { kind, handles, level }
+  }
+
+  setSanity(threshold: SanityThreshold): void {
+    if (threshold === this.threshold) return
+    this.threshold = threshold
+    const sound = SANITY_SOUNDS[threshold]
+    this.glide(this.filter.frequency, sound.cutoff, FALL_SECONDS)
+    this.ramp(this.wowDepth.gain, sound.wow, FALL_SECONDS)
+    this.ramp(this.echo.gain, sound.echo, FALL_SECONDS)
+    this.whispers?.stop(1.5)
+    this.whispers = null
+    if (sound.whispers === 'sparse') this.whispers = startWhispers(this.ctx, this.gate, { sparse: true, mouths: 1, maxPause: 7 })
+    if (sound.whispers === 'sharp') this.whispers = startWhispers(this.ctx, this.gate, { sharp: true, mouths: 2, maxPause: 0.9 })
+    if (sound.skips) this.skips.start()
+    else this.skips.stop()
+  }
+
+  setMythos(level: MythosLevel): void {
+    if (level === this.mythos) return
+    this.mythos = level
+    if (level >= 2) this.omen ??= startDrone(this.ctx, this.gate)
+    else {
+      this.omen?.stop(3)
+      this.omen = null
+    }
+    if (level === 3) this.encounter ??= startHeartbeat(this.ctx, this.gate, { bpm: 84, level: 0.75 })
+    else {
+      this.encounter?.stop(1.2)
+      this.encounter = null
+    }
+  }
+
+  setVacuum(isOn: boolean): void {
+    if (isOn === (this.hum !== null)) return
+    this.ramp(this.gate.gain, isOn ? 0 : 1, isOn ? VACUUM_SECONDS : 2)
+    if (isOn) this.hum = startResidualHum(this.ctx, this.master)
+    else {
+      this.hum?.stop(2)
+      this.hum = null
+    }
+  }
+
+  holdPush(): void {
+    if (this.heart) return
+    this.clearTimers()
+    this.ramp(this.duck.gain, 0.2, 0.4)
+    const heart = startHeartbeat(this.ctx, this.gate, { bpm: HEART.bpm, drive: 0.2, level: 0.82, breath: true, breathLevel: 2 })
+    heart.setRate(HEART.fastBpm, HEART.seconds)
+    this.heart = heart
+  }
+
+  /** Lets go of the tension. Null gives up the roll. */
+  endPush(result: 'success' | 'fail' | null): void {
+    if (!this.heart) return
+    this.heart.stop(result === 'fail' ? 0.03 : 0.4)
+    this.heart = null
+    if (result !== 'fail') {
+      if (result === 'success') playReliefChord(this.ctx, this.gate)
+      this.ramp(this.duck.gain, 1, result ? 4 : 1)
+      return
+    }
+    this.ramp(this.duck.gain, 0, 0.03)
+    this.later(() => {
+      playImpact(this.ctx, this.gate, { level: 0.6 })
+      playFuneralBell(this.ctx, this.gate, { level: 0.6 })
+    }, DISASTER_WAIT_MS)
+    this.later(() => this.ramp(this.duck.gain, 1, 6), DISASTER_MUSIC_WAIT_MS)
+  }
+
+  setChase(distance: ChaseDistance): void {
+    const pace = chasePace(distance)
+    if (this.chase) {
+      this.chase.pulse.setPace(pace, 1)
+      this.chase.pursuer.setPace(pace, 1)
+    } else {
+      this.chase = this.startChase(pace)
+    }
+    const { pulse, pursuer, width, turn } = CHASE_SPOTS[distance]
+    const { chase } = this
+    this.glide(chase.pulseTone.frequency, pulse.cutoff, 1)
+    this.ramp(chase.pulseLevel.gain, pulse.level, 1)
+    this.glide(chase.pursuerTone.frequency, pursuer.cutoff, 1)
+    this.ramp(chase.pursuerLevel.gain, pursuer.level, 1)
+    this.ramp(chase.width.gain, width, 1)
+    this.glide(chase.orbit.frequency, 1 / turn, 1)
+    this.ramp(this.bass.gain, distance === 1 ? BASS_CUT_DB : 0, 1)
+  }
+
+  endChase(outcome: 'escaped' | 'caught' | null): void {
+    const { chase } = this
+    if (!chase) return
+    this.chase = null
+    const fade = outcome === 'caught' ? 0.05 : 1
+    chase.pulse.stop(fade)
+    chase.pursuer.stop(fade)
+    chase.orbit.stop(this.ctx.currentTime + fade + 0.2)
+    setTimeout(() => chase.nodes.forEach((node) => node.disconnect()), fade * 1000 + 1500)
+    this.ramp(this.bass.gain, 0, 1)
+    if (outcome === 'escaped') playEscapeRelief(this.ctx, this.gate)
+    if (outcome === 'caught') playCaughtImpact(this.ctx, this.gate)
+  }
+
+  setMuted(isMuted: boolean): void {
+    this.ramp(this.master.gain, isMuted ? 0 : MASTER, 0.12)
+  }
+
+  /** Everything ends, and the context closes once the last sound has faded. */
+  async destroy(): Promise<void> {
+    this.clearTimers()
+    this.ramp(this.master.gain, 0, 0.25)
+    await new Promise((resolve) => setTimeout(resolve, 320))
+    this.skips.stop()
+    const sounds = [...(this.bed?.handles ?? []), this.whispers, this.omen, this.encounter, this.hum, this.heart, this.chase?.pulse, this.chase?.pursuer]
+    for (const sound of sounds) sound?.stop(0)
+    await this.ctx.close()
+  }
+
+  private startChase(pace: number): Chase {
+    const { ctx } = this
+    const pulseTone = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 600 })
+    const pulseLevel = new GainNode(ctx, { gain: 0 })
+    const pursuerTone = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 360 })
+    const pursuerLevel = new GainNode(ctx, { gain: 0 })
+    const panner = new StereoPannerNode(ctx)
+    const orbit = new OscillatorNode(ctx, { frequency: 0.1 })
+    const width = new GainNode(ctx, { gain: 0 })
+    orbit.connect(width).connect(panner.pan)
+    orbit.start()
+    pulseTone.connect(pulseLevel).connect(this.gate)
+    pursuerTone.connect(pursuerLevel).connect(panner).connect(this.gate)
+    return {
+      pulse: startChasePulse(ctx, pulseTone, { style: 'foot', pace, farBpm: CHASE_BPM.far, nearBpm: CHASE_BPM.near }),
+      pursuer: startChasePursuer(ctx, pursuerTone, { style: 'foot', pace }),
+      pulseTone, pulseLevel, pursuerTone, pursuerLevel, orbit, width,
+      nodes: [pulseTone, pulseLevel, pursuerTone, pursuerLevel, panner, orbit, width]
+    }
+  }
+
+  private later(action: () => void, ms: number): void {
+    const timer = setTimeout(() => {
+      this.timers.delete(timer)
+      action()
+    }, ms)
+    this.timers.add(timer)
+  }
+
+  private clearTimers(): void {
+    for (const timer of this.timers) clearTimeout(timer)
+    this.timers.clear()
+  }
+
+  /** From the value of now, replacing what was scheduled. */
+  private ramp(param: AudioParam, value: number, seconds: number): void {
+    const now = this.ctx.currentTime
+    param.cancelScheduledValues(now)
+    param.setValueAtTime(param.value, now)
+    param.linearRampToValueAtTime(value, now + safeRamp(seconds))
+  }
+
+  /** The same for a frequency, which is heard in ratios. */
+  private glide(param: AudioParam, value: number, seconds: number): void {
+    const now = this.ctx.currentTime
+    param.cancelScheduledValues(now)
+    param.setValueAtTime(param.value, now)
+    param.exponentialRampToValueAtTime(value, now + safeRamp(seconds))
+  }
+}
+
+const CRACKLE_SECONDS = 4
+
+/** The dust of an old record: a soft hiss, and pops of different sizes that repeat only every 4 seconds. */
+function startCrackle(ctx: BaseAudioContext, destination: AudioNode): SoundHandle {
+  const buffer = ctx.createBuffer(1, ctx.sampleRate * CRACKLE_SECONDS, ctx.sampleRate)
+  const samples = buffer.getChannelData(0)
+  for (let i = 0; i < samples.length; i++) samples[i] = (Math.random() * 2 - 1) * 0.006
+  for (let pop = 0; pop < 90; pop++) {
+    const at = Math.floor(Math.random() * (samples.length - 200))
+    const size = 0.03 + 0.2 * Math.random() ** 5
+    for (let i = 0; i < 120; i++) samples[at + i] += (Math.random() * 2 - 1) * size * Math.exp(-i / 14)
+  }
+  const source = new AudioBufferSourceNode(ctx, { buffer, loop: true })
+  const tone = new BiquadFilterNode(ctx, { type: 'bandpass', frequency: 2400, Q: 0.4 })
+  const level = new GainNode(ctx, { gain: 0.9 })
+  source.connect(tone).connect(level).connect(destination)
+  source.start()
+  let isStopped = false
+  return {
+    stop(fadeSeconds = 0.05) {
+      if (isStopped) return
+      isStopped = true
+      const now = ctx.currentTime
+      level.gain.setValueAtTime(level.gain.value, now)
+      level.gain.linearRampToValueAtTime(0, now + safeRamp(fadeSeconds))
+      source.stop(now + safeRamp(fadeSeconds) + 0.02)
+      source.onended = () => level.disconnect()
+    }
+  }
+}
