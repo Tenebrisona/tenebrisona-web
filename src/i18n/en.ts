@@ -1,0 +1,388 @@
+/** Every visible text of the site, apart from the manual and the packs. `pt-br.ts` must have the same shape. */
+export const en = {
+  meta: {
+    siteName: 'Tenebrisona',
+    ogAlt: 'The word Tenebrisona under an eclipse that holds an open eye',
+    home: {
+      title: 'Tenebrisona: cosmic horror soundboard for Call of Cthulhu',
+      description: 'Free, open-source soundboard, adaptive music and voice studio for Call of Cthulhu 7th Edition. When an investigator breaks, the music breaks with them.'
+    },
+    download: {
+      title: 'Download Tenebrisona for Windows and Linux',
+      description: 'Installers, SHA-256 hashes, requirements and step-by-step instructions for Tenebrisona, the free and open-source soundboard for Call of Cthulhu.'
+    },
+    packs: {
+      title: 'Sound packs and voices for Tenebrisona',
+      description: 'Free voices for the Tenebrisona voice changer, ready to import, and CC0 sound packs for your Call of Cthulhu table.'
+    },
+    docs: {
+      title: 'Keeper’s manual for Tenebrisona',
+      description: 'How to prepare a session, run it from the keyboard, connect Foundry VTT and Discord, and send private sounds to the players.'
+    },
+    community: {
+      title: 'Tenebrisona community',
+      description: 'Ask questions, vote on ideas and find open work in Tenebrisona, the free and open-source soundboard for Call of Cthulhu.'
+    },
+    changelog: {
+      title: 'Tenebrisona changelog',
+      description: 'What changed in each version of Tenebrisona, for Keepers.'
+    },
+    notFound: { title: 'Page not found · Tenebrisona', description: 'This page does not exist.' }
+  },
+
+  nav: {
+    label: 'Main',
+    skip: 'Skip to the content',
+    home: 'Tenebrisona, home page',
+    menu: 'Menu',
+    download: 'Download',
+    packs: 'Packs and voices',
+    docs: 'Manual',
+    community: 'Community',
+    changelog: 'Changelog',
+    github: 'Source code on GitHub',
+    language: 'Language',
+    english: 'English',
+    portuguese: 'Português do Brasil'
+  },
+
+  suggestion: {
+    label: 'Language suggestion',
+    text: 'Este site também está em português.',
+    accept: 'Ler em português',
+    dismiss: 'Continuar em inglês'
+  },
+
+  footer: {
+    navLabel: 'Footer',
+    line: 'Made by Keepers, for Keepers. Free, with no account and no paid version.',
+    organization: 'Tenebrisona on GitHub',
+    siteSource: 'Code of this site',
+    license: 'Apache License 2.0',
+    rss: 'New versions by RSS',
+    creditsTitle: 'Credits',
+    credits: 'Icons by {gameIcons} (CC BY 3.0) and {phosphor} (MIT). Letters: Aon Cari Celtic by Cari Buziak, IM Fell English and Source Sans 3 (OFL).',
+    legalTitle: 'Fan material notice',
+    legal: 'This website uses trademarks and/or copyrights owned by Chaosium Inc/Moon Design Publications LLC, which are used under Chaosium Inc’s {policy}. We are expressly prohibited from charging you to use or access this content. This website is not published, endorsed, or specifically approved by Chaosium Inc. For more information about Chaosium Inc’s products, please visit {site}.',
+    policy: 'Fan Material Policy'
+  },
+
+  download: {
+    windows: 'Download for Windows',
+    linux: 'Download for Linux',
+    source: 'Run from the source code',
+    see: 'See all downloads',
+    follow: 'Follow the releases',
+    version: 'Version {version}',
+    preview: 'preview',
+    none: 'The first installer is not out yet. Today the app runs from the source code, in four commands.',
+    otherSystem: 'There is no package for this system. It runs from the source code.',
+    onPhone: 'Tenebrisona runs on a Windows or Linux computer. Open this page there to download it.',
+    hash: 'SHA-256',
+    stars: '{count} on GitHub',
+    starsLabel: 'GitHub stars',
+    downloads: '{count} downloads',
+    free: '100% free and open source (Apache 2.0)',
+    smartScreenTitle: 'Did Windows show a SmartScreen warning?',
+    smartScreen: [
+      'It can happen. SmartScreen warns about files that few people have downloaded, and the installer has no paid signature that names its publisher. The warning does not mean that a virus was found.',
+      'Download only from this site or from GitHub, and compare the SHA-256 of the file with the published one. If they match, choose “More info” and then “Run anyway”.',
+      'With Smart App Control on, Windows 11 may block the app without offering that choice. In that case you can run it from the source code.'
+    ]
+  },
+
+  home: {
+    hero: {
+      subtitle: 'The sound grimoire on your table. You narrate, and it takes care of the dread.',
+      tryIt: 'Try the horror now'
+    },
+    console: {
+      title: 'Try the horror now',
+      lead: 'A small table from the real app, with the same synthesizers, in your browser. Put on headphones.',
+      light: 'Light the lantern',
+      lightDetail: 'turns the sound on',
+      unsupported: 'This browser cannot play the table. Any recent Chrome, Edge, Firefox or Safari can.',
+      failed: 'The browser did not let the sound start. Try once more.',
+      stop: 'Put out the lantern',
+      mute: 'Mute',
+      unmute: 'Sound on',
+      floating: 'Sound of the mini-table',
+      backToTable: 'Back to the table',
+      listening: 'What you hear',
+      off: 'The lantern is out.',
+      bed: {
+        title: 'On the gramophone',
+        waltz: 'A 1920s waltz',
+        cosmic: 'Cosmic drone',
+        none: 'Silence'
+      },
+      sanity: {
+        title: 'Group Sanity',
+        slider: 'Average Sanity of the group',
+        average: 'Average {value}',
+        stops: { normal: 'Clean', stressed: 'Shaken', broken: 'Broken', abyss: 'In the Abyss' },
+        hear: {
+          normal: 'The music as it was recorded.',
+          stressed: 'The record warps a little, and an echo stays behind.',
+          broken: 'The needle skips. Someone whispers between two notes.',
+          abyss: 'The music sinks under water, and the whispers are inside your head.'
+        }
+      },
+      mythos: {
+        title: 'Mythos Meter',
+        levels: ['Investigation', 'Omen', 'Encounter'],
+        details: ['ambience only', 'low drone', 'heartbeat and drone'],
+        vacuum: 'Vacuum',
+        vacuumDetail: 'cuts everything at once',
+        vacuumHear: 'Everything stopped in 50 milliseconds. Only the hum of an empty room is left.'
+      },
+      push: {
+        title: 'Push the Roll',
+        lead: 'The dice are in the air.',
+        hold: 'Hold the tension',
+        holding: 'Tension held',
+        success: 'Success',
+        fail: 'Disaster',
+        hearHold: 'The music steps back, and a heart speeds up until you decide.',
+        hearSuccess: 'Relief. The music comes back.',
+        hearFail: 'Silence, and then the bell.'
+      },
+      chase: {
+        title: 'Chase',
+        lead: 'Something is behind them. Choose how far.',
+        distances: { 5: 'Far', 4: 'Ahead', 3: 'On the trail', 2: 'Close', 1: 'At the heels' },
+        bpm: '{bpm} BPM',
+        distance: 'Distance {distance}',
+        escaped: 'They escaped',
+        caught: 'They were caught',
+        hear: 'The score runs at {bpm} beats a minute. With headphones, the pursuer circles you.',
+        hearEscaped: 'One long breath out.',
+        hearCaught: 'It got them.'
+      },
+      note: 'Everything here is synthesized in your browser. Nothing is recorded and nothing is sent.'
+    },
+    pillars: {
+      title: 'What it does while you narrate',
+      sanity: {
+        title: 'The rules of madness, in the sound',
+        text: 'Tenebrisona knows the Sanity rules of the 7th Edition. You click the loss, and it tracks the INT roll, the day’s total and the average of the group. As the table loses its mind, the music detunes, skips and sinks.',
+        points: [
+          'The 10 bouts of madness of Table VII, each with its own sounds, until you end them.',
+          'Private whispers: a player reads a QR code, and only their headphones hear the voices.',
+          'It works on the Wi-Fi of the house, and through Foundry VTT for those who play online.'
+        ],
+        alt: 'Investigators in Prep mode, with their Sanity, the pending INT roll and a bout of madness in progress'
+      },
+      scenes: {
+        title: 'Scenes that react without a cut',
+        text: 'Bring the cello, the choir and the rain as separate layers. They start together and stay in step, and the Mythos Meter opens and closes each one. When the scene changes, the music waits for the bar and crosses to the next key without a clash.',
+        points: [
+          'Vertical stems by tension level, with ambiences and stings of their own.',
+          'Crossfades on the bar, at a constant volume, that take the key into account.',
+          'Sequential scenes too: a door, a silence, a scream, all from one button.'
+        ],
+        alt: 'Editor of a continuous scene, with music layers assigned to the levels of the Mythos Meter'
+      },
+      chase: {
+        title: 'A conductor for the chase',
+        text: 'Chapter 7 chases have locations, obstacles and dice, and no time left for a playlist. Say how close the pursuer is: the score speeds up, closes in and circles the headphones.',
+        points: [
+          'Five distances, from 108 to 172 beats a minute.',
+          'Four terrains: on foot, 1920s vehicle, underground and cosmic.',
+          'If they escape, the music and the tension from before come back.'
+        ],
+        alt: 'Live mode with a chase at distance 1, at the heels'
+      },
+      voice: {
+        title: 'Your voice, and what speaks through it',
+        text: 'Open the microphone as a Deep One, as Nyarlathotep or through a 1920 radio. The music goes down while you speak, and your voice reaches the table at an even level, around −18 LUFS.',
+        points: [
+          'Two outputs: the table hears the monster, and your headphones do not echo it back.',
+          'A Voice Creator with pitch, throat, bubbles, echo, radio hiss and a test recording.',
+          'A Discord bot of your own plays the session in the voice channel, with no virtual cable.'
+        ],
+        alt: 'Voice Creator with the native voices and the test controls',
+        link: 'Voices ready to import'
+      },
+      liber: {
+        title: 'Liber Azathoth, the library',
+        text: 'Every sound of the campaign has a card, with its era, key, tempo and tags. Give it a cover from public domain collections and find it by any word. Your files are never changed: cuts and volume are only notes in the margin.',
+        points: [
+          'Gramophone, telephone and behind-the-door acoustics, applied only when it plays.',
+          'Three hours of rain open in 3 to 9 milliseconds, even from the middle.',
+          'Search in English or Portuguese, by title, note, key or tempo.'
+        ],
+        alt: 'The library of Liber Azathoth, with covers, tempo and key of each sound'
+      },
+      foundry: {
+        title: 'A bridge to Foundry VTT',
+        text: 'Mark the loss on the CoC7 sheet and the music breaks by itself. Pushed rolls, combat, chases and maps also reach the app, and the private whispers go back to the browser of the right player.',
+        points: [
+          'A free module for Foundry 12 to 14, exported by the app itself.',
+          'Buttons in your Journals that play a scene or start a chase.',
+          'The bridge listens only inside your computer, with a token.'
+        ],
+        alt: 'Foundry VTT settings in the app, with the bridge connected',
+        link: 'How to connect it'
+      }
+    },
+    closing: {
+      title: 'The table is waiting',
+      text: 'It is free, and it will stay free. If it scares your players, tell us about it.',
+      community: 'Join the community',
+      manual: 'Read the manual'
+    }
+  },
+
+  downloadPage: {
+    title: 'Take the grimoire home',
+    lead: 'Free, with no account and no paid version. Everything runs on your computer.',
+    tableCaption: 'Packages of version {version}',
+    columns: { system: 'System', file: 'File', size: 'Size', hash: 'SHA-256' },
+    kinds: {
+      'windows-installer': { name: 'Windows, installer', detail: 'Adds the app to the Start menu' },
+      'windows-portable': { name: 'Windows, portable', detail: 'One file, with no installation' },
+      'linux-appimage': { name: 'Linux, AppImage', detail: 'Experimental: not yet tested by hand' }
+    },
+    mac: { name: 'macOS', detail: 'No official package. Run it from the source code' },
+    source: { name: 'Source code', detail: 'Any system with Node.js 24' },
+    get: 'Download',
+    pending: 'Not published yet',
+    howTo: 'See how',
+    sums: 'All hashes, in SHA256SUMS.txt',
+    noHash: 'In SHA256SUMS.txt',
+    emptyTitle: 'The first installer is not out yet',
+    empty: 'Nothing was published in the releases so far, so there is no file and no hash to show. This page changes by itself when the first version comes out. Until then, the app runs from the source code.',
+    installTitle: 'Install and update',
+    install: {
+      windows: {
+        title: 'On Windows',
+        steps: [
+          'Download the installer above. If you prefer not to install anything, take the portable version.',
+          'Compare the SHA-256, with the command below. It must be equal to the published one.',
+          'Open the file. If SmartScreen shows a warning, choose “More info” and then “Run anyway”.',
+          'To update, install the new version over the old one. Your campaigns stay, and the database gets a backup before each change of format.'
+        ]
+      },
+      linux: {
+        title: 'On Linux',
+        steps: [
+          'Download the AppImage above.',
+          'Make it executable and open it, with the commands below.',
+          'To update, replace the file with the new one.'
+        ]
+      }
+    },
+    requirementsTitle: 'What the computer needs',
+    requirements: [
+      ['System', 'Windows 11, 64 bits, is where it is developed and tested. Linux is experimental.'],
+      ['Screen', '800 × 600 or larger. It was designed for a notebook next to the Keeper’s screen.'],
+      ['Sound', 'One output is enough. With two, the Keeper listens to a sound before the table does.'],
+      ['Internet', 'Not needed to play. Only for Discord, covers and downloads from a link.']
+    ],
+    sourceTitle: 'Run from the source code',
+    sourceLead: 'You need {git} and {node} 24.15 or newer, in the 24 line. Then:',
+    sourceNote: 'The first time downloads Electron and may take a few minutes. To make a package for your own system, run the command for it:',
+    foundryTitle: 'Module for Foundry VTT',
+    foundry: 'The module comes inside the app: turn the bridge on in Settings and choose “Export Foundry VTT module”. The code and the full guide are on GitHub.',
+    foundryLink: 'Open the module on GitHub',
+    foundryDocs: 'Read how to connect it'
+  },
+
+  packsPage: {
+    title: 'Packs and voices',
+    lead: 'Voices for the monsters and sounds for the rooms, free to use at your table and to change.',
+    submit: 'Send your pack or voice',
+    voicesTitle: 'Voices ready to import',
+    voicesLead: 'Download the file and open Liber Azathoth > Voice Creator > Import voice. Everything can be adjusted there.',
+    downloadVoice: 'Download voice',
+    dials: {
+      pitch_semitones: 'Pitch',
+      formant_shift: 'Throat',
+      distortion_drive: 'Growl',
+      echo_feedback: 'Echo',
+      reverb_mix: 'Crypt',
+      radio_mix: 'Radio',
+      bubble_depth: 'Bubbles',
+      stereo_spread: 'Two mouths'
+    },
+    acting: 'How to speak',
+    audioTitle: 'Sound packs',
+    preparing: 'In preparation',
+    listen: 'Hear a sketch',
+    stopListening: 'Stop',
+    previewNote: 'The sketch is played by the app’s synthesizers in your browser. It is not a recording from the pack.',
+    license: 'License',
+    credits: 'By',
+    openPack: 'Open the pack',
+    followPack: 'Follow the pack',
+    submitTitle: 'Bring yours to the table',
+    submitSteps: [
+      'In the app, export the voice from the Voice Creator, or gather the sounds of your pack.',
+      'Check the license. For sounds, we ask for CC0 or CC BY, with the source of each file. Recordings from films, games and commercial records cannot come in.',
+      'Open the form below, answer the questions and attach the file. If you know Git, a pull request works too.'
+    ],
+    submitGuide: 'Guide for pull requests',
+    submissionTitle: 'Community pack or voice: ',
+    submissionBody: '### What is it?\nA voice preset or a sound pack? Tell us what it is for at the table.\n\n### License\nCC0 or CC BY 4.0. Write the source and the author of each file.\n\n### Credits\nHow do you want your name to appear?\n\n### File\nDrag the voice .json (inside a .zip) here, or paste the link to the pack.\n\n- [ ] I made this, or its license allows it to be shared.\n- [ ] It has no recording from a film, game or commercial record, and no text from a rulebook.\n'
+  },
+
+  docsPage: {
+    title: 'The Keeper’s manual',
+    lead: 'Short chapters, to read before the session. Start with the first.',
+    navLabel: 'Chapters',
+    onThisPage: 'On this page',
+    previous: 'Previous chapter',
+    next: 'Next chapter',
+    edit: 'Improve this page on GitHub',
+    all: 'All chapters'
+  },
+
+  communityPage: {
+    title: 'Around the table',
+    lead: 'Tenebrisona is made in the open, by people who run games. Ask, suggest, disagree.',
+    doors: {
+      question: { title: 'Ask a question', text: 'Setup, sound cards, rules. No question is too small.' },
+      idea: { title: 'Suggest an idea', text: 'What did your last session need?' },
+      show: { title: 'Show your table', text: 'Packs, voices and stories of who did not make it.' },
+      bug: { title: 'Report a problem', text: 'With a guided form, in English or Portuguese.' }
+    },
+    boardTitle: 'What the table asks for',
+    ideasTitle: 'Most voted ideas',
+    ideasEmpty: 'No idea is open yet. The first one will be at the top.',
+    ideasAction: 'Suggest the first',
+    voteHint: 'To vote, open the idea and react with a thumbs up.',
+    helpTitle: 'Work for new hands',
+    helpEmpty: 'No task is marked for newcomers at the moment. The contribution guide has other ways to help.',
+    helpAction: 'Read the guide',
+    votes: '{count} votes',
+    comments: '{count} comments',
+    talkTitle: 'Conversation',
+    talkLead: 'The messages live in GitHub Discussions, so a GitHub account is needed to write. Anyone can read.',
+    talkClosedTitle: 'The conversation is on GitHub',
+    talkClosed: 'Comments do not appear on this page yet. Meanwhile, everything happens in the Discussions of the project.',
+    talkOpen: 'Open the Discussions',
+    noScript: 'Comments need JavaScript.'
+  },
+
+  changelogPage: {
+    title: 'Changelog',
+    lead: 'What changed in each version, written for whoever sits behind the screen.',
+    rss: 'Follow by RSS',
+    unreleased: 'Not released yet',
+    published: 'Published on {date}',
+    inDevelopment: 'In development, with no installer published',
+    onGitHub: 'See on GitHub',
+    fullHistory: 'All releases on GitHub'
+  },
+
+  notFound: {
+    title: 'This page was torn out',
+    text: 'Perhaps the address is wrong, or perhaps someone did not want you to read it.',
+    home: 'Back to the cover'
+  },
+
+  rss: { title: 'Tenebrisona releases', description: 'New versions of Tenebrisona, the free soundboard for Call of Cthulhu.' }
+}
+
+export type Dictionary = typeof en

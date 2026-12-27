@@ -1,0 +1,387 @@
+import type { Dictionary } from './en'
+
+export const ptBr: Dictionary = {
+  meta: {
+    siteName: 'Tenebrisona',
+    ogAlt: 'A palavra Tenebrisona sob um eclipse que guarda um olho aberto',
+    home: {
+      title: 'Tenebrisona: soundboard de horror cósmico para Call of Cthulhu',
+      description: 'Soundboard, música adaptativa e estúdio de voz, livre e gratuito, para Call of Cthulhu 7ª edição. Quando um investigador quebra, a música quebra junto.'
+    },
+    download: {
+      title: 'Baixar o Tenebrisona para Windows e Linux',
+      description: 'Instaladores, hashes SHA-256, requisitos e passo a passo do Tenebrisona, o soundboard livre e gratuito para Call of Cthulhu.'
+    },
+    packs: {
+      title: 'Packs de som e vozes para o Tenebrisona',
+      description: 'Vozes gratuitas para o modulador do Tenebrisona, prontas para importar, e packs de som CC0 para a sua mesa de Call of Cthulhu.'
+    },
+    docs: {
+      title: 'Manual do Guardião do Tenebrisona',
+      description: 'Como preparar uma sessão, conduzi-la pelo teclado, ligar o Foundry VTT e o Discord e mandar sons privados aos jogadores.'
+    },
+    community: {
+      title: 'Comunidade do Tenebrisona',
+      description: 'Tire dúvidas, vote em ideias e ache trabalho aberto no Tenebrisona, o soundboard livre e gratuito para Call of Cthulhu.'
+    },
+    changelog: {
+      title: 'Mudanças do Tenebrisona',
+      description: 'O que mudou em cada versão do Tenebrisona, para Guardiões.'
+    },
+    notFound: { title: 'Página não encontrada · Tenebrisona', description: 'Esta página não existe.' }
+  },
+
+  nav: {
+    label: 'Principal',
+    skip: 'Pular para o conteúdo',
+    home: 'Tenebrisona, página inicial',
+    menu: 'Menu',
+    download: 'Baixar',
+    packs: 'Packs e vozes',
+    docs: 'Manual',
+    community: 'Comunidade',
+    changelog: 'Mudanças',
+    github: 'Código-fonte no GitHub',
+    language: 'Idioma',
+    english: 'English',
+    portuguese: 'Português do Brasil'
+  },
+
+  suggestion: {
+    label: 'Sugestão de idioma',
+    text: 'Este site também está em português.',
+    accept: 'Ler em português',
+    dismiss: 'Continuar em inglês'
+  },
+
+  footer: {
+    navLabel: 'Rodapé',
+    line: 'Feito por Guardiões, para Guardiões. Gratuito, sem conta e sem versão paga.',
+    organization: 'Tenebrisona no GitHub',
+    siteSource: 'Código deste site',
+    license: 'Licença Apache 2.0',
+    rss: 'Novas versões por RSS',
+    creditsTitle: 'Créditos',
+    credits: 'Ícones de {gameIcons} (CC BY 3.0) e {phosphor} (MIT). Letras: Aon Cari Celtic, de Cari Buziak, IM Fell English e Source Sans 3 (OFL).',
+    legalTitle: 'Aviso de material de fã',
+    legal: 'Este site usa marcas e/ou direitos autorais da Chaosium Inc/Moon Design Publications LLC, conforme a {policy} da Chaosium Inc. Somos expressamente proibidos de cobrar pelo uso ou pelo acesso a este conteúdo. Este site não é publicado, endossado nem aprovado especificamente pela Chaosium Inc. Para saber mais sobre os produtos da Chaosium Inc, visite {site}.',
+    policy: 'Política de Material de Fãs'
+  },
+
+  download: {
+    windows: 'Baixar para Windows',
+    linux: 'Baixar para Linux',
+    source: 'Rodar pelo código-fonte',
+    see: 'Ver todos os downloads',
+    follow: 'Acompanhar os lançamentos',
+    version: 'Versão {version}',
+    preview: 'prévia',
+    none: 'O primeiro instalador ainda não saiu. Hoje o app roda pelo código-fonte, em quatro comandos.',
+    otherSystem: 'Não há pacote para este sistema. Ele roda pelo código-fonte.',
+    onPhone: 'O Tenebrisona roda em um computador com Windows ou Linux. Abra esta página nele para baixar.',
+    hash: 'SHA-256',
+    stars: '{count} no GitHub',
+    starsLabel: 'Estrelas no GitHub',
+    downloads: '{count} downloads',
+    free: '100% livre e de código aberto (Apache 2.0)',
+    smartScreenTitle: 'Aviso do Windows SmartScreen?',
+    smartScreen: [
+      'Pode acontecer. O SmartScreen avisa sobre arquivos que pouca gente baixou, e o instalador não tem uma assinatura paga que diga quem o publica. O aviso não quer dizer que um vírus foi encontrado.',
+      'Baixe só por este site ou pelo GitHub e compare o SHA-256 do arquivo com o publicado. Se forem iguais, escolha “Mais informações” e depois “Executar assim mesmo”.',
+      'Com o Controle Inteligente de Aplicativos ligado, o Windows 11 pode bloquear o app sem dar essa opção. Nesse caso, dá para rodar pelo código-fonte.'
+    ]
+  },
+
+  home: {
+    hero: {
+      subtitle: 'O grimório sonoro sobre a mesa. Você narra, e ele cuida do pavor.',
+      tryIt: 'Experimente o horror agora'
+    },
+    console: {
+      title: 'Experimente o horror agora',
+      lead: 'Uma mesinha tirada do app de verdade, com os mesmos sintetizadores, no seu navegador. Ponha os fones.',
+      light: 'Acender o lampião',
+      lightDetail: 'liga o som',
+      unsupported: 'Este navegador não consegue tocar a mesa. Qualquer Chrome, Edge, Firefox ou Safari recente consegue.',
+      failed: 'O navegador não deixou o som começar. Tente mais uma vez.',
+      stop: 'Apagar o lampião',
+      mute: 'Silenciar',
+      unmute: 'Ligar o som',
+      floating: 'Som da mini-mesa',
+      backToTable: 'Voltar à mesa',
+      listening: 'O que você ouve',
+      off: 'O lampião está apagado.',
+      bed: {
+        title: 'No gramofone',
+        waltz: 'Uma valsa dos anos 1920',
+        cosmic: 'Drone cósmico',
+        none: 'Silêncio'
+      },
+      sanity: {
+        title: 'Sanidade do grupo',
+        slider: 'Sanidade média do grupo',
+        average: 'Média {value}',
+        stops: { normal: 'Limpo', stressed: 'Abalado', broken: 'Quebrado', abyss: 'No Abismo' },
+        hear: {
+          normal: 'A música como foi gravada.',
+          stressed: 'O disco empena um pouco, e um eco fica para trás.',
+          broken: 'A agulha salta. Alguém sussurra entre duas notas.',
+          abyss: 'A música afunda na água, e os sussurros estão dentro da sua cabeça.'
+        }
+      },
+      mythos: {
+        title: 'Mythos Meter',
+        levels: ['Investigação', 'Presságio', 'Encontro'],
+        details: ['só a ambiência', 'drone grave', 'coração e drone'],
+        vacuum: 'Vácuo',
+        vacuumDetail: 'corta tudo de uma vez',
+        vacuumHear: 'Tudo parou em 50 milissegundos. Só resta o zumbido de uma sala vazia.'
+      },
+      push: {
+        title: 'Forçar a Rolagem',
+        lead: 'Os dados estão no ar.',
+        hold: 'Segurar a tensão',
+        holding: 'Tensão no ar',
+        success: 'Sucesso',
+        fail: 'Desastre',
+        hearHold: 'A música recua, e um coração acelera até você decidir.',
+        hearSuccess: 'Alívio. A música volta.',
+        hearFail: 'Silêncio, e então o sino.'
+      },
+      chase: {
+        title: 'Perseguição',
+        lead: 'Há algo atrás deles. Escolha a que distância.',
+        distances: { 5: 'Distante', 4: 'Vantagem', 3: 'Em rota', 2: 'Perto', 1: 'Na nuca' },
+        bpm: '{bpm} BPM',
+        distance: 'Distância {distance}',
+        escaped: 'Escaparam',
+        caught: 'Foram pegos',
+        hear: 'A trilha corre a {bpm} batidas por minuto. Com fones, quem persegue dá voltas em você.',
+        hearEscaped: 'Um longo suspiro.',
+        hearCaught: 'Ele os alcançou.'
+      },
+      note: 'Tudo aqui é sintetizado no seu navegador. Nada é gravado e nada é enviado.'
+    },
+    pillars: {
+      title: 'O que ele faz enquanto você narra',
+      sanity: {
+        title: 'As regras da loucura, no som',
+        text: 'O Tenebrisona conhece as regras de Sanidade da 7ª edição. Você clica na perda, e ele acompanha o teste de INT, o total do dia e a média do grupo. Conforme a mesa enlouquece, a música desafina, salta e afunda.',
+        points: [
+          'Os 10 surtos de loucura da Tabela VII, cada um com seus sons, até você encerrar.',
+          'Sussurros privados: o jogador lê um QR Code, e só o fone dele ouve as vozes.',
+          'Funciona no Wi-Fi de casa e, pelo Foundry VTT, para quem joga on-line.'
+        ],
+        alt: 'Investigadores no modo Preparo, com a Sanidade, o teste de INT pendente e um surto em andamento'
+      },
+      scenes: {
+        title: 'Cenas que reagem sem corte',
+        text: 'Traga o violoncelo, o coro e a chuva em camadas separadas. Elas começam juntas e seguem no mesmo passo, e o Mythos Meter abre e fecha cada uma. Quando a cena muda, a música espera o compasso e passa para o outro tom sem choque.',
+        points: [
+          'Camadas verticais por nível de tensão, com ambientes e stings próprios.',
+          'Transições no compasso, com volume constante, que levam o tom em conta.',
+          'Cenas em sequência também: uma porta, um silêncio, um grito, em um só botão.'
+        ],
+        alt: 'Editor de uma cena contínua, com as camadas de música ligadas aos níveis do Mythos Meter'
+      },
+      chase: {
+        title: 'Um maestro para a perseguição',
+        text: 'As perseguições do capítulo 7 têm locais, obstáculos e dados, e não sobra tempo para uma playlist. Diga a que distância está quem persegue: a trilha acelera, chega perto e dá voltas nos fones.',
+        points: [
+          'Cinco distâncias, de 108 a 172 batidas por minuto.',
+          'Quatro terrenos: a pé, veículo de 1920, subterrâneo e cósmico.',
+          'Se escaparem, voltam a música e a tensão de antes.'
+        ],
+        alt: 'Modo Ao Vivo com uma perseguição na distância 1, na nuca'
+      },
+      voice: {
+        title: 'A sua voz, e o que fala por ela',
+        text: 'Abra o microfone como um Profundo, como Nyarlathotep ou por um rádio de 1920. A música baixa enquanto você fala, e a sua voz chega à mesa sempre no mesmo nível, em torno de −18 LUFS.',
+        points: [
+          'Duas saídas: a mesa ouve o monstro, e o seu fone não devolve a sua voz.',
+          'Um Criador de Vozes com tom, garganta, bolhas, eco, chiado de rádio e gravação de teste.',
+          'Um bot seu do Discord toca a sessão no canal de voz, sem cabo virtual.'
+        ],
+        alt: 'Criador de Vozes, com as vozes nativas e os controles de teste',
+        link: 'Vozes prontas para importar'
+      },
+      liber: {
+        title: 'Liber Azathoth, a biblioteca',
+        text: 'Cada som da campanha tem uma ficha, com época, tom, andamento e marcadores. Dê a ele uma capa de coleções em domínio público e ache-o por qualquer palavra. Os seus arquivos nunca mudam: corte e volume são só anotações na margem.',
+        points: [
+          'Acústicas de gramofone, telefone e atrás da porta, aplicadas só na hora de tocar.',
+          'Três horas de chuva abrem em 3 a 9 milissegundos, até do meio.',
+          'Busca em português ou inglês, por título, nota, tom ou andamento.'
+        ],
+        alt: 'A biblioteca do Liber Azathoth, com capa, andamento e tom de cada som'
+      },
+      foundry: {
+        title: 'Uma ponte para o Foundry VTT',
+        text: 'Marque a perda na ficha do CoC7 e a música quebra sozinha. Rolagens forçadas, combate, perseguições e mapas também chegam ao app, e os sussurros privados voltam para o navegador do jogador certo.',
+        points: [
+          'Um módulo gratuito para o Foundry 12 a 14, que o próprio app exporta.',
+          'Botões nos seus Journals que tocam uma cena ou começam uma perseguição.',
+          'A ponte só escuta dentro do seu computador, com um token.'
+        ],
+        alt: 'Ajustes do Foundry VTT no app, com a ponte conectada',
+        link: 'Como conectar'
+      }
+    },
+    closing: {
+      title: 'A mesa está esperando',
+      text: 'É gratuito, e vai continuar assim. Se assustar os seus jogadores, conte para a gente.',
+      community: 'Entrar na comunidade',
+      manual: 'Ler o manual'
+    }
+  },
+
+  downloadPage: {
+    title: 'Leve o grimório para casa',
+    lead: 'Gratuito, sem conta e sem versão paga. Tudo roda no seu computador.',
+    tableCaption: 'Pacotes da versão {version}',
+    columns: { system: 'Sistema', file: 'Arquivo', size: 'Tamanho', hash: 'SHA-256' },
+    kinds: {
+      'windows-installer': { name: 'Windows, instalador', detail: 'Põe o app no menu Iniciar' },
+      'windows-portable': { name: 'Windows, portátil', detail: 'Um arquivo só, sem instalar' },
+      'linux-appimage': { name: 'Linux, AppImage', detail: 'Experimental: ainda não testado à mão' }
+    },
+    mac: { name: 'macOS', detail: 'Sem pacote oficial. Rode pelo código-fonte' },
+    source: { name: 'Código-fonte', detail: 'Qualquer sistema com Node.js 24' },
+    get: 'Baixar',
+    pending: 'Ainda não publicado',
+    howTo: 'Ver como',
+    sums: 'Todos os hashes, em SHA256SUMS.txt',
+    noHash: 'Em SHA256SUMS.txt',
+    emptyTitle: 'O primeiro instalador ainda não saiu',
+    empty: 'Nada foi publicado nos lançamentos até agora, então não há arquivo nem hash para mostrar. Esta página muda sozinha quando a primeira versão sair. Até lá, o app roda pelo código-fonte.',
+    installTitle: 'Instalar e atualizar',
+    install: {
+      windows: {
+        title: 'No Windows',
+        steps: [
+          'Baixe o instalador acima. Se preferir não instalar nada, leve a versão portátil.',
+          'Compare o SHA-256, com o comando abaixo. Ele precisa ser igual ao publicado.',
+          'Abra o arquivo. Se o SmartScreen mostrar um aviso, escolha “Mais informações” e depois “Executar assim mesmo”.',
+          'Para atualizar, instale a versão nova por cima da antiga. As suas campanhas ficam, e o banco ganha uma cópia antes de cada mudança de formato.'
+        ]
+      },
+      linux: {
+        title: 'No Linux',
+        steps: [
+          'Baixe o AppImage acima.',
+          'Torne-o executável e abra-o, com os comandos abaixo.',
+          'Para atualizar, troque o arquivo pelo novo.'
+        ]
+      }
+    },
+    requirementsTitle: 'O que o computador precisa ter',
+    requirements: [
+      ['Sistema', 'O Windows 11 de 64 bits é onde ele é desenvolvido e testado. O Linux é experimental.'],
+      ['Tela', '800 × 600 ou maior. Foi desenhado para um notebook ao lado do escudo do Guardião.'],
+      ['Som', 'Uma saída basta. Com duas, o Guardião escuta um som antes da mesa.'],
+      ['Internet', 'Não é preciso para jogar. Só para o Discord, as capas e o que se baixa de um link.']
+    ],
+    sourceTitle: 'Rodar pelo código-fonte',
+    sourceLead: 'Você precisa do {git} e do {node} 24.15 ou mais novo, da linha 24. Depois:',
+    sourceNote: 'A primeira vez baixa o Electron e pode levar alguns minutos. Para montar um pacote para o seu sistema, rode o comando dele:',
+    foundryTitle: 'Módulo para o Foundry VTT',
+    foundry: 'O módulo vem dentro do app: ligue a ponte nas Configurações e escolha “Exportar módulo Foundry VTT”. O código e o guia completo estão no GitHub.',
+    foundryLink: 'Abrir o módulo no GitHub',
+    foundryDocs: 'Ler como conectar'
+  },
+
+  packsPage: {
+    title: 'Packs e vozes',
+    lead: 'Vozes para os monstros e sons para as salas, livres para usar na sua mesa e para mudar.',
+    submit: 'Enviar seu pack ou voz da comunidade',
+    voicesTitle: 'Vozes prontas para importar',
+    voicesLead: 'Baixe o arquivo e abra Liber Azathoth > Criador de Vozes > Importar voz. Lá, tudo pode ser ajustado.',
+    downloadVoice: 'Baixar voz',
+    dials: {
+      pitch_semitones: 'Tom',
+      formant_shift: 'Garganta',
+      distortion_drive: 'Rosnado',
+      echo_feedback: 'Eco',
+      reverb_mix: 'Cripta',
+      radio_mix: 'Rádio',
+      bubble_depth: 'Bolhas',
+      stereo_spread: 'Duas bocas'
+    },
+    acting: 'Como falar',
+    audioTitle: 'Packs de som',
+    preparing: 'Em preparação',
+    listen: 'Ouvir um esboço',
+    stopListening: 'Parar',
+    previewNote: 'O esboço é tocado pelos sintetizadores do app, no seu navegador. Não é uma gravação do pack.',
+    license: 'Licença',
+    credits: 'De',
+    openPack: 'Abrir o pack',
+    followPack: 'Acompanhar o pack',
+    submitTitle: 'Traga o seu para a mesa',
+    submitSteps: [
+      'No app, exporte a voz pelo Criador de Vozes, ou reúna os sons do seu pack.',
+      'Confira a licença. Para sons, pedimos CC0 ou CC BY, com a origem de cada arquivo. Gravações de filmes, jogos e discos comerciais não podem entrar.',
+      'Abra o formulário abaixo, responda às perguntas e anexe o arquivo. Se você conhece Git, um pull request também serve.'
+    ],
+    submitGuide: 'Guia para pull requests',
+    submissionTitle: 'Pack ou voz da comunidade: ',
+    submissionBody: '### O que é?\nUma voz ou um pack de sons? Conte para que serve na mesa.\n\n### Licença\nCC0 ou CC BY 4.0. Escreva a origem e o autor de cada arquivo.\n\n### Créditos\nComo você quer que o seu nome apareça?\n\n### Arquivo\nArraste o .json da voz (dentro de um .zip) para cá, ou cole o link do pack.\n\n- [ ] Fui eu que fiz, ou a licença permite compartilhar.\n- [ ] Não há gravação de filme, jogo ou disco comercial, nem texto de livro de regras.\n'
+  },
+
+  docsPage: {
+    title: 'O manual do Guardião',
+    lead: 'Capítulos curtos, para ler antes da sessão. Comece pelo primeiro.',
+    navLabel: 'Capítulos',
+    onThisPage: 'Nesta página',
+    previous: 'Capítulo anterior',
+    next: 'Próximo capítulo',
+    edit: 'Melhorar esta página no GitHub',
+    all: 'Todos os capítulos'
+  },
+
+  communityPage: {
+    title: 'Em volta da mesa',
+    lead: 'O Tenebrisona é feito às claras, por quem mestra. Pergunte, sugira, discorde.',
+    doors: {
+      question: { title: 'Fazer uma pergunta', text: 'Instalação, placa de som, regras. Nenhuma dúvida é pequena demais.' },
+      idea: { title: 'Sugerir uma ideia', text: 'O que fez falta na sua última sessão?' },
+      show: { title: 'Mostrar a sua mesa', text: 'Packs, vozes e histórias de quem não voltou.' },
+      bug: { title: 'Relatar um problema', text: 'Com um formulário guiado, em português ou inglês.' }
+    },
+    boardTitle: 'O que a mesa pede',
+    ideasTitle: 'Ideias mais votadas',
+    ideasEmpty: 'Nenhuma ideia está aberta ainda. A primeira fica no topo.',
+    ideasAction: 'Sugerir a primeira',
+    voteHint: 'Para votar, abra a ideia e reaja com o polegar para cima.',
+    helpTitle: 'Trabalho para mãos novas',
+    helpEmpty: 'Nenhuma tarefa está marcada para quem chega agora. O guia de contribuição mostra outros jeitos de ajudar.',
+    helpAction: 'Ler o guia',
+    votes: '{count} votos',
+    comments: '{count} comentários',
+    talkTitle: 'Conversa',
+    talkLead: 'As mensagens ficam no GitHub Discussions, então é preciso uma conta do GitHub para escrever. Para ler, não.',
+    talkClosedTitle: 'A conversa está no GitHub',
+    talkClosed: 'Os comentários ainda não aparecem nesta página. Enquanto isso, tudo acontece nas Discussions do projeto.',
+    talkOpen: 'Abrir as Discussions',
+    noScript: 'Os comentários precisam de JavaScript.'
+  },
+
+  changelogPage: {
+    title: 'Mudanças',
+    lead: 'O que mudou em cada versão, escrito para quem fica atrás do escudo.',
+    rss: 'Acompanhar por RSS',
+    unreleased: 'Ainda não lançado',
+    published: 'Publicada em {date}',
+    inDevelopment: 'Em desenvolvimento, sem instalador publicado',
+    onGitHub: 'Ver no GitHub',
+    fullHistory: 'Todos os lançamentos no GitHub'
+  },
+
+  notFound: {
+    title: 'Esta página foi arrancada',
+    text: 'Talvez o endereço esteja errado, ou talvez alguém não quisesse que você a lesse.',
+    home: 'Voltar à capa'
+  },
+
+  rss: { title: 'Lançamentos do Tenebrisona', description: 'Novas versões do Tenebrisona, o soundboard gratuito para Call of Cthulhu.' }
+}
