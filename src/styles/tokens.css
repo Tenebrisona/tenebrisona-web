@@ -1,0 +1,123 @@
+/* Tokens do Tenebrisona. O que cada um significa e quando usar está em DESIGN.md. */
+:root {
+  /* Superfícies, da mais funda à mais alta */
+  --color-ink: #0a1416;
+  --surface-sunken: #100d0b;
+  --color-leather: #15110e;
+  --surface: #1d1814;
+  --surface-raised: #26201a;
+  --surface-selected: #3b2f22;
+
+  /* Sem conteúdo: o fundo atrás de tudo, o véu sob um modal e o realce ao passar o cursor */
+  --backdrop: #04090a;
+  --veil: rgba(6, 12, 13, 0.75);
+  --tint: rgba(192, 160, 128, 0.12);
+
+  /* Texto */
+  --color-bone-bright: #ece2d0;
+  --color-bone: #d8cbb8;
+  --color-bone-dim: #a89a86;
+
+  /* Linhas: --line separa conteúdo; --line-control desenha controles, com 3:1 */
+  --line-soft: #3a2f25;
+  --line: #4a3b2c;
+  --line-control: #806a52;
+
+  /* Acento */
+  --color-brass: #c0a080;
+  --color-brass-bright: #d3b594;
+  --color-brass-dim: #6b5842;
+  --color-lamp: #e6bd7d;
+  /* O que falta do anel de um som que toca */
+  --ring-track: color-mix(in srgb, var(--color-lamp) 38%, transparent);
+
+  /* Acabamento de latão e couro. O Ao Vivo desliga os que valem para controles (session.css) */
+  --edge-light: rgba(236, 226, 208, 0.08);
+  --frame-line: color-mix(in srgb, var(--color-brass-dim) 75%, var(--line));
+  --rule-brass: linear-gradient(to right, var(--color-brass-dim), var(--line) 55%, transparent);
+  --rule-brass-center: linear-gradient(to right, transparent, var(--color-brass-dim), transparent);
+  --brass-face: linear-gradient(to bottom, var(--color-brass-bright), var(--color-brass) 55%);
+  --tag-face: color-mix(in srgb, var(--surface-sunken) 55%, transparent);
+  --plaque-face: linear-gradient(to bottom, color-mix(in srgb, var(--color-leather) 88%, transparent), color-mix(in srgb, var(--color-ink) 90%, transparent));
+  /* A luz no alto de uma tecla, e a sombra dentro do que está apertado ou escavado */
+  --key-light: inset 0 1px 0 var(--edge-light);
+  --key-sunk: inset 0 2px 3px rgba(0, 0, 0, 0.35);
+
+  /* Sanidade do grupo */
+  --sanity-normal: var(--color-bone-bright);
+  --sanity-stressed: var(--color-lamp);
+  --sanity-broken: #ec9a6c;
+  --sanity-abyss: #ff8f78;
+
+  /* Mythos Meter */
+  --mythos-2: #5c4326;
+  --mythos-3: #6e2f20;
+  --vacuum: #050403;
+
+  /* Cores de marcador que o Guardião dá a um som, com 3:1 sobre os botões. Só no Preparo e no Liber */
+  --accent-amber: #dd9a3a;
+  --accent-crimson: #d06a62;
+  --accent-verdigris: #5faf9b;
+  --accent-abyss: #8590d0;
+  --accent-sepia: #b0906c;
+
+  /* Só o microfone aberto usa este vermelho */
+  --live: #b8321f;
+  --live-text: #fff4ec;
+
+  /* Erro e destruição */
+  --danger-surface: #6e2f20;
+  --danger-line: #a65b45;
+  --danger-line-strong: #c9745b;
+  --danger-text: #f0c4b4;
+  --danger-text-strong: #fbe6de;
+  --danger-quiet: #e0a08c;
+
+  /* Deu certo; também one-shot, ao lado do bronze das campanhas */
+  --success: #8fbcae;
+
+  /* A luz de cada selo da tela inicial e do console, irmã da que o eclipse ganha ao apontá-lo. Só para eles */
+  --aura-lantern: #e8b866;
+  --aura-depths: #5fd3ac;
+  --aura-astral: #b3a9ee;
+  --aura-dusk: #ea7a5c;
+
+  /* A capa atrás do texto de um botão: o tom da imagem, quanto dela aparece e o véu, mais fechado do lado do texto.
+     Juntos, mantêm 4.5:1 sobre uma imagem toda branca (e2e/button-covers.e2e.mjs) */
+  --cover-tone: saturate(0.75) brightness(0.7);
+  --cover-rest: 0.85;
+  --cover-on: 0.65;
+  --cover-veil: linear-gradient(to right, color-mix(in srgb, var(--color-leather) 82%, transparent) 35%, color-mix(in srgb, var(--color-ink) 62%, transparent));
+  --cover-veil-on: linear-gradient(to right, color-mix(in srgb, var(--surface-selected) 82%, transparent) 35%, color-mix(in srgb, var(--surface-selected) 62%, transparent));
+  --cover-text-shadow: 0 1px 2px rgba(4, 9, 10, 0.9);
+
+  /* Letras */
+  --font-title: 'AonCariCeltic', serif;
+  --font-display: 'IM Fell English', Georgia, serif;
+  --font-ui: 'Source Sans 3', 'Segoe UI', sans-serif;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.125rem;
+
+  /* Espaço */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Forma */
+  --radius-s: 3px;
+  --radius: 6px;
+  --shadow-raised: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.6);
+  --shadow-plaque: 0 0.25rem 0.75rem rgba(2, 5, 6, 0.5);
+  --shadow-overlay: 0 1.5rem 4rem rgba(0, 0, 0, 0.8);
+
+  /* Movimento */
+  --time-fast: 160ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

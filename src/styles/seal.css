@@ -1,0 +1,260 @@
+/* Botão de selo: o alvo é o botão inteiro, e só o selo se move, para o alvo não fugir do cursor */
+.seal-button {
+  --aura: var(--aura-lantern);
+  --spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  position: relative;
+  box-sizing: border-box;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  box-shadow: none;
+  color: var(--color-bone);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* O cursor aponta sempre o botão. Se apontasse o texto, que some quando o console vira
+   barra, o navegador manteria o botão aceso, com a dica, mesmo depois de o cursor sair */
+.seal-button > * {
+  pointer-events: none;
+}
+
+.seal-button.is-depths { --aura: var(--aura-depths); }
+.seal-button.is-astral { --aura: var(--aura-astral); }
+.seal-button.is-dusk { --aura: var(--aura-dusk); }
+
+.seal-button:focus-visible {
+  outline: 2px solid var(--color-lamp);
+  outline-offset: 4px;
+}
+
+.seal {
+  --seal-size: 6.5rem;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--seal-size);
+  height: var(--seal-size);
+  transition: scale 360ms var(--spring), translate 360ms var(--spring), filter 260ms ease-out;
+}
+
+.seal > *,
+.seal-core > * {
+  grid-area: 1 / 1;
+}
+
+/* A luz que escapa por trás do medalhão. Por cima, ela tingiria o prato de cada selo de uma cor */
+.seal-aura {
+  z-index: -1;
+  width: 190%;
+  height: 190%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--aura) 46%, transparent) 26%, color-mix(in srgb, var(--aura) 13%, transparent) 48%, transparent 68%);
+  opacity: 0.22;
+  transform: scale(0.7);
+  transition: opacity 420ms ease-out, transform 420ms ease-out;
+}
+
+/* Latão fundido: a luz vem do alto, um pouco da esquerda, e volta mais fraca de baixo.
+   Por dentro, o poço escuro em que o prato afunda */
+.seal-rim {
+  width: 98%;
+  height: 98%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, var(--color-ink) 89.5%, transparent 91%),
+    conic-gradient(
+      from -28deg,
+      #f6dfb6,
+      var(--color-brass-bright) 7%,
+      var(--color-brass) 15%,
+      var(--color-brass-dim) 27%,
+      #33281c 40%,
+      var(--color-brass-dim) 50%,
+      #2a2118 60%,
+      var(--color-brass-dim) 74%,
+      var(--color-brass) 86%,
+      #f6dfb6
+    );
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 240, 210, 0.75),
+    inset 0 -1.5px 1.5px rgba(5, 3, 2, 0.75),
+    0 1px 0 rgba(2, 5, 6, 0.9),
+    0 0.45em 0.8em rgba(2, 5, 6, 0.75),
+    0 0.15em 0.3em rgba(2, 5, 6, 0.8);
+  transition: box-shadow 320ms ease-out;
+}
+
+.seal-marks,
+.seal-runes,
+.seal-lines {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-brass);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Os graus são riscados no metal: escuros */
+.seal-marks {
+  stroke: #1c140c;
+  stroke-width: 0.6;
+  opacity: 0.8;
+  transition: opacity 260ms ease-out;
+}
+
+/* O que afunda ao clicar */
+.seal-core {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transition: scale 260ms var(--spring);
+}
+
+/* Obsidiana côncava: o alto fica na sombra do aro, e o fundo devolve a luz */
+.seal-plate {
+  width: 87.5%;
+  height: 87.5%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 118%, color-mix(in srgb, var(--color-brass) 16%, transparent), transparent 52%),
+    radial-gradient(circle at 50% 46%, #04090b 32%, #0a1416 62%, #162224 100%);
+  box-shadow:
+    inset 0 0.35em 0.7em rgba(0, 0, 0, 0.95),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.8),
+    inset 0 -1.5px 1px color-mix(in srgb, var(--color-brass) 38%, transparent);
+}
+
+.seal-lines {
+  stroke-width: 0.8;
+}
+
+.seal-circle {
+  r: 34px;
+  stroke-width: 0.7;
+  opacity: 0.6;
+  transition: stroke 260ms ease-out, opacity 260ms ease-out, r 260ms ease-out;
+}
+
+.seal-runes {
+  stroke-width: 1.05;
+  opacity: 0.78;
+  animation: seal-turn 140s linear infinite;
+  transition: opacity 260ms ease-out, stroke 260ms ease-out;
+}
+
+/* O giro lento é contínuo; o impulso ao apontar é do traçado, para não dar salto na volta */
+.seal-runes path {
+  transition: transform 1500ms var(--ease-out);
+}
+
+.seal-burst {
+  width: 98%;
+  height: 98%;
+  box-sizing: border-box;
+  border: 2px solid var(--aura);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.seal-icon {
+  position: relative;
+  display: flex;
+  color: var(--color-brass-bright);
+  font-size: calc(var(--seal-size) * 0.4);
+  filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.9));
+  perspective: 6em;
+  transition: color 240ms ease-out, scale 260ms ease-out;
+}
+
+/* Pequeno, fica o medalhão com uma figura simples */
+.seal.is-small {
+  --seal-size: 2.75rem;
+}
+
+.is-small .seal-aura {
+  opacity: 0;
+}
+
+.is-small :is(.seal-marks, .seal-runes) {
+  opacity: 0;
+  animation-play-state: paused;
+}
+
+.is-small .seal-circle {
+  r: 38px;
+}
+
+.is-small .seal-icon {
+  scale: 1.2;
+}
+
+/* Aceso, o anel dos pequenos é o que se vê de longe */
+.seal-button:is(:hover, :focus-visible, [aria-pressed='true'], [aria-current]):not([aria-disabled='true']) .is-small .seal-circle {
+  stroke-width: 3;
+}
+
+/* Desperto: apontado, com o foco, ligado ou aberto. Um cursor parado sobre a tela que acabou de
+   chegar ([data-still]) não aponta nada */
+.seal-button:is(:hover, :focus-visible):not([aria-disabled='true']) .seal {
+  scale: 1.06;
+  translate: 0 -0.3rem;
+}
+
+.seal-button:is(:hover, :focus-visible):not([aria-disabled='true']) .seal.is-small {
+  translate: 0 -1px;
+}
+
+.seal-button:is(:hover, :focus-visible, [aria-pressed='true'], [aria-current]):not([aria-disabled='true']) :is(.seal-circle, .seal:not(.is-small) .seal-runes) {
+  stroke: var(--aura);
+  opacity: 1;
+}
+
+.seal-button:is(:hover, :focus-visible, [aria-pressed='true'], [aria-current]):not([aria-disabled='true']) .seal-icon {
+  color: var(--color-bone-bright);
+}
+
+.seal-button:is(:hover, :focus-visible):not([aria-disabled='true']) .seal-aura {
+  opacity: 1;
+  transform: none;
+}
+
+.seal-button:is([aria-pressed='true'], [aria-current]) .seal-aura {
+  opacity: 0.6;
+  transform: scale(0.85);
+}
+
+.seal-button:is(:hover, :focus-visible):not([aria-disabled='true']) .seal-runes path {
+  transform: rotate(60deg);
+}
+
+/* Ao clicar, só o prato cede: o aro fica, e o vão escuro aparece em volta dele */
+.seal-button:active:not([aria-disabled='true']) .seal-core {
+  scale: 0.92;
+  transition: scale 65ms ease-out;
+}
+
+@keyframes seal-turn {
+  to { transform: rotate(360deg); }
+}
+
+/* Parado, o selo ainda acende: é a resposta, não o enfeite */
+@media (prefers-reduced-motion: reduce) { .seal-button :is(.seal, .seal *) {
+  animation: none;
+  transition: none;
+} }
+
+@media (prefers-reduced-motion: reduce) { .seal-button:is(:hover, :focus-visible) :is(.seal, .seal.is-small, .seal-runes path) {
+  scale: none;
+  translate: none;
+  transform: none;
+} }
