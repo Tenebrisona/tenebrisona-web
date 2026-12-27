@@ -1,6 +1,5 @@
 import { readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { DISCORD_URL } from '../src/config/site'
 import { LANGS, langPaths, localPath, withoutLang } from '../src/i18n'
 import { en } from '../src/i18n/en'
 import { ptBr } from '../src/i18n/pt-br'
@@ -60,8 +59,4 @@ describe('privacy and terms', () => {
     expect([...new Set(wanted)].sort()).toEqual(Object.keys(legalPages.links).sort())
     expect(readdirSync('src/pages/[...lang]')).toEqual(expect.arrayContaining(['privacy.astro', 'terms.astro']))
   })
-})
-
-it('has a real invitation to Discord, or none', () => {
-  expect(DISCORD_URL).toMatch(/^$|^https:\/\/discord\.(gg|com\/invite)\/[\w-]+$/)
 })

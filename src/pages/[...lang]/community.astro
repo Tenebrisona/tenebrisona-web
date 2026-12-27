@@ -22,7 +22,7 @@ const doors = [
   { ...t.doors.idea, icon: GiQuillInk, url: ideaUrl, aura: 'is-astral' },
   { ...t.doors.show, icon: GiCultist, url: newDiscussionUrl('show-and-tell'), aura: 'is-depths' },
   { ...t.doors.bug, icon: GiMagnifyingGlass, url: `${ISSUES_URL}/new?template=bug.yml`, aura: 'is-dusk' },
-  ...(DISCORD_URL ? [{ ...t.doors.discord, icon: GiRoundTable, url: DISCORD_URL, aura: '' }] : [])
+  { ...t.doors.discord, icon: GiRoundTable, url: DISCORD_URL, aura: '' }
 ]
 ---
 

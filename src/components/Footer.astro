@@ -14,7 +14,7 @@ const links = [
   [localPath(lang, '/docs/'), nav.docs],
   [localPath(lang, '/community/'), nav.community],
   [localPath(lang, '/changelog/'), nav.changelog],
-  ...(DISCORD_URL ? [[DISCORD_URL, footer.discord]] : []),
+  [DISCORD_URL, footer.discord],
   [ORG_URL, footer.organization],
   [APP_URL, nav.github],
   [WEB_URL, footer.siteSource],

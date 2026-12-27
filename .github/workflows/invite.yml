@@ -1,0 +1,22 @@
+name: Invitation
+
+# The invitation to the Discord server never expires, but it can be deleted. GitHub sends an email when this fails
+on:
+  schedule:
+    - cron: '20 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Ask Discord for the server of the invitation
+        run: |
+          code=$(sed -nE "s|^export const DISCORD_URL = 'https://discord.gg/(.+)'.*|\1|p" src/config/site.ts)
+          curl --fail --silent --show-error --retry 3 "https://discord.com/api/v10/invites/$code" > invite.json
+          jq --exit-status '.expires_at == null and .guild.id == "1586515218769641545"' invite.json
