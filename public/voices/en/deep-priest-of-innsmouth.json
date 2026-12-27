@@ -1,0 +1,30 @@
+{
+  "type": "tenebrisona-voice",
+  "version": 1,
+  "voice": {
+    "name": "Deep Priest of Innsmouth",
+    "quick_knobs": [
+      "pitch_semitones",
+      "bubble_depth",
+      "reverb_mix"
+    ],
+    "npc_role": "Priest of the Esoteric Order",
+    "campaign_hint": "Harbors, reefs and flooded temples",
+    "acting_notes": "Stretch the vowels and swallow the ends of the words. Breathe through the mouth between sentences. Short phrases are easier to understand under the bubbles.",
+    "pitch_semitones": -7,
+    "formant_shift": -4,
+    "bubble_rate": 4,
+    "bubble_depth": 0.45,
+    "distortion_drive": 0.2,
+    "echo_delay_ms": 120,
+    "echo_feedback": 0.2,
+    "stereo_spread": 0.3,
+    "reverb_mix": 0.4,
+    "radio_mix": 0,
+    "eq_low_db": 4,
+    "eq_mid_db": 0,
+    "eq_high_db": -5,
+    "target_lufs": -18,
+    "output_gain": 1
+  }
+}

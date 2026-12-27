@@ -1,0 +1,14 @@
+{
+  "kind": "voice",
+  "order": 3,
+  "author": "Tenebrisona",
+  "license": "CC0-1.0",
+  "name": {
+    "en": "Miskatonic Radio, 1925",
+    "pt-br": "Transmissão Rádio Miskatonic 1925"
+  },
+  "summary": {
+    "en": "The last transmission of the expedition, in the band of an old receiver.",
+    "pt-br": "A última transmissão da expedição, na faixa de um receptor antigo."
+  }
+}

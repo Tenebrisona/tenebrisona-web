@@ -1,0 +1,14 @@
+{
+  "kind": "voice",
+  "order": 2,
+  "author": "Tenebrisona",
+  "license": "CC0-1.0",
+  "name": {
+    "en": "Deep Priest of Innsmouth",
+    "pt-br": "Sacerdote Profundo de Innsmouth"
+  },
+  "summary": {
+    "en": "A sermon that comes through water and gills.",
+    "pt-br": "Um sermão que chega através da água e das guelras."
+  }
+}

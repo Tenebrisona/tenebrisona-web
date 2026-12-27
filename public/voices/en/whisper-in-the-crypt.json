@@ -1,0 +1,30 @@
+{
+  "type": "tenebrisona-voice",
+  "version": 1,
+  "voice": {
+    "name": "Whisper in the Crypt",
+    "quick_knobs": [
+      "reverb_mix",
+      "echo_feedback",
+      "formant_shift"
+    ],
+    "npc_role": "The one who was buried here",
+    "campaign_hint": "Tombs, chapels and cellars",
+    "acting_notes": "Really whisper, close to the microphone and a little to its side. Say little, and let the echo finish before the next sentence.",
+    "pitch_semitones": 1,
+    "formant_shift": 3,
+    "bubble_rate": 0,
+    "bubble_depth": 0,
+    "distortion_drive": 0,
+    "echo_delay_ms": 430,
+    "echo_feedback": 0.5,
+    "stereo_spread": 0.9,
+    "reverb_mix": 0.75,
+    "radio_mix": 0,
+    "eq_low_db": -8,
+    "eq_mid_db": 1,
+    "eq_high_db": 4,
+    "target_lufs": -20,
+    "output_gain": 1
+  }
+}

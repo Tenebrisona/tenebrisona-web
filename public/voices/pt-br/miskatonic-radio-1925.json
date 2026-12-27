@@ -1,0 +1,29 @@
+{
+  "type": "tenebrisona-voice",
+  "version": 1,
+  "voice": {
+    "name": "Transmissão Rádio Miskatonic 1925",
+    "quick_knobs": [
+      "radio_mix",
+      "distortion_drive"
+    ],
+    "npc_role": "Locutor ou operador de rádio",
+    "campaign_hint": "Notícias, expedições e pedidos de socorro",
+    "acting_notes": "Pronuncie cada palavra até o fim e comece pelo prefixo da estação. Quando o sinal falhar, pare no meio de uma palavra e espere.",
+    "pitch_semitones": 0,
+    "formant_shift": 0,
+    "bubble_rate": 0,
+    "bubble_depth": 0,
+    "distortion_drive": 0.18,
+    "echo_delay_ms": 60,
+    "echo_feedback": 0.08,
+    "stereo_spread": 0,
+    "reverb_mix": 0,
+    "radio_mix": 0.95,
+    "eq_low_db": -10,
+    "eq_mid_db": 4,
+    "eq_high_db": -8,
+    "target_lufs": -18,
+    "output_gain": 1
+  }
+}

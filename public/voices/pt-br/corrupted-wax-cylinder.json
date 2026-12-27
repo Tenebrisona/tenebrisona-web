@@ -1,0 +1,30 @@
+{
+  "type": "tenebrisona-voice",
+  "version": 1,
+  "voice": {
+    "name": "Cilindro de Cera Corrompido",
+    "quick_knobs": [
+      "radio_mix",
+      "pitch_semitones",
+      "distortion_drive"
+    ],
+    "npc_role": "Gravação de um professor desaparecido",
+    "campaign_hint": "Arquivos, provas e diários ditados",
+    "acting_notes": "Leia como quem dita anotações: data, lugar, observação. Só perca a calma no fim. Serve para um handout que os jogadores escutam.",
+    "pitch_semitones": -2,
+    "formant_shift": -1,
+    "bubble_rate": 2,
+    "bubble_depth": 0.12,
+    "distortion_drive": 0.45,
+    "echo_delay_ms": 90,
+    "echo_feedback": 0.15,
+    "stereo_spread": 0,
+    "reverb_mix": 0.1,
+    "radio_mix": 0.7,
+    "eq_low_db": -12,
+    "eq_mid_db": 6,
+    "eq_high_db": -12,
+    "target_lufs": -18,
+    "output_gain": 1
+  }
+}

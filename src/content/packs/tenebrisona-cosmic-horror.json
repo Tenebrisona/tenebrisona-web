@@ -1,0 +1,16 @@
+{
+  "kind": "audio",
+  "order": 1,
+  "author": "Tenebrisona",
+  "license": "CC0-1.0",
+  "status": "preparing",
+  "url": "https://github.com/Tenebrisona",
+  "name": {
+    "en": "Tenebrisona Cosmic Horror Pack",
+    "pt-br": "Tenebrisona Cosmic Horror Pack"
+  },
+  "summary": {
+    "en": "The official pack: rooms that breathe, drones, stings and whispers, all CC0. It will live in the Tenebrisona/audio-packs repository, which is not open yet.",
+    "pt-br": "O pack oficial: salas que respiram, drones, stings e sussurros, tudo em CC0. Vai morar no repositório Tenebrisona/audio-packs, que ainda não foi aberto."
+  }
+}

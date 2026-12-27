@@ -1,0 +1,14 @@
+{
+  "kind": "voice",
+  "order": 5,
+  "author": "Tenebrisona",
+  "license": "CC0-1.0",
+  "name": {
+    "en": "Corrupted Wax Cylinder",
+    "pt-br": "Cilindro de Cera Corrompido"
+  },
+  "summary": {
+    "en": "A dictated journal that someone tried to melt.",
+    "pt-br": "Um diário ditado que alguém tentou derreter."
+  }
+}

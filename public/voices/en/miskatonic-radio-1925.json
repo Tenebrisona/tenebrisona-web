@@ -1,0 +1,29 @@
+{
+  "type": "tenebrisona-voice",
+  "version": 1,
+  "voice": {
+    "name": "Miskatonic Radio, 1925",
+    "quick_knobs": [
+      "radio_mix",
+      "distortion_drive"
+    ],
+    "npc_role": "Announcer or radio operator",
+    "campaign_hint": "News, expeditions and calls for help",
+    "acting_notes": "Pronounce each word to the end and begin with the call sign. When the signal fails, stop in the middle of a word and wait.",
+    "pitch_semitones": 0,
+    "formant_shift": 0,
+    "bubble_rate": 0,
+    "bubble_depth": 0,
+    "distortion_drive": 0.18,
+    "echo_delay_ms": 60,
+    "echo_feedback": 0.08,
+    "stereo_spread": 0,
+    "reverb_mix": 0,
+    "radio_mix": 0.95,
+    "eq_low_db": -10,
+    "eq_mid_db": 4,
+    "eq_high_db": -8,
+    "target_lufs": -18,
+    "output_gain": 1
+  }
+}

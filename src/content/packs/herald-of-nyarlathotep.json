@@ -1,0 +1,14 @@
+{
+  "kind": "voice",
+  "order": 1,
+  "author": "Tenebrisona",
+  "license": "CC0-1.0",
+  "name": {
+    "en": "Herald of Nyarlathotep",
+    "pt-br": "Arauto de Nyarlathotep"
+  },
+  "summary": {
+    "en": "A courteous voice that answers from both sides of the room.",
+    "pt-br": "Uma voz cortês que responde dos dois lados da sala."
+  }
+}

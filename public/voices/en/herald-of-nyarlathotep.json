@@ -1,0 +1,30 @@
+{
+  "type": "tenebrisona-voice",
+  "version": 1,
+  "voice": {
+    "name": "Herald of Nyarlathotep",
+    "quick_knobs": [
+      "pitch_semitones",
+      "distortion_drive",
+      "echo_feedback"
+    ],
+    "npc_role": "Messenger of the Crawling Chaos",
+    "campaign_hint": "Cults, prophecies and bargains",
+    "acting_notes": "Speak slowly and politely, as someone who already knows the answer. Leave a pause after each name: the echo fills it. Never raise your voice.",
+    "pitch_semitones": -4,
+    "formant_shift": -2,
+    "bubble_rate": 0,
+    "bubble_depth": 0,
+    "distortion_drive": 0.35,
+    "echo_delay_ms": 300,
+    "echo_feedback": 0.4,
+    "stereo_spread": 1,
+    "reverb_mix": 0.55,
+    "radio_mix": 0,
+    "eq_low_db": 3,
+    "eq_mid_db": 0,
+    "eq_high_db": -2,
+    "target_lufs": -18,
+    "output_gain": 1
+  }
+}

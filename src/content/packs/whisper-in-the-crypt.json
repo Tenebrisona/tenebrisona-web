@@ -1,0 +1,14 @@
+{
+  "kind": "voice",
+  "order": 4,
+  "author": "Tenebrisona",
+  "license": "CC0-1.0",
+  "name": {
+    "en": "Whisper in the Crypt",
+    "pt-br": "Sussurro na Cripta"
+  },
+  "summary": {
+    "en": "Thin, close and repeated by the stone.",
+    "pt-br": "Fina, próxima e repetida pela pedra."
+  }
+}

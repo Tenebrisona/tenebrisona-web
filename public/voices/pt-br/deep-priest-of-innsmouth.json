@@ -1,0 +1,30 @@
+{
+  "type": "tenebrisona-voice",
+  "version": 1,
+  "voice": {
+    "name": "Sacerdote Profundo de Innsmouth",
+    "quick_knobs": [
+      "pitch_semitones",
+      "bubble_depth",
+      "reverb_mix"
+    ],
+    "npc_role": "Sacerdote da Ordem Esotérica",
+    "campaign_hint": "Portos, recifes e templos inundados",
+    "acting_notes": "Estique as vogais e engula o fim das palavras. Respire pela boca entre as frases. Frases curtas se entendem melhor sob as bolhas.",
+    "pitch_semitones": -7,
+    "formant_shift": -4,
+    "bubble_rate": 4,
+    "bubble_depth": 0.45,
+    "distortion_drive": 0.2,
+    "echo_delay_ms": 120,
+    "echo_feedback": 0.2,
+    "stereo_spread": 0.3,
+    "reverb_mix": 0.4,
+    "radio_mix": 0,
+    "eq_low_db": 4,
+    "eq_mid_db": 0,
+    "eq_high_db": -5,
+    "target_lufs": -18,
+    "output_gain": 1
+  }
+}

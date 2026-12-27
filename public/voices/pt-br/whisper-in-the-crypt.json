@@ -1,0 +1,30 @@
+{
+  "type": "tenebrisona-voice",
+  "version": 1,
+  "voice": {
+    "name": "Sussurro na Cripta",
+    "quick_knobs": [
+      "reverb_mix",
+      "echo_feedback",
+      "formant_shift"
+    ],
+    "npc_role": "Quem foi enterrado aqui",
+    "campaign_hint": "Túmulos, capelas e porões",
+    "acting_notes": "Sussurre de verdade, perto do microfone e um pouco de lado. Diga pouco, e deixe o eco acabar antes da próxima frase.",
+    "pitch_semitones": 1,
+    "formant_shift": 3,
+    "bubble_rate": 0,
+    "bubble_depth": 0,
+    "distortion_drive": 0,
+    "echo_delay_ms": 430,
+    "echo_feedback": 0.5,
+    "stereo_spread": 0.9,
+    "reverb_mix": 0.75,
+    "radio_mix": 0,
+    "eq_low_db": -8,
+    "eq_mid_db": 1,
+    "eq_high_db": 4,
+    "target_lufs": -20,
+    "output_gain": 1
+  }
+}
