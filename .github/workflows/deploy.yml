@@ -6,22 +6,46 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  repository_dispatch:
-    types: [app-release]
+  # Looks for a new release of the app. A public repository can be read without any secret,
+  # while an event sent by the app would need a personal token that expires
+  schedule:
+    - cron: '7,22,37,52 * * * *'
 
 permissions:
   contents: read
-
-concurrency:
-  group: deploy
-  cancel-in-progress: false
+  actions: read
 
 env:
   WRANGLER: wrangler@4.177.0
   PROJECT: tenebrisona
 
 jobs:
+  news:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      found: ${{ steps.look.outputs.found }}
+    steps:
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: Tenebrisona/tenebrisona-app
+        # Every successful run saw the releases that existed when it was created. One that failed does not count
+        run: |
+          since=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy.yml --branch main --status success --limit 1 --json createdAt --jq '.[0].createdAt // ""')
+          release=$(gh release list --repo "$APP" --exclude-drafts --limit 100 --json publishedAt --jq 'map(.publishedAt) | max // ""')
+          echo "Last successful run: ${since:-none}. Last release of the app: ${release:-none}."
+          # Both are ISO 8601 in UTC, so the order of the text is the order of time
+          if [[ -n "$release" && "$release" > "$since" ]]; then echo "found=true" >> "$GITHUB_OUTPUT"; fi
+
   deploy:
+    needs: news
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.news.outputs.found == 'true') }}
+    # Of the job, and not of the workflow: there, a look for news would cancel a push that waits its turn
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:

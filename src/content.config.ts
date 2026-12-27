@@ -26,7 +26,7 @@ const docs = defineCollection({
   schema: z.object({ title: z.string(), description: z.string(), order: z.number() })
 })
 
-const CHANGELOGS = { en: 'CHANGELOG.en.md', 'pt-br': 'CHANGELOG.md' }
+const CHANGELOGS = { en: 'CHANGELOG.md', 'pt-br': 'CHANGELOG.pt-BR.md' }
 
 /** The changelog of the app, read at each build. The copy in this repository is for when GitHub does not answer. */
 const changelog = defineCollection({
