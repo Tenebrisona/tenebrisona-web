@@ -23,8 +23,9 @@ describe('texts', () => {
   it('fills the same values in both languages', () => {
     for (const [key, text] of english) expect(placeholders(portuguese.get(key)!), key).toEqual(placeholders(text))
   })
+  // The suggestion is always in Portuguese, and the badge has only names
   it('was really translated', () => {
-    const same = [...english].filter(([key, text]) => text.split(' ').length > 3 && portuguese.get(key) === text && !key.startsWith('suggestion.'))
+    const same = [...english].filter(([key, text]) => text.split(' ').length > 3 && portuguese.get(key) === text && !key.startsWith('suggestion.') && key !== 'home.hero.badges.bridge')
     expect(same).toEqual([])
   })
 })

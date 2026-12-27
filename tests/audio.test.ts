@@ -74,12 +74,16 @@ describe('the table', () => {
     table.endChase('escaped')
     table.setChase(2)
     table.endChase('caught')
+    table.setVolume(0.3)
     table.setMuted(true)
+    table.setVolume(0.8)
+    table.setMuted(false)
     const end = table.destroy()
     await vi.advanceTimersByTimeAsync(1000)
     await end
 
-    expect(ctx.state).toBe('closed')
+    // The context belongs to the page, and the next sound uses it
+    expect(ctx.state).toBe('running')
     // A value set directly on a gain that already plays would click
     expect(ctx.jumps).toEqual([])
   })
