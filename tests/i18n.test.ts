@@ -1,5 +1,6 @@
 import { readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { DISCORD_URL } from '../src/config/site'
 import { LANGS, langPaths, localPath, withoutLang } from '../src/i18n'
 import { en } from '../src/i18n/en'
 import { ptBr } from '../src/i18n/pt-br'
@@ -50,4 +51,17 @@ describe('routes', () => {
     expect(withoutLang('/packs')).toBe('/packs/')
     expect(localPath('pt-br', '/')).toBe('/pt-br/')
   })
+})
+
+describe('privacy and terms', () => {
+  it('has every link that the texts ask for, and a page for each', () => {
+    const { legalPages, privacyPage, termsPage } = en
+    const wanted = [...flatten({ privacyPage, termsPage }).values()].flatMap(placeholders).map((name) => name.slice(1, -1))
+    expect([...new Set(wanted)].sort()).toEqual(Object.keys(legalPages.links).sort())
+    expect(readdirSync('src/pages/[...lang]')).toEqual(expect.arrayContaining(['privacy.astro', 'terms.astro']))
+  })
+})
+
+it('has a real invitation to Discord, or none', () => {
+  expect(DISCORD_URL).toMatch(/^$|^https:\/\/discord\.(gg|com\/invite)\/[\w-]+$/)
 })

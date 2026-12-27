@@ -1,9 +1,9 @@
 ---
 import '../../styles/pages.css'
 import '../../styles/seal.css'
-import { GiCandleLight, GiCultist, GiMagnifyingGlass, GiQuillInk } from 'react-icons/gi'
+import { GiCandleLight, GiCultist, GiMagnifyingGlass, GiQuillInk, GiRoundTable } from 'react-icons/gi'
 import Seal from '../../components/Seal'
-import { DISCUSSIONS_URL, GISCUS, ISSUES_URL, newDiscussionUrl } from '../../config/site'
+import { DISCORD_URL, DISCUSSIONS_URL, GISCUS, ISSUES_URL, newDiscussionUrl } from '../../config/site'
 import { langPaths, localPath, texts } from '../../i18n'
 import type { Lang } from '../../i18n'
 import CommunityBoard from '../../islands/CommunityBoard'
@@ -21,7 +21,8 @@ const doors = [
   { ...t.doors.question, icon: GiCandleLight, url: newDiscussionUrl('q-a'), aura: '' },
   { ...t.doors.idea, icon: GiQuillInk, url: ideaUrl, aura: 'is-astral' },
   { ...t.doors.show, icon: GiCultist, url: newDiscussionUrl('show-and-tell'), aura: 'is-depths' },
-  { ...t.doors.bug, icon: GiMagnifyingGlass, url: `${ISSUES_URL}/new?template=bug.yml`, aura: 'is-dusk' }
+  { ...t.doors.bug, icon: GiMagnifyingGlass, url: `${ISSUES_URL}/new?template=bug.yml`, aura: 'is-dusk' },
+  ...(DISCORD_URL ? [{ ...t.doors.discord, icon: GiRoundTable, url: DISCORD_URL, aura: '' }] : [])
 ]
 ---
 

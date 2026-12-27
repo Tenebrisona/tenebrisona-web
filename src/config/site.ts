@@ -12,6 +12,13 @@ export const RELEASES_URL = `${APP_URL}/releases`
 export const DISCUSSIONS_URL = `${APP_URL}/discussions`
 export const ISSUES_URL = `${APP_URL}/issues`
 export const FOUNDRY_MODULE_URL = `${APP_URL}/tree/main/integrations/foundry-tenebrisona`
+export const CODE_OF_CONDUCT_URL = `${APP_URL}/blob/main/CODE_OF_CONDUCT.md`
+export const FAN_POLICY_URL = 'https://www.chaosium.com/fan-material-policy/'
+/**
+ * The permanent invitation to the Discord server, as `https://discord.gg/...`. While it is empty, the site does not
+ * mention the server. To make one: Invite People > Edit invite link > Expire after: Never, Max number of uses: No limit.
+ */
+export const DISCORD_URL = '' as string
 export const LICENSE_URL = 'https://www.apache.org/licenses/LICENSE-2.0'
 
 /**

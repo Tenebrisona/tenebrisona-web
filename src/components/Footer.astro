@@ -1,5 +1,5 @@
 ---
-import { APP_URL, LICENSE_URL, ORG_URL, WEB_URL } from '../config/site'
+import { APP_URL, DISCORD_URL, FAN_POLICY_URL, LICENSE_URL, ORG_URL, WEB_URL } from '../config/site'
 import { localPath, texts } from '../i18n'
 import type { Lang } from '../i18n'
 import Rich from './Rich.astro'
@@ -14,11 +14,14 @@ const links = [
   [localPath(lang, '/docs/'), nav.docs],
   [localPath(lang, '/community/'), nav.community],
   [localPath(lang, '/changelog/'), nav.changelog],
+  ...(DISCORD_URL ? [[DISCORD_URL, footer.discord]] : []),
   [ORG_URL, footer.organization],
   [APP_URL, nav.github],
   [WEB_URL, footer.siteSource],
   [LICENSE_URL, footer.license],
-  [localPath(lang, '/rss.xml'), footer.rss]
+  [localPath(lang, '/rss.xml'), footer.rss],
+  [localPath(lang, '/privacy/'), footer.privacy],
+  [localPath(lang, '/terms/'), footer.terms]
 ]
 ---
 
@@ -32,7 +35,7 @@ const links = [
     <div class="legal">
       <section>
         <h2>{footer.legalTitle}</h2>
-        <p><Rich text={footer.legal} links={{ policy: ['https://www.chaosium.com/fan-material-policy/', footer.policy], site: ['https://www.chaosium.com', 'www.chaosium.com'] }} /></p>
+        <p><Rich text={footer.legal} links={{ policy: [FAN_POLICY_URL, footer.policy], site: ['https://www.chaosium.com', 'www.chaosium.com'] }} /></p>
       </section>
       <section>
         <h2>{footer.creditsTitle}</h2>

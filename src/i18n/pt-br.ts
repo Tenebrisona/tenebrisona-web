@@ -28,6 +28,14 @@ export const ptBr: Dictionary = {
       title: 'Mudanças do Tenebrisona',
       description: 'O que mudou em cada versão do Tenebrisona, para Guardiões.'
     },
+    privacy: {
+      title: 'Privacidade · Tenebrisona',
+      description: 'O que o app Tenebrisona, este site e o bot Archivist no Discord fazem com os seus dados, e como pedir uma remoção.'
+    },
+    terms: {
+      title: 'Termos · Tenebrisona',
+      description: 'Os termos do app, do site, da comunidade e do bot do Tenebrisona: licença aberta, criações compartilhadas e material de fã.'
+    },
     notFound: { title: 'Página não encontrada · Tenebrisona', description: 'Esta página não existe.' }
   },
 
@@ -61,6 +69,9 @@ export const ptBr: Dictionary = {
     siteSource: 'Código deste site',
     license: 'Licença Apache 2.0',
     rss: 'Novas versões por RSS',
+    discord: 'Servidor no Discord',
+    privacy: 'Privacidade',
+    terms: 'Termos',
     creditsTitle: 'Créditos',
     credits: 'Ícones de {gameIcons} (CC BY 3.0) e {phosphor} (MIT). Letras: Aon Cari Celtic, de Cari Buziak, IM Fell English e Source Sans 3 (OFL).',
     legalTitle: 'Aviso de material de fã',
@@ -389,7 +400,8 @@ export const ptBr: Dictionary = {
       question: { title: 'Fazer uma pergunta', text: 'Instalação, placa de som, regras. Nenhuma dúvida é pequena demais.' },
       idea: { title: 'Sugerir uma ideia', text: 'O que fez falta na sua última sessão?' },
       show: { title: 'Mostrar a sua mesa', text: 'Packs, vozes e histórias de quem não voltou.' },
-      bug: { title: 'Relatar um problema', text: 'Com um formulário guiado, em português ou inglês.' }
+      bug: { title: 'Relatar um problema', text: 'Com um formulário guiado, em português ou inglês.' },
+      discord: { title: 'Sentar com a gente', text: 'O nosso servidor no Discord, com vozes, relatos e playtests.' }
     },
     boardTitle: 'O que a mesa pede',
     ideasTitle: 'Ideias mais votadas',
@@ -418,6 +430,126 @@ export const ptBr: Dictionary = {
     inDevelopment: 'Em desenvolvimento, sem instalador publicado',
     onGitHub: 'Ver no GitHub',
     fullHistory: 'Todos os lançamentos no GitHub'
+  },
+
+  legalPages: {
+    updated: 'Última mudança em {date}',
+    onThisPage: 'Nesta página',
+    links: {
+      discussions: 'Discussions do GitHub',
+      organization: 'organização Tenebrisona no GitHub',
+      license: 'Licença Apache 2.0',
+      conduct: 'Código de Conduta',
+      policy: 'Política de Material de Fãs',
+      privacy: 'política de privacidade',
+      discordPrivacy: 'política de privacidade do Discord',
+      discordTerms: 'termos do Discord',
+      githubPrivacy: 'declaração de privacidade do GitHub',
+      cloudflarePrivacy: 'política de privacidade da Cloudflare'
+    }
+  },
+
+  privacyPage: {
+    title: 'Privacidade',
+    lead: 'O que fica com você, o que sai do seu computador e o que o Arquivista anota.',
+    sections: {
+      short: {
+        title: 'Em resumo',
+        text: [
+          'O Tenebrisona é um projeto gratuito, feito por voluntários. Não tem contas, anúncios nem telemetria, não vende dados e não traça o perfil de ninguém.',
+          'Três coisas têm este nome, e cada uma trata os dados do seu jeito: o app, este site e o bot do nosso servidor no Discord.'
+        ]
+      },
+      app: {
+        title: 'O app para computador',
+        text: [
+          'O app roda no computador do Guardião. Investigações, fichas, sons e ajustes ficam ali, em um banco de dados local e em arquivos comuns. Não temos um servidor que os receba, e não podemos vê-los.',
+          'A internet só entra no que você usa. A busca de capas envia palavras do título de um som a catálogos públicos de imagens e de música. Importar de um link acessa o site daquele link. O seu próprio bot do Discord fala com o Discord. Os Fones da Mesa e a ponte com o Foundry VTT funcionam entre os aparelhos da sua mesa.',
+          'Os tokens que você cola, como o do seu próprio bot do Discord, ficam no seu computador, cifrados pelo sistema operacional. Em um sistema que não oferece essa cifra, ficam no banco de dados local sem ela.',
+          'Para apagar tudo, remova o app e a pasta de dados dele.'
+        ]
+      },
+      site: {
+        title: 'Este site',
+        text: [
+          'O tenebrisona.com é um conjunto de páginas estáticas. Não usa cookies de rastreamento, anúncios nem medição de visitas. O seu navegador guarda duas coisas para si: o idioma que você escolheu e, até você fechar a aba, uma cópia de listas públicas do GitHub.',
+          'Quem entrega as páginas é a Cloudflare, que para isso trata o seu endereço IP, conforme a {cloudflarePrivacy}. Algumas páginas pedem ao GitHub a última versão e as ideias abertas, e o GitHub vê esse pedido.',
+          'Os comentários da página da comunidade são Discussions do GitHub, mostradas pelo Giscus. Para escrever, você entra com a sua conta do GitHub, e o que escrever fica público lá, conforme a {githubPrivacy}.'
+        ]
+      },
+      bot: {
+        title: 'Tenebrisona Archivist, no Discord',
+        text: [
+          'Quando você usa um comando ou um botão, o Discord envia ao bot o seu ID de usuário, o seu idioma e o que você preencheu. O bot usa isso para responder, e não guarda histórico de comandos nem de dados rolados.',
+          'Fora do nosso servidor da comunidade, é só isso que ele faz. Ele ignora, e não guarda, o que mais o Discord lhe conta sobre pessoas, cargos e canais de outros servidores.',
+          'No nosso servidor, ele também entrega os cargos que você escolhe, recebe as postagens novas dos fóruns e anota as chegadas em um canal de registro, com o nome e o ID de quem entrou. Quando um relato recebe cinco velas, o bot lê aquela mensagem e publica um trecho de até 600 caracteres, com a autoria e um link, no Arquivo Selado. Quando a equipe aprova uma criação, o bot lê aquela postagem e o arquivo dela, e a anuncia com o nome de quem a fez.',
+          'A memória dele é um arquivo pequeno. Guarda os IDs das mensagens já seladas e das criações já aprovadas, e marcadores do que ele já contou do GitHub. Não guarda nomes nem textos de mensagens.',
+          'Não vendemos esses dados, não traçamos perfis com eles e não os compartilhamos com ninguém. As mensagens em si ficam no Discord, conforme a {discordPrivacy}.'
+        ]
+      },
+      rights: {
+        title: 'Pedir uma remoção',
+        text: [
+          'Você pode perguntar o que o bot guarda sobre você, ou pedir que a gente remova um ID, um registro de chegada, um trecho ou um anúncio. Apagar a sua mensagem original não apaga o trecho, então nos avise.',
+          'Escreva para a equipe no nosso servidor do Discord, ou abra uma conversa nas {discussions}. Elas são públicas: diga só o necessário, sem dados pessoais. Quem faz o projeto está na {organization}.'
+        ]
+      },
+      changes: {
+        title: 'Quando esta página muda',
+        text: ['A data no topo muda junto, e todas as versões anteriores ficam no histórico público deste site no GitHub.']
+      }
+    }
+  },
+
+  termsPage: {
+    title: 'Termos',
+    lead: 'O que você pode esperar do Tenebrisona, e o que a mesa espera de você.',
+    sections: {
+      about: {
+        title: 'O que estes termos cobrem',
+        text: ['O app Tenebrisona, este site, os espaços da comunidade do projeto e o bot Tenebrisona Archivist no Discord. Ao usar um deles, você concorda com o que está aqui. Se não concorda, não use.']
+      },
+      software: {
+        title: 'O programa',
+        text: [
+          'O código é livre e aberto, sob a {license}. Você pode usar, estudar, mudar e compartilhar, como diz a licença. Se um dia esta página e a licença discordarem sobre o código, vale a licença.',
+          'Ele é oferecido no estado em que se encontra, sem garantias de nenhum tipo. É feito por voluntários, e pode falhar no meio de uma sessão. Mantenha uma cópia do que é importante para você. Até onde a lei permite, o projeto não responde por danos causados pelo uso.'
+        ]
+      },
+      bot: {
+        title: 'O Arquivista no Discord',
+        text: [
+          'O bot rola dados, sugere vozes e ajuda você a se achar no app. É gratuito, e pode parar, mudar ou perder um comando sem aviso.',
+          'Não o use para perturbar outras pessoas, para tentar quebrá-lo ou para driblar as regras de um servidor. Nesses casos, podemos bloquear o uso. Os {discordTerms} também valem para tudo o que acontece lá.',
+          'O que o bot faz com os seus dados está na {privacy}.'
+        ]
+      },
+      community: {
+        title: 'Em volta da mesa',
+        text: [
+          'O horror fica na ficção. Trate as pessoas com respeito: assédio, ódio e spam não têm lugar aqui, e a equipe pode remover mensagens e pessoas. O {conduct} vale em todos os espaços do projeto.'
+        ]
+      },
+      creations: {
+        title: 'Packs e vozes que você compartilha',
+        text: [
+          'Compartilhe só o que você fez, ou o que pode compartilhar, sob CC0 ou CC BY 4.0. Diga qual é a licença, e dê a autoria e a origem de cada arquivo de áudio.',
+          'Não envie áudio de filmes, jogos ou discos comerciais, material pirateado nem texto dos livros de regras. Removemos o que quebra essa regra.',
+          'O que você faz continua sendo seu. A licença que você escolhe é o que permite a outras mesas usar. Se algo seu foi publicado aqui sem permissão, avise nas {discussions}, e nós tiramos do ar.'
+        ]
+      },
+      chaosium: {
+        title: 'Call of Cthulhu e Chaosium',
+        text: [
+          'O Tenebrisona é material de fã. Call of Cthulhu é marca registrada da Chaosium Inc., e a usamos conforme a {policy} dela. A Chaosium não publica, não endossa nem aprova especificamente este projeto.',
+          'O projeto não cobra por nada e não substitui os livros. Para jogar, você precisa das regras do jogo, que são vendidas pela Chaosium.'
+        ]
+      },
+      changes: {
+        title: 'Quando estes termos mudam',
+        text: ['A data no topo muda junto, e todas as versões anteriores ficam no histórico público deste site no GitHub. Perguntas são bem-vindas nas {discussions}.']
+      }
+    }
   },
 
   notFound: {
