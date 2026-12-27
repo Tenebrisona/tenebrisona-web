@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { glob } from 'astro/loaders'
-import { defineCollection, z } from 'astro:content'
+import { z } from 'astro/zod'
+import { defineCollection } from 'astro:content'
 import { APP_REPO } from './config/site'
 import { parseChangelog } from './lib/changelog'
 
@@ -15,7 +16,7 @@ const packs = defineCollection({
     author: z.string(),
     license: z.enum(['CC0-1.0', 'CC-BY-4.0']),
     status: z.enum(['ready', 'preparing']).default('ready'),
-    url: z.string().url().optional(),
+    url: z.url().optional(),
     name: bilingual,
     summary: bilingual
   })

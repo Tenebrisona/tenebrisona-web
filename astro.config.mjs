@@ -1,4 +1,4 @@
-import { rehypeHeadingIds } from '@astrojs/markdown-remark'
+import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
@@ -10,6 +10,8 @@ export default defineConfig({
   site: 'https://tenebrisona.com',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
+  // The default joins inline elements that are on different lines, without the space between them
+  compressHTML: true,
   integrations: [
     react(),
     mdx(),
@@ -19,6 +21,6 @@ export default defineConfig({
     }),
     cspHashes()
   ],
-  markdown: { syntaxHighlight: false, rehypePlugins: [rehypeHeadingIds, rehypeManual] },
+  markdown: { syntaxHighlight: false, processor: unified({ rehypePlugins: [rehypeHeadingIds, rehypeManual] }) },
   devToolbar: { enabled: false }
 })

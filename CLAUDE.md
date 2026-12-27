@@ -1,6 +1,6 @@
 # tenebrisona-web
 
-Site oficial do Tenebrisona: Astro 5 estático, ilhas React 19, TypeScript strict. Como rodar e publicar: `README.md`. Como contribuir: `CONTRIBUTING.md`.
+Site oficial do Tenebrisona: Astro 7 estático, ilhas React 19, TypeScript strict. Como rodar e publicar: `README.md`. Como contribuir: `CONTRIBUTING.md`.
 
 ## Git: regra inviolável
 
