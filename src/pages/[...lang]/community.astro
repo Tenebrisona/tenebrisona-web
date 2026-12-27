@@ -1,0 +1,63 @@
+---
+import '../../styles/pages.css'
+import '../../styles/seal.css'
+import { GiCandleLight, GiCultist, GiMagnifyingGlass, GiQuillInk } from 'react-icons/gi'
+import Seal from '../../components/Seal'
+import { DISCUSSIONS_URL, GISCUS, ISSUES_URL, newDiscussionUrl } from '../../config/site'
+import { langPaths, localPath, texts } from '../../i18n'
+import type { Lang } from '../../i18n'
+import CommunityBoard from '../../islands/CommunityBoard'
+import Layout from '../../layouts/Layout.astro'
+import { githubSnapshot } from '../../lib/github-build'
+
+export const getStaticPaths = langPaths
+interface Props { lang: Lang }
+
+const { lang } = Astro.props
+const { meta, communityPage: t } = texts(lang)
+const { board, hasGiscus } = await githubSnapshot()
+const ideaUrl = `${ISSUES_URL}/new?template=feature.yml`
+const doors = [
+  { ...t.doors.question, icon: GiCandleLight, url: newDiscussionUrl('q-a'), aura: '' },
+  { ...t.doors.idea, icon: GiQuillInk, url: ideaUrl, aura: 'is-astral' },
+  { ...t.doors.show, icon: GiCultist, url: newDiscussionUrl('show-and-tell'), aura: 'is-depths' },
+  { ...t.doors.bug, icon: GiMagnifyingGlass, url: `${ISSUES_URL}/new?template=bug.yml`, aura: 'is-dusk' }
+]
+---
+
+<Layout lang={lang} title={meta.community.title} description={meta.community.description}>
+  <div class="wrap">
+    <header class="page-head"><h1>{t.title}</h1><p>{t.lead}</p></header>
+    <div class="doors section">
+      {doors.map(({ title, text, icon, url, aura }, i) => (
+        <a class={`seal-button ${aura}`} href={url}><Seal icon={icon} seed={i * 3} /><strong>{title}</strong><p>{text}</p></a>
+      ))}
+    </div>
+    <section class="section">
+      <h2>{t.boardTitle}</h2>
+      <CommunityBoard client:visible texts={t} initial={board} ideaUrl={ideaUrl} guideUrl={localPath(lang, '/docs/contributing/')} />
+    </section>
+    <section class="section">
+      <h2>{t.talkTitle}</h2>
+      {hasGiscus ? (
+        <>
+          <p class="measure quiet">{t.talkLead} <a href={DISCUSSIONS_URL}>{t.talkOpen}</a></p>
+          <div class="giscus giscus-frame"></div>
+          <script
+            is:inline src="https://giscus.app/client.js" async crossorigin="anonymous"
+            data-repo={GISCUS.repo} data-repo-id={GISCUS.repoId} data-category={GISCUS.category} data-category-id={GISCUS.categoryId}
+            data-mapping="specific" data-term={GISCUS.term} data-strict="1" data-reactions-enabled="1" data-emit-metadata="0"
+            data-input-position="top" data-theme={GISCUS.theme} data-lang={lang === 'en' ? 'en' : 'pt'} data-loading="lazy"
+          ></script>
+          <noscript><p>{t.noScript}</p></noscript>
+        </>
+      ) : (
+        <div class="notice">
+          <h3>{t.talkClosedTitle}</h3>
+          <p>{t.talkClosed}</p>
+          <div class="actions"><a class="button is-primary" href={DISCUSSIONS_URL}>{t.talkOpen}</a></div>
+        </div>
+      )}
+    </section>
+  </div>
+</Layout>

@@ -1,0 +1,75 @@
+---
+import '../../styles/pages.css'
+import Rich from '../../components/Rich.astro'
+import { APP_URL, FOUNDRY_MODULE_URL } from '../../config/site'
+import { HTML_LANG, langPaths, localPath, texts } from '../../i18n'
+import type { Lang } from '../../i18n'
+import PackageTable from '../../islands/PackageTable'
+import Layout from '../../layouts/Layout.astro'
+import { githubSnapshot } from '../../lib/github-build'
+
+export const getStaticPaths = langPaths
+interface Props { lang: Lang }
+
+const { lang } = Astro.props
+const { meta, downloadPage: t, download } = texts(lang)
+const { release } = await githubSnapshot()
+const checkHash = 'Get-FileHash .\\Tenebrisona.Setup.*.exe -Algorithm SHA256'
+const runAppImage = 'sha256sum Tenebrisona-*.AppImage\nchmod +x Tenebrisona-*.AppImage\n./Tenebrisona-*.AppImage'
+const fromSource = `git clone ${APP_URL}.git\ncd tenebrisona-app\nnpm ci\nnpm run dev`
+const forEachSystem = 'npm run dist:win\nnpm run dist:linux\nnpm run dist:mac'
+---
+
+<Layout lang={lang} title={meta.download.title} description={meta.download.description}>
+  <div class="wrap">
+    <header class="page-head"><h1>{t.title}</h1><p>{t.lead}</p></header>
+
+    <div class="section" id="packages"><PackageTable client:load texts={t} initial={release} locale={HTML_LANG[lang]} /></div>
+
+    <section class="section" id="source">
+      <h2>{t.sourceTitle}</h2>
+      <div class="measure">
+        <p><Rich text={t.sourceLead} links={{ git: ['https://git-scm.com', 'Git'], node: ['https://nodejs.org', 'Node.js'] }} /></p>
+        <pre class="code" tabindex="0">{fromSource}</pre>
+        <p>{t.sourceNote}</p>
+        <pre class="code" tabindex="0">{forEachSystem}</pre>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>{t.installTitle}</h2>
+      <div class="columns">
+        <div>
+          <h3>{t.install.windows.title}</h3>
+          <ol class="steps">{t.install.windows.steps.map((step) => <li>{step}</li>)}</ol>
+          <pre class="code" tabindex="0">{checkHash}</pre>
+        </div>
+        <div>
+          <h3>{t.install.linux.title}</h3>
+          <ol class="steps">{t.install.linux.steps.map((step) => <li>{step}</li>)}</ol>
+          <pre class="code" tabindex="0">{runAppImage}</pre>
+        </div>
+      </div>
+    </section>
+
+    <div class="columns section">
+      <section>
+        <h2 class="section-title">{t.requirementsTitle}</h2>
+        <dl class="facts">{t.requirements.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+      </section>
+      <section>
+        <h2 class="section-title">{download.smartScreenTitle}</h2>
+        <div class="measure">{download.smartScreen.map((text) => <p>{text}</p>)}</div>
+      </section>
+    </div>
+
+    <section class="section" id="foundry">
+      <h2>{t.foundryTitle}</h2>
+      <p class="measure">{t.foundry}</p>
+      <div class="actions">
+        <a class="button" href={FOUNDRY_MODULE_URL}>{t.foundryLink}</a>
+        <a class="button" href={localPath(lang, '/docs/foundry-vtt/')}>{t.foundryDocs}</a>
+      </div>
+    </section>
+  </div>
+</Layout>

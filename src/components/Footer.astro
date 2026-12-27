@@ -1,0 +1,43 @@
+---
+import { APP_URL, LICENSE_URL, ORG_URL, WEB_URL } from '../config/site'
+import { localPath, texts } from '../i18n'
+import type { Lang } from '../i18n'
+import Rich from './Rich.astro'
+
+interface Props { lang: Lang }
+
+const { lang } = Astro.props
+const { footer, nav } = texts(lang)
+const links = [
+  [localPath(lang, '/download/'), nav.download],
+  [localPath(lang, '/packs/'), nav.packs],
+  [localPath(lang, '/docs/'), nav.docs],
+  [localPath(lang, '/community/'), nav.community],
+  [localPath(lang, '/changelog/'), nav.changelog],
+  [ORG_URL, footer.organization],
+  [APP_URL, nav.github],
+  [WEB_URL, footer.siteSource],
+  [LICENSE_URL, footer.license],
+  [localPath(lang, '/rss.xml'), footer.rss]
+]
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href={localPath(lang)} aria-label={nav.home}><img src="/emblem.webp" alt="" width="256" height="256" loading="lazy" /><span aria-hidden="true">TENEBRISONA</span></a>
+      <p>{footer.line}</p>
+      <nav aria-label={footer.navLabel}><ul>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></nav>
+    </div>
+    <div class="legal">
+      <section>
+        <h2>{footer.legalTitle}</h2>
+        <p><Rich text={footer.legal} links={{ policy: ['https://www.chaosium.com/fan-material-policy/', footer.policy], site: ['https://www.chaosium.com', 'www.chaosium.com'] }} /></p>
+      </section>
+      <section>
+        <h2>{footer.creditsTitle}</h2>
+        <p><Rich text={footer.credits} links={{ gameIcons: ['https://game-icons.net', 'Game-icons.net'], phosphor: ['https://phosphoricons.com', 'Phosphor Icons'] }} /></p>
+      </section>
+    </div>
+  </div>
+</footer>

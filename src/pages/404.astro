@@ -1,0 +1,24 @@
+---
+import '../styles/pages.css'
+import { HTML_LANG, LANGS, localPath, texts } from '../i18n'
+import Layout from '../layouts/Layout.astro'
+
+const { meta } = texts('en')
+---
+
+<Layout lang="en" title={meta.notFound.title} description={meta.notFound.description} isIndexed={false}>
+  <div class="wrap lost">
+    <img src="/emblem.webp" alt="" width="256" height="256" />
+    {LANGS.map((lang) => {
+      const { notFound } = texts(lang)
+      const Heading = lang === 'en' ? 'h1' : 'h2'
+      return (
+        <div lang={HTML_LANG[lang]}>
+          <Heading>{notFound.title}</Heading>
+          <p>{notFound.text}</p>
+          <div class="actions" style="justify-content: center"><a class="button" href={localPath(lang)} data-language={lang}>{notFound.home}</a></div>
+        </div>
+      )
+    })}
+  </div>
+</Layout>

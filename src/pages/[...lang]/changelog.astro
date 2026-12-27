@@ -1,0 +1,44 @@
+---
+import '../../styles/pages.css'
+import { getCollection, render } from 'astro:content'
+import { PiRssBold } from 'react-icons/pi'
+import { RELEASES_URL } from '../../config/site'
+import { HTML_LANG, fill, langPaths, localPath, texts } from '../../i18n'
+import type { Lang } from '../../i18n'
+import Layout from '../../layouts/Layout.astro'
+import { githubSnapshot } from '../../lib/github-build'
+
+export const getStaticPaths = langPaths
+interface Props { lang: Lang }
+
+const { lang } = Astro.props
+const { meta, changelogPage: t } = texts(lang)
+const { releases } = await githubSnapshot()
+const entries = (await getCollection('changelog', ({ data }) => data.lang === lang)).sort((a, b) => a.data.order - b.data.order)
+const date = new Intl.DateTimeFormat(HTML_LANG[lang], { dateStyle: 'long', timeZone: 'UTC' })
+const versions = await Promise.all(entries.map(async (entry) => ({
+  version: entry.data.version,
+  release: releases.find(({ tag_name }) => tag_name.replace(/^v/, '') === entry.data.version),
+  Content: (await render(entry)).Content
+})))
+---
+
+<Layout lang={lang} title={meta.changelog.title} description={meta.changelog.description}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{t.title}</h1><p>{t.lead}</p>
+      <a class="button" href={localPath(lang, '/rss.xml')}><PiRssBold /> {t.rss}</a>
+    </header>
+    {versions.map(({ version, release, Content }) => (
+      <article class="version">
+        <header>
+          <h2>{/^\d/.test(version) ? version : t.unreleased}</h2>
+          <p>{release?.published_at ? fill(t.published, { date: date.format(new Date(release.published_at)) }) : t.inDevelopment}</p>
+          {release && <p><a href={release.html_url}>{t.onGitHub}</a></p>}
+        </header>
+        <div class="prose"><Content /></div>
+      </article>
+    ))}
+    <p class="section"><a href={RELEASES_URL}>{t.fullHistory}</a></p>
+  </div>
+</Layout>

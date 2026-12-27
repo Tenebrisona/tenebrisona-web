@@ -1,0 +1,17 @@
+---
+/** A text with `{name}` where a link or a command goes. */
+interface Props {
+  text: string
+  links?: Record<string, [url: string, label: string]>
+  code?: Record<string, string>
+}
+
+const { text, links = {}, code = {} } = Astro.props
+const parts = text.split(/\{(\w+)\}/)
+---
+
+{parts.map((part, i) => {
+  if (i % 2 === 0) return part
+  const link = links[part]
+  return link ? <a href={link[0]}>{link[1]}</a> : <code>{code[part]}</code>
+})}

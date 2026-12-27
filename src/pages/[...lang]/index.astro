@@ -1,0 +1,132 @@
+---
+import '../../styles/seal.css'
+import '../../styles/home.css'
+import '../../styles/console.css'
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+import { GiBrokenSkull, GiPortal, GiMusicalScore, GiMicrophone, GiRun, GiSpellBook } from 'react-icons/gi'
+import { PiCaretRightBold, PiWaveformFill } from 'react-icons/pi'
+import Seal from '../../components/Seal'
+import { APP_URL, LICENSE_URL, RELEASES_URL, SITE } from '../../config/site'
+import { HTML_LANG, langPaths, localPath, texts } from '../../i18n'
+import type { Lang } from '../../i18n'
+import AudioConsole from '../../islands/AudioConsole'
+import CosmicEye from '../../islands/CosmicEye'
+import DownloadButton from '../../islands/DownloadButton'
+import Layout from '../../layouts/Layout.astro'
+import { githubSnapshot } from '../../lib/github-build'
+
+export const getStaticPaths = langPaths
+interface Props { lang: Lang }
+
+const { lang } = Astro.props
+const t = texts(lang)
+const { hero, console: table, pillars, closing } = t.home
+const { release, stars } = await githubSnapshot()
+
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/shots/*/*.png', { eager: true })
+const shot = (name: string) => shots[`../../assets/shots/${lang}/${name}.png`].default
+
+type PillarId = Exclude<keyof typeof pillars, 'title'>
+const spreads: { id: PillarId; layout: string; icon: typeof GiRun; sizes: string; href?: string }[] = [
+  { id: 'sanity', layout: 'is-right', icon: GiBrokenSkull, sizes: '(min-width: 56rem) 40rem, 92vw' },
+  { id: 'scenes', layout: 'is-left', icon: GiMusicalScore, sizes: '(min-width: 56rem) 40rem, 92vw' },
+  { id: 'chase', layout: 'is-narrow', icon: GiRun, sizes: '24rem' },
+  { id: 'voice', layout: 'is-wide', icon: GiMicrophone, sizes: '(min-width: 80rem) 76rem, 92vw', href: '/packs/' },
+  { id: 'liber', layout: 'is-wide', icon: GiSpellBook, sizes: '(min-width: 80rem) 76rem, 92vw' },
+  { id: 'foundry', layout: 'is-right', icon: GiPortal, sizes: '(min-width: 56rem) 40rem, 92vw', href: '/docs/foundry-vtt/' }
+]
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Tenebrisona',
+  description: t.meta.home.description,
+  url: SITE + localPath(lang),
+  image: `${SITE}/og-image.png`,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Windows 11, Linux',
+  inLanguage: ['en', 'pt-BR'],
+  isAccessibleForFree: true,
+  license: LICENSE_URL,
+  downloadUrl: `${SITE}/download/`,
+  sameAs: APP_URL,
+  ...(release.latest && { softwareVersion: release.latest.version }),
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+}
+---
+
+<Layout lang={lang} title={t.meta.home.title} description={t.meta.home.description} schema={schema}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" href="/eye-wide.webp" type="image/webp" media="(min-width: 40.01rem)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/eye-tall.webp" type="image/webp" media="(max-width: 40rem)" fetchpriority="high" />
+    <link rel="preload" href="/fonts/AONCC___.TTF" as="font" type="font/ttf" crossorigin />
+  </Fragment>
+
+  <section class="hero">
+    <div class="hero-art">
+      <picture>
+        <source media="(max-width: 40rem)" srcset="/eye-tall.webp" type="image/webp" />
+        <img src="/eye-wide.webp" alt="" width="1920" height="1080" fetchpriority="high" />
+      </picture>
+      <CosmicEye client:idle />
+      <div class="film" aria-hidden="true"><div class="film-grain"></div><div class="film-vignette"></div></div>
+    </div>
+    <div class="hero-text">
+      <h1>TENEBRISONA</h1>
+      <p class="hero-subtitle">{hero.subtitle}</p>
+      <div class="hero-actions">
+        <DownloadButton
+          client:idle texts={t.download} initial={release} stars={stars} locale={HTML_LANG[lang]}
+          downloadPath={localPath(lang, '/download/')} releasesUrl={RELEASES_URL} repoUrl={APP_URL}
+        />
+        <a class="button try" href="#table" data-eye-attention><PiWaveformFill /> {hero.tryIt}</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap after-hero">
+    <details class="smartscreen">
+      <summary><PiCaretRightBold />{t.download.smartScreenTitle}</summary>
+      <div>{t.download.smartScreen.map((text) => <p>{text}</p>)}</div>
+    </details>
+  </div>
+
+  <section class="table-section" id="table" aria-labelledby="table-title">
+    <div class="wrap">
+      <div class="table-head">
+        <h2 id="table-title">{table.title}</h2>
+        <p>{table.lead}</p>
+      </div>
+      <AudioConsole client:visible texts={table} />
+    </div>
+  </section>
+
+  <section class="pillars wrap" aria-labelledby="pillars-title">
+    <h2 id="pillars-title">{pillars.title}</h2>
+    {spreads.map(({ id, layout, icon, sizes, href }, i) => {
+      const pillar = pillars[id]
+      return (
+        <article class={`pillar ${layout}`}>
+          <div class="pillar-text">
+            <div class="pillar-head"><Seal icon={icon} seed={i * 2} isSmall /><h3>{pillar.title}</h3></div>
+            <p>{pillar.text}</p>
+            <ul>{pillar.points.map((point) => <li>{point}</li>)}</ul>
+            {href && 'link' in pillar && <a class="pillar-link" href={localPath(lang, href)}>{pillar.link}</a>}
+          </div>
+          <figure><Image src={shot(id)} alt={pillar.alt} widths={[400, 800, 1200, 1824]} sizes={sizes} quality={82} /></figure>
+        </article>
+      )
+    })}
+  </section>
+
+  <section class="closing wrap">
+    <img src="/emblem.webp" alt="" width="256" height="256" loading="lazy" />
+    <h2>{closing.title}</h2>
+    <p>{closing.text}</p>
+    <div class="closing-actions">
+      <a class="button is-primary" href={localPath(lang, '/community/')}>{closing.community}</a>
+      <a class="button" href={localPath(lang, '/docs/')}>{closing.manual}</a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,82 @@
+/*
+ * The comments of giscus with the colors of the grimoire. giscus.app loads this file from
+ * https://tenebrisona.com/styles/giscus-grimoire.css, which public/_headers allows.
+ * The variables come from its own themes: https://github.com/giscus/giscus/tree/main/styles/themes
+ */
+main {
+  --color-prettylights-syntax-comment: #a89a86;
+  --color-prettylights-syntax-constant: #e6bd7d;
+  --color-prettylights-syntax-entity: #b3a9ee;
+  --color-prettylights-syntax-storage-modifier-import: #d8cbb8;
+  --color-prettylights-syntax-entity-tag: #8fbcae;
+  --color-prettylights-syntax-keyword: #ec9a6c;
+  --color-prettylights-syntax-string: #8fbcae;
+  --color-prettylights-syntax-variable: #e6bd7d;
+  --color-prettylights-syntax-string-regexp: #8fbcae;
+  --color-prettylights-syntax-markup-heading: #e6bd7d;
+  --color-prettylights-syntax-markup-italic: #d8cbb8;
+  --color-prettylights-syntax-markup-bold: #ece2d0;
+  --color-prettylights-syntax-markup-deleted-text: #fbe6de;
+  --color-prettylights-syntax-markup-deleted-bg: #6e2f20;
+  --color-prettylights-syntax-markup-inserted-text: #d9efe7;
+  --color-prettylights-syntax-markup-inserted-bg: #23443a;
+  --color-prettylights-syntax-constant-other-reference-link: #e6bd7d;
+  --color-btn-text: #d8cbb8;
+  --color-btn-bg: #26201a;
+  --color-btn-border: #806a52;
+  --color-btn-shadow: inset 0 1px 0 rgba(236, 226, 208, 0.08);
+  --color-btn-inset-shadow: 0 0 transparent;
+  --color-btn-hover-bg: #3b2f22;
+  --color-btn-hover-border: #c0a080;
+  --color-btn-active-bg: #3b2f22;
+  --color-btn-active-border: #e6bd7d;
+  --color-btn-selected-bg: #3b2f22;
+  --color-btn-primary-text: #17100a;
+  --color-btn-primary-bg: #c0a080;
+  --color-btn-primary-border: #d3b594;
+  --color-btn-primary-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.6);
+  --color-btn-primary-inset-shadow: 0 0 transparent;
+  --color-btn-primary-hover-bg: #d3b594;
+  --color-btn-primary-hover-border: #e6bd7d;
+  --color-btn-primary-selected-bg: #c0a080;
+  --color-btn-primary-selected-shadow: 0 0 transparent;
+  --color-btn-primary-disabled-text: #a89a86;
+  --color-btn-primary-disabled-bg: #26201a;
+  --color-btn-primary-disabled-border: #4a3b2c;
+  --color-action-list-item-default-hover-bg: rgba(192, 160, 128, 0.12);
+  --color-segmented-control-bg: #100d0b;
+  --color-segmented-control-button-bg: #3b2f22;
+  --color-segmented-control-button-selected-border: #c0a080;
+  --color-fg-default: #d8cbb8;
+  --color-fg-muted: #a89a86;
+  --color-fg-subtle: #a89a86;
+  --color-canvas-default: #1d1814;
+  --color-canvas-overlay: #26201a;
+  --color-canvas-inset: #15110e;
+  --color-canvas-subtle: #26201a;
+  --color-border-default: #4a3b2c;
+  --color-border-muted: #3a2f25;
+  --color-neutral-muted: rgba(192, 160, 128, 0.2);
+  --color-accent-fg: #e6bd7d;
+  --color-accent-emphasis: #c0a080;
+  --color-accent-muted: rgba(230, 189, 125, 0.4);
+  --color-accent-subtle: rgba(230, 189, 125, 0.1);
+  --color-success-fg: #8fbcae;
+  --color-attention-fg: #e6bd7d;
+  --color-attention-muted: rgba(230, 189, 125, 0.4);
+  --color-attention-subtle: rgba(230, 189, 125, 0.12);
+  --color-danger-fg: #f0c4b4;
+  --color-danger-muted: #a65b45;
+  --color-danger-subtle: rgba(110, 47, 32, 0.4);
+  --color-primer-shadow-inset: 0 0 transparent;
+  --color-scale-gray-7: #3b2f22;
+  --color-scale-blue-8: #3b2f22;
+  --color-social-reaction-bg-hover: #3b2f22;
+  --color-social-reaction-bg-reacted-hover: #3b2f22;
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+}
+
+main :focus-visible { outline: 2px solid #e6bd7d; outline-offset: 2px; }
+main a { text-underline-offset: 0.2em; }
+main .gsc-comment-box, main .gsc-comment { border-radius: 6px; }
+main .gsc-loading-image { display: none; }
