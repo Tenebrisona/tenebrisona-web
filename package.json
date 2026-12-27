@@ -1,0 +1,60 @@
+{
+  "name": "tenebrisona-web",
+  "description": "Official website and community portal of Tenebrisona",
+  "author": "Tenebrisona",
+  "license": "Apache-2.0",
+  "homepage": "https://tenebrisona.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tenebrisona/tenebrisona-web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Tenebrisona/tenebrisona-web/issues"
+  },
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check --minimumFailingSeverity hint",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "og": "node scripts/og-image.mjs",
+    "stills": "node scripts/stills.mjs"
+  },
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.3.14",
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^5.18.2",
+    "ogl": "^1.0.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.34.5",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.16.16"
+  }
+}
