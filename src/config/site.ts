@@ -1,4 +1,6 @@
 export const SITE = 'https://tenebrisona.com'
+/** What a link to the site shows, with its phrase in each language. */
+export const OG_IMAGE = { en: '/og-image.png', 'pt-br': '/og-image-pt-br.png' } as const
 export const ORG_URL = 'https://github.com/Tenebrisona'
 export const APP_REPO = 'Tenebrisona/tenebrisona-app'
 export const WEB_REPO = 'Tenebrisona/tenebrisona-web'
