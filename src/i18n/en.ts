@@ -94,7 +94,10 @@ export const en = {
   home: {
     hero: {
       subtitle: 'The sound grimoire on your table. You narrate, and it takes care of the dread.',
-      tryIt: 'Try the horror now'
+      tryIt: 'Try the horror now',
+      kicker: 'Soundboard, Adaptive Music & Voice Studio for Call of Cthulhu 7th Edition · Windows & Linux',
+      badgesLabel: 'In short',
+      badges: { sanity: 'Reacts to Sanity', scenes: 'Scenes & Stems', voice: 'Live Voice', bridge: 'Foundry VTT & Discord' }
     },
     console: {
       title: 'Try the horror now',
@@ -104,6 +107,8 @@ export const en = {
       unsupported: 'This browser cannot play the table. Any recent Chrome, Edge, Firefox or Safari can.',
       failed: 'The browser did not let the sound start. Try once more.',
       stop: 'Put out the lantern',
+      volume: 'Volume',
+      playing: 'Now playing:',
       mute: 'Mute',
       unmute: 'Sound on',
       floating: 'Sound of the mini-table',
@@ -132,6 +137,7 @@ export const en = {
         title: 'Mythos Meter',
         levels: ['Investigation', 'Omen', 'Encounter'],
         details: ['ambience only', 'low drone', 'heartbeat and drone'],
+        level: 'Level {level}',
         vacuum: 'Vacuum',
         vacuumDetail: 'cuts everything at once',
         vacuumHear: 'Everything stopped in 50 milliseconds. Only the hum of an empty room is left.'
@@ -159,7 +165,8 @@ export const en = {
         hearEscaped: 'One long breath out.',
         hearCaught: 'It got them.'
       },
-      note: 'Everything here is synthesized in your browser. Nothing is recorded and nothing is sent.'
+      note: 'Everything here is synthesized in your browser. Nothing is recorded and nothing is sent.',
+      keysHint: 'With the lantern lit, the keys on the buttons work as they do in the app.'
     },
     pillars: {
       title: 'What it does while you narrate',
@@ -230,12 +237,35 @@ export const en = {
         link: 'How to connect it'
       }
     },
+    faq: {
+      title: 'Before you ask',
+      items: [
+        { question: 'Do I use my own MP3, WAV, FLAC or OGG files, or do I need to download packs?', answer: 'Your own files. Bring MP3, WAV, FLAC, OGG, Opus, M4A, AAC or WebM into the library, and the originals are never changed. No pack is required: the app also synthesizes whispers, drones, heartbeats and other effects, so it plays even with an empty library.' },
+        { question: 'Does it use a lot of RAM or CPU next to Foundry VTT and Discord?', answer: 'It was made to share the computer. Long music and ambiences are read from the disk in parts, instead of being opened whole in memory, and only short effects stay loaded. We have not published a measurement of RAM or CPU, because it depends on the scene and on the computer, so try it with your Foundry and Discord open before the session.' },
+        { question: 'Is it really 100% free? Does it need an account or the internet, or collect data?', answer: 'Yes, it is free and open source, under the Apache 2.0 license, with no paid version. There is no account and no data collection, and your campaigns stay on your computer. The internet is only needed for what depends on it: Discord, cover search and sounds brought from a link.' },
+        { question: 'Does it work with other RPGs, such as Delta Green, Vaesen, Ordem Paranormal, Kult or Alien?', answer: 'Yes, for the sound. The library, the scenes, the tension levels, the chase and the voices do not depend on any rules. What is specific to Call of Cthulhu 7th Edition is the Sanity tracking, with its bouts of madness, and the automatic reading of the sheets in Foundry, which needs the CoC7 system.' },
+        { question: 'Is it for a table in person or online?', answer: 'Both. In person, the table hears one output and the Keeper can listen to another, and private whispers reach the phones of the players over Wi-Fi. Online, a Discord bot of your own plays the session in the voice channel, and the Foundry VTT module takes the whispers to each player.' }
+      ]
+    },
     closing: {
       title: 'The table is waiting',
       text: 'It is free, and it will stay free. If it scares your players, tell us about it.',
       community: 'Join the community',
       manual: 'Read the manual'
     }
+  },
+
+  shot: { enlarge: 'Enlarge the image', view: 'Enlarged image', close: 'Close' },
+
+  copy: { copy: 'Copy', copied: 'Copied', hash: 'Copy the SHA-256 of {name}' },
+
+  voicePreview: {
+    label: 'Voice preview',
+    hear: 'Hear voice',
+    stop: 'Stop',
+    clean: 'Clean voice',
+    changed: 'Transformed',
+    failed: 'The browser did not let the sound start. Try once more.'
   },
 
   downloadPage: {
@@ -251,12 +281,15 @@ export const en = {
     mac: { name: 'macOS', detail: 'No official package. Run it from the source code' },
     source: { name: 'Source code', detail: 'Any system with Node.js 24' },
     get: 'Download',
-    pending: 'Not published yet',
     howTo: 'See how',
     sums: 'All hashes, in SHA256SUMS.txt',
     noHash: 'In SHA256SUMS.txt',
     emptyTitle: 'The first installer is not out yet',
-    empty: 'Nothing was published in the releases so far, so there is no file and no hash to show. This page changes by itself when the first version comes out. Until then, the app runs from the source code.',
+    empty: 'Nothing was published in the releases so far, so there is no file and no hash to show. Today the app runs from the source code, in four commands:',
+    comingTitle: 'What comes with the first version',
+    comingLead: 'These packages appear here, with size and SHA-256, as soon as the version is published:',
+    requirementsFirst: 'What you need before the commands',
+    releases: 'Open the releases on GitHub',
     installTitle: 'Install and update',
     install: {
       windows: {
@@ -299,6 +332,7 @@ export const en = {
     submit: 'Send your pack or voice',
     voicesTitle: 'Voices ready to import',
     voicesLead: 'Download the file and open Liber Azathoth > Voice Creator > Import voice. Everything can be adjusted there.',
+    voicePreviewNote: 'In the preview, a synthesizer in your browser says “Iä! Iä! Cthulhu fhtagn!” through the same effects as the app. Your own voice gives it the acting.',
     downloadVoice: 'Download voice',
     dials: {
       pitch_semitones: 'Pitch',
@@ -336,6 +370,11 @@ export const en = {
     lead: 'Short chapters, to read before the session. Start with the first.',
     navLabel: 'Chapters',
     onThisPage: 'On this page',
+    position: 'Chapters of the Manual ({at} of {total})',
+    filter: 'Filter the chapters',
+    filterHint: 'Title, subject or key word',
+    filterCount: 'Chapters found: {count}',
+    filterEmpty: 'No chapter talks about that. Try another word, or ask the community.',
     previous: 'Previous chapter',
     next: 'Next chapter',
     edit: 'Improve this page on GitHub',

@@ -95,7 +95,10 @@ export const ptBr: Dictionary = {
   home: {
     hero: {
       subtitle: 'O grimório sonoro sobre a mesa. Você narra, e ele cuida do pavor.',
-      tryIt: 'Experimente o horror agora'
+      tryIt: 'Experimente o horror agora',
+      kicker: 'Sonoplastia, Música Adaptativa & Estúdio de Voz para Call of Cthulhu 7ª Edição · Windows & Linux',
+      badgesLabel: 'Em resumo',
+      badges: { sanity: 'Reativo à Sanidade', scenes: 'Cenas & Stems', voice: 'Voz Ao Vivo', bridge: 'Foundry VTT & Discord' }
     },
     console: {
       title: 'Experimente o horror agora',
@@ -105,6 +108,8 @@ export const ptBr: Dictionary = {
       unsupported: 'Este navegador não consegue tocar a mesa. Qualquer Chrome, Edge, Firefox ou Safari recente consegue.',
       failed: 'O navegador não deixou o som começar. Tente mais uma vez.',
       stop: 'Apagar o lampião',
+      volume: 'Volume',
+      playing: 'Tocando agora:',
       mute: 'Silenciar',
       unmute: 'Ligar o som',
       floating: 'Som da mini-mesa',
@@ -133,6 +138,7 @@ export const ptBr: Dictionary = {
         title: 'Mythos Meter',
         levels: ['Investigação', 'Presságio', 'Encontro'],
         details: ['só a ambiência', 'drone grave', 'coração e drone'],
+        level: 'Nível {level}',
         vacuum: 'Vácuo',
         vacuumDetail: 'corta tudo de uma vez',
         vacuumHear: 'Tudo parou em 50 milissegundos. Só resta o zumbido de uma sala vazia.'
@@ -160,7 +166,8 @@ export const ptBr: Dictionary = {
         hearEscaped: 'Um longo suspiro.',
         hearCaught: 'Ele os alcançou.'
       },
-      note: 'Tudo aqui é sintetizado no seu navegador. Nada é gravado e nada é enviado.'
+      note: 'Tudo aqui é sintetizado no seu navegador. Nada é gravado e nada é enviado.',
+      keysHint: 'Com o lampião aceso, as teclas mostradas nos botões funcionam como no app.'
     },
     pillars: {
       title: 'O que ele faz enquanto você narra',
@@ -231,12 +238,35 @@ export const ptBr: Dictionary = {
         link: 'Como conectar'
       }
     },
+    faq: {
+      title: 'Antes que você pergunte',
+      items: [
+        { question: 'Uso meus próprios arquivos MP3, WAV, FLAC ou OGG, ou preciso baixar pacotes?', answer: 'Os seus próprios arquivos. Traga MP3, WAV, FLAC, OGG, Opus, M4A, AAC ou WebM para a biblioteca, e os originais nunca mudam. Nenhum pacote é obrigatório: o app também sintetiza sussurros, drones, batimentos e outros efeitos, então ele toca até com a biblioteca vazia.' },
+        { question: 'Consome muita RAM ou CPU junto com o Foundry VTT e o Discord?', answer: 'Ele foi feito para dividir o computador. Músicas e ambientes longos são lidos do disco em partes, em vez de abertos inteiros na memória, e só os efeitos curtos ficam carregados. Não publicamos uma medição de RAM ou CPU, porque isso depende da cena e do computador, então experimente com o seu Foundry e o seu Discord abertos antes da sessão.' },
+        { question: 'É 100% gratuito mesmo? Exige conta ou internet, ou coleta dados?', answer: 'Sim, é gratuito e de código aberto, sob a licença Apache 2.0, sem versão paga. Não há conta nem coleta de dados, e as suas campanhas ficam no seu computador. A internet só é necessária para o que depende dela: o Discord, a busca de capas e os sons trazidos de um link.' },
+        { question: 'Funciona em outros RPGs, como Delta Green, Vaesen, Ordem Paranormal, Kult ou Alien?', answer: 'Sim, para o som. A biblioteca, as cenas, os níveis de tensão, a perseguição e as vozes não dependem de regra nenhuma. O que é específico de Call of Cthulhu 7ª edição é o controle de Sanidade, com os surtos de loucura, e a leitura automática das fichas no Foundry, que precisa do sistema CoC7.' },
+        { question: 'Serve para mesa presencial ou on-line?', answer: 'Para as duas. Na presencial, a mesa ouve uma saída e o Guardião pode escutar outra, e os sussurros privados chegam aos celulares dos jogadores pelo Wi-Fi. Na on-line, um bot seu do Discord toca a sessão no canal de voz, e o módulo do Foundry VTT leva os sussurros a cada jogador.' }
+      ]
+    },
     closing: {
       title: 'A mesa está esperando',
       text: 'É gratuito, e vai continuar assim. Se assustar os seus jogadores, conte para a gente.',
       community: 'Entrar na comunidade',
       manual: 'Ler o manual'
     }
+  },
+
+  shot: { enlarge: 'Ampliar a imagem', view: 'Imagem ampliada', close: 'Fechar' },
+
+  copy: { copy: 'Copiar', copied: 'Copiado', hash: 'Copiar o SHA-256 de {name}' },
+
+  voicePreview: {
+    label: 'Prévia da voz',
+    hear: 'Ouvir voz',
+    stop: 'Parar',
+    clean: 'Voz limpa',
+    changed: 'Transformada',
+    failed: 'O navegador não deixou o som começar. Tente mais uma vez.'
   },
 
   downloadPage: {
@@ -252,12 +282,15 @@ export const ptBr: Dictionary = {
     mac: { name: 'macOS', detail: 'Sem pacote oficial. Rode pelo código-fonte' },
     source: { name: 'Código-fonte', detail: 'Qualquer sistema com Node.js 24' },
     get: 'Baixar',
-    pending: 'Ainda não publicado',
     howTo: 'Ver como',
     sums: 'Todos os hashes, em SHA256SUMS.txt',
     noHash: 'Em SHA256SUMS.txt',
     emptyTitle: 'O primeiro instalador ainda não saiu',
-    empty: 'Nada foi publicado nos lançamentos até agora, então não há arquivo nem hash para mostrar. Esta página muda sozinha quando a primeira versão sair. Até lá, o app roda pelo código-fonte.',
+    empty: 'Nada foi publicado nos lançamentos até agora, então não há arquivo nem hash para mostrar. Hoje o app roda pelo código-fonte, em quatro comandos:',
+    comingTitle: 'O que vem com a primeira versão',
+    comingLead: 'Estes pacotes aparecem aqui, com tamanho e SHA-256, assim que a versão for publicada:',
+    requirementsFirst: 'O que é preciso antes dos comandos',
+    releases: 'Abrir os lançamentos no GitHub',
     installTitle: 'Instalar e atualizar',
     install: {
       windows: {
@@ -300,6 +333,7 @@ export const ptBr: Dictionary = {
     submit: 'Enviar seu pack ou voz da comunidade',
     voicesTitle: 'Vozes prontas para importar',
     voicesLead: 'Baixe o arquivo e abra Liber Azathoth > Criador de Vozes > Importar voz. Lá, tudo pode ser ajustado.',
+    voicePreviewNote: 'Na prévia, um sintetizador no seu navegador diz “Iä! Iä! Cthulhu fhtagn!” pelos mesmos efeitos do app. A interpretação fica por conta da sua voz.',
     downloadVoice: 'Baixar voz',
     dials: {
       pitch_semitones: 'Tom',
@@ -337,6 +371,11 @@ export const ptBr: Dictionary = {
     lead: 'Capítulos curtos, para ler antes da sessão. Comece pelo primeiro.',
     navLabel: 'Capítulos',
     onThisPage: 'Nesta página',
+    position: 'Capítulos do Manual ({at} de {total})',
+    filter: 'Filtrar os capítulos',
+    filterHint: 'Título, assunto ou palavra-chave',
+    filterCount: 'Capítulos encontrados: {count}',
+    filterEmpty: 'Nenhum capítulo fala disso. Tente outra palavra, ou pergunte à comunidade.',
     previous: 'Capítulo anterior',
     next: 'Próximo capítulo',
     edit: 'Melhorar esta página no GitHub',
