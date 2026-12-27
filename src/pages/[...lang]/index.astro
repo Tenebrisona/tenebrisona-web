@@ -2,19 +2,22 @@
 import '../../styles/seal.css'
 import '../../styles/home.css'
 import '../../styles/console.css'
-import type { ImageMetadata } from 'astro'
-import { Image } from 'astro:assets'
+import { readFile } from 'node:fs/promises'
+import { getEntry } from 'astro:content'
+import Dials from '../../components/Dials.astro'
+import Shot from '../../components/Shot.astro'
 import { GiBrokenSkull, GiPortal, GiMusicalScore, GiMicrophone, GiRun, GiSpellBook } from 'react-icons/gi'
 import { PiCaretRightBold, PiWaveformFill } from 'react-icons/pi'
 import Seal from '../../components/Seal'
 import { APP_URL, LICENSE_URL, RELEASES_URL, SITE } from '../../config/site'
-import { HTML_LANG, langPaths, localPath, texts } from '../../i18n'
+import { HTML_LANG, fill, langPaths, localPath, texts } from '../../i18n'
 import type { Lang } from '../../i18n'
 import AudioConsole from '../../islands/AudioConsole'
 import CosmicEye from '../../islands/CosmicEye'
 import DownloadButton from '../../islands/DownloadButton'
 import Layout from '../../layouts/Layout.astro'
 import { githubSnapshot } from '../../lib/github-build'
+import type { VoiceFile } from '../../lib/voice-file'
 
 export const getStaticPaths = langPaths
 interface Props { lang: Lang }
@@ -24,15 +27,17 @@ const t = texts(lang)
 const { hero, console: table, pillars, closing } = t.home
 const { release, stars } = await githubSnapshot()
 
-const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/shots/*/*.png', { eager: true })
-const shot = (name: string) => shots[`../../assets/shots/${lang}/${name}.png`].default
+/** The voice whose knobs illustrate the Voice Creator. */
+const VOICE = 'deep-priest-of-innsmouth'
+const { voice } = JSON.parse(await readFile(`public/voices/${lang}/${VOICE}.json`, 'utf8')) as VoiceFile
+const voiceName = (await getEntry('packs', VOICE))!.data.name[lang]
 
-type PillarId = Exclude<keyof typeof pillars, 'title'>
+type PillarId = Exclude<keyof typeof pillars, 'title' | 'live'>
 const spreads: { id: PillarId; layout: string; icon: typeof GiRun; sizes: string; href?: string }[] = [
   { id: 'sanity', layout: 'is-right', icon: GiBrokenSkull, sizes: '(min-width: 56rem) 40rem, 92vw' },
   { id: 'scenes', layout: 'is-left', icon: GiMusicalScore, sizes: '(min-width: 56rem) 40rem, 92vw' },
-  { id: 'chase', layout: 'is-narrow', icon: GiRun, sizes: '24rem' },
-  { id: 'voice', layout: 'is-wide', icon: GiMicrophone, sizes: '(min-width: 80rem) 76rem, 92vw', href: '/packs/' },
+  { id: 'chase', layout: 'is-narrow', icon: GiRun, sizes: '20rem' },
+  { id: 'voice', layout: 'is-right', icon: GiMicrophone, sizes: '', href: '/packs/' },
   { id: 'liber', layout: 'is-wide', icon: GiSpellBook, sizes: '(min-width: 80rem) 76rem, 92vw' },
   { id: 'foundry', layout: 'is-right', icon: GiPortal, sizes: '(min-width: 56rem) 40rem, 92vw', href: '/docs/foundry-vtt/' }
 ]
@@ -74,7 +79,7 @@ const schema = {
     </div>
     <div class="hero-text">
       <h1>TENEBRISONA</h1>
-      <p class="hero-subtitle">{hero.subtitle}</p>
+      <p class="hero-subtitle">{hero.subtitle.split(/(?<=\.) /).map((sentence, i) => <>{i > 0 && <br />}{sentence}</>)}</p>
       <div class="hero-actions">
         <DownloadButton
           client:idle texts={t.download} initial={release} stars={stars} locale={HTML_LANG[lang]}
@@ -85,12 +90,14 @@ const schema = {
     </div>
   </section>
 
-  <div class="wrap after-hero">
-    <details class="smartscreen">
-      <summary><PiCaretRightBold />{t.download.smartScreenTitle}</summary>
-      <div>{t.download.smartScreen.map((text) => <p>{text}</p>)}</div>
-    </details>
-  </div>
+  {release.latest && (
+    <div class="wrap after-hero">
+      <details class="smartscreen">
+        <summary><PiCaretRightBold />{t.download.smartScreenTitle}</summary>
+        <div>{t.download.smartScreen.map((text) => <p>{text}</p>)}</div>
+      </details>
+    </div>
+  )}
 
   <section class="table-section" id="table" aria-labelledby="table-title">
     <div class="wrap">
@@ -103,7 +110,11 @@ const schema = {
   </section>
 
   <section class="pillars wrap" aria-labelledby="pillars-title">
-    <h2 id="pillars-title">{pillars.title}</h2>
+    <div class="pillars-head">
+      <h2 id="pillars-title">{pillars.title}</h2>
+      <p>{pillars.live.text}</p>
+    </div>
+    <figure class="live-shot"><Shot lang={lang} name="live" alt={pillars.live.alt} sizes="(min-width: 80rem) 76rem, 92vw" /></figure>
     {spreads.map(({ id, layout, icon, sizes, href }, i) => {
       const pillar = pillars[id]
       return (
@@ -114,14 +125,18 @@ const schema = {
             <ul>{pillar.points.map((point) => <li>{point}</li>)}</ul>
             {href && 'link' in pillar && <a class="pillar-link" href={localPath(lang, href)}>{pillar.link}</a>}
           </div>
-          <figure><Image src={shot(id)} alt={pillar.alt} widths={[400, 800, 1200, 1824]} sizes={sizes} quality={82} /></figure>
+          <figure>
+            {id === 'voice'
+              ? <><Dials voice={voice} labels={t.packsPage.dials} label={fill(pillar.alt, { name: voiceName })} /><figcaption>{voiceName}</figcaption></>
+              : <Shot lang={lang} name={id} alt={pillar.alt} sizes={sizes} />}
+          </figure>
         </article>
       )
     })}
   </section>
 
   <section class="closing wrap">
-    <img src="/emblem.webp" alt="" width="256" height="256" loading="lazy" />
+    <img class="closing-eye" src="/eye-wide.webp" alt="" width="1920" height="1080" loading="lazy" />
     <h2>{closing.title}</h2>
     <p>{closing.text}</p>
     <div class="closing-actions">

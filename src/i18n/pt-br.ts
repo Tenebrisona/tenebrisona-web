@@ -80,7 +80,7 @@ export const ptBr: Dictionary = {
     otherSystem: 'Não há pacote para este sistema. Ele roda pelo código-fonte.',
     onPhone: 'O Tenebrisona roda em um computador com Windows ou Linux. Abra esta página nele para baixar.',
     hash: 'SHA-256',
-    stars: '{count} no GitHub',
+    stars: 'Estrelas no GitHub: {count}',
     starsLabel: 'Estrelas no GitHub',
     downloads: '{count} downloads',
     free: '100% livre e de código aberto (Apache 2.0)',
@@ -164,6 +164,10 @@ export const ptBr: Dictionary = {
     },
     pillars: {
       title: 'O que ele faz enquanto você narra',
+      live: {
+        text: 'Este é o Ao Vivo, a tela da sessão: a Sanidade à esquerda, os sons no meio e a tensão à direita. Com os atalhos, dá para conduzir tudo no escuro.',
+        alt: 'A tela Ao Vivo do app, com três investigadores, cenas, ambientes e efeitos, e o Mythos Meter no nível III'
+      },
       sanity: {
         title: 'As regras da loucura, no som',
         text: 'O Tenebrisona conhece as regras de Sanidade da 7ª edição. Você clica na perda, e ele acompanha o teste de INT, o total do dia e a média do grupo. Conforme a mesa enlouquece, a música desafina, salta e afunda.',
@@ -202,7 +206,7 @@ export const ptBr: Dictionary = {
           'Um Criador de Vozes com tom, garganta, bolhas, eco, chiado de rádio e gravação de teste.',
           'Um bot seu do Discord toca a sessão no canal de voz, sem cabo virtual.'
         ],
-        alt: 'Criador de Vozes, com as vozes nativas e os controles de teste',
+        alt: 'Os botões de uma voz deste site: {name}',
         link: 'Vozes prontas para importar'
       },
       liber: {

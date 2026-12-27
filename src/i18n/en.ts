@@ -79,7 +79,7 @@ export const en = {
     otherSystem: 'There is no package for this system. It runs from the source code.',
     onPhone: 'Tenebrisona runs on a Windows or Linux computer. Open this page there to download it.',
     hash: 'SHA-256',
-    stars: '{count} on GitHub',
+    stars: 'GitHub stars: {count}',
     starsLabel: 'GitHub stars',
     downloads: '{count} downloads',
     free: '100% free and open source (Apache 2.0)',
@@ -163,6 +163,10 @@ export const en = {
     },
     pillars: {
       title: 'What it does while you narrate',
+      live: {
+        text: 'This is Live, the screen of the session: Sanity on the left, the sounds in the middle and the tension on the right. The shortcuts let you run it in the dark.',
+        alt: 'The Live screen of the app, with three investigators, scenes, ambiences and effects, and the Mythos Meter at level III'
+      },
       sanity: {
         title: 'The rules of madness, in the sound',
         text: 'Tenebrisona knows the Sanity rules of the 7th Edition. You click the loss, and it tracks the INT roll, the day’s total and the average of the group. As the table loses its mind, the music detunes, skips and sinks.',
@@ -201,7 +205,7 @@ export const en = {
           'A Voice Creator with pitch, throat, bubbles, echo, radio hiss and a test recording.',
           'A Discord bot of your own plays the session in the voice channel, with no virtual cable.'
         ],
-        alt: 'Voice Creator with the native voices and the test controls',
+        alt: 'The knobs of a voice from this site: {name}',
         link: 'Voices ready to import'
       },
       liber: {

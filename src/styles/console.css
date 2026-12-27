@@ -102,7 +102,9 @@
 .distance input:checked + span .numeric { color: inherit; }
 .bpm { color: var(--color-lamp); font-weight: 600; }
 
-/* Antes de acender */
+/* Antes de acender: a mesa fica dobrada, e o lampião aparece junto com o título */
+.console[data-light='off'] .console-body, .console[data-light='lighting'] .console-body { height: 25rem; overflow: hidden; mask-image: linear-gradient(#000 80%, transparent); }
+.console[data-light='off'] .console-power, .console[data-light='lighting'] .console-power { visibility: hidden; }
 .console-cover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1rem; background: radial-gradient(circle at 50% 50%, var(--surface-sunken) 6rem, transparent 20rem); text-align: center; }
 .light-button { display: grid; justify-items: center; padding: 1rem 1.5rem; }
 .light-button .seal { --seal-size: clamp(8rem, 20vw, 11rem); }
@@ -123,6 +125,7 @@
   .console { margin-inline: calc(-0.4 * var(--gutter)); padding: 1.1rem; }
   .console-top { grid-template-columns: minmax(0, 1fr); padding-inline: 0.2rem; }
   .console-power > * { flex: 1; }
+  .console[data-light='off'] .console-power, .console[data-light='lighting'] .console-power { display: none; }
   .module { padding-inline: 0.75rem; }
   .segments { grid-template-columns: minmax(0, 1fr); }
   .stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }

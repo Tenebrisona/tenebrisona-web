@@ -101,6 +101,11 @@ const image = `${SITE}/og-image.png`
         if (suggestion) suggestion.hidden = true
       })
 
+      const header = document.querySelector('.site-header')
+      const watchScroll = () => header?.classList.toggle('is-over', scrollY > 8)
+      addEventListener('scroll', watchScroll, { passive: true })
+      watchScroll()
+
       const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle')
       const nav = document.getElementById('site-nav')
       const setOpen = (isOpen: boolean) => {
