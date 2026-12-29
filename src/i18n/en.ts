@@ -208,7 +208,13 @@ export const en = {
           'Crossfades on the bar, at a constant volume, that take the key into account.',
           'Sequential scenes too: a door, a silence, a scream, all from one button.'
         ],
-        alt: 'Editor of a continuous scene, with music layers assigned to the levels of the Mythos Meter'
+        score: {
+          hear: 'Hear the scene',
+          stop: 'Stop',
+          layers: { waltz: 'Waltz', drone: 'Low drone', heart: 'Heartbeat' },
+          open: 'open',
+          closed: 'closed'
+        }
       },
       chase: {
         title: 'A conductor for the chase',
@@ -217,7 +223,8 @@ export const en = {
           'Five distances, from 108 to 172 beats a minute.',
           'Four terrains: on foot, 1920s vehicle, underground and cosmic.',
           'If they escape, the music and the tension from before come back.'
-        ]
+        ],
+        hint: 'Touch a distance to hear it. It is worse with headphones.'
       },
       voice: {
         title: 'Your voice, and what speaks through it',
@@ -248,7 +255,14 @@ export const en = {
           'Buttons in your Journals that play a scene or start a chase.',
           'The bridge listens only inside your computer, with a token.'
         ],
-        alt: 'Foundry VTT settings in the app, with the bridge connected',
+        bridge: {
+          sheet: 'Sheet in Foundry VTT',
+          sanity: 'Sanity',
+          lose: 'Lose {loss} points',
+          again: 'Start again',
+          hear: 'Hear the music',
+          stop: 'Stop'
+        },
         link: 'How to connect it'
       }
     },
@@ -257,7 +271,7 @@ export const en = {
       items: [
         { question: 'Do I use my own MP3, WAV, FLAC or OGG files, or do I need to download packs?', answer: 'Your own files. Bring MP3, WAV, FLAC, OGG, Opus, M4A, AAC or WebM into the library, and the originals are never changed. No pack is required: the app also synthesizes whispers, drones, heartbeats and other effects, so it plays even with an empty library.' },
         { question: 'Does it use a lot of RAM or CPU next to Foundry VTT and Discord?', answer: 'It was made to share the computer. Long music and ambiences are read from the disk in parts, instead of being opened whole in memory, and only short effects stay loaded. We have not published a measurement of RAM or CPU, because it depends on the scene and on the computer, so try it with your Foundry and Discord open before the session.' },
-        { question: 'Is it really 100% free? Does it need an account or the internet, or collect data?', answer: 'Yes, it is free and open source, under the Apache 2.0 license, with no paid version. There is no account and no data collection, and your campaigns stay on your computer. The internet is only needed for what depends on it: Discord, cover search, sounds brought from a link and new versions.' },
+        { question: 'Is it really free? Does it need an account or the internet, or collect data?', answer: 'Yes, it is free and open source, under the Apache 2.0 license, with no paid version. There is no account and no data collection, and your campaigns stay on your computer. The internet is only needed for what depends on it: Discord, cover search, sounds brought from a link and new versions.' },
         { question: 'Does it work with other RPGs, such as Delta Green, Vaesen, Ordem Paranormal, Kult or Alien?', answer: 'Yes, for the sound. The library, the scenes, the tension levels, the chase and the voices do not depend on any rules. What is specific to Call of Cthulhu 7th Edition is the Sanity tracking, with its bouts of madness, and the automatic reading of the sheets in Foundry, which needs the CoC7 system.' },
         { question: 'Is it for a table in person or online?', answer: 'Both. In person, the table hears one output and the Keeper can listen to another, and private whispers reach the phones of the players over Wi-Fi. Online, a Discord bot of your own plays the session in the voice channel, and the Foundry VTT module takes the whispers to each player.' }
       ]

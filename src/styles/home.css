@@ -117,15 +117,6 @@
 @media (max-width: 55.99rem) { .pillar[data-art]::before { --art-veil: rgba(4, 9, 10, 0.78), rgba(4, 9, 10, 0.78); } }
 .pillar .dials { padding: clamp(1.25rem, 3vw, 2.25rem); }
 
-/* Cinco distâncias: a palavra cresce, esquenta e bate no andamento de verdade de cada uma */
-.ladder { padding: 0; margin: 0; list-style: none; }
-.pillar .ladder li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: 0 0.75rem; align-items: center; padding: calc(0.5rem + 0.35rem * var(--near)) 0; }
-.pillar .ladder li::before { content: none; }
-.ladder strong { color: color-mix(in oklab, var(--danger-text) calc(var(--near) * 100%), var(--color-bone-dim)); font-family: var(--font-display); font-size: calc(1.5rem + var(--near) * clamp(1.5rem, 4.6vw, 4rem)); font-weight: 400; line-height: 1.05; }
-.ladder .numeric { color: var(--color-bone); white-space: nowrap; }
-.ladder-beat { justify-self: center; width: calc(0.6rem + 1.1rem * var(--near)); aspect-ratio: 1; border-radius: 50%; background: color-mix(in oklab, var(--danger-line-strong) calc(30% + var(--near) * 70%), var(--color-brass-dim)); }
-@media (prefers-reduced-motion: no-preference) { .ladder-beat { animation: beat var(--beat) cubic-bezier(0.2, 0.7, 0.2, 1) infinite; } }
-@keyframes beat { 0% { transform: scale(1.25); } 100% { transform: scale(0.72); } }
 .pillar figcaption { margin-top: 0.75rem; color: var(--color-bone-dim); font-family: var(--font-display); font-size: 1.1875rem; text-align: center; }
 
 /* As fotos sobem da escuridão quando chegam à tela */

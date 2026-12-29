@@ -3,9 +3,9 @@ import '../../styles/seal.css'
 import '../../styles/home.css'
 import '../../styles/console.css'
 import '../../styles/descent.css'
+import '../../styles/demos.css'
 import { readFile } from 'node:fs/promises'
 import { getEntry } from 'astro:content'
-import ChaseLadder from '../../components/ChaseLadder.astro'
 import Dials from '../../components/Dials.astro'
 import Faq from '../../components/Faq.astro'
 import Lightbox from '../../components/Lightbox.astro'
@@ -17,9 +17,12 @@ import { APP_URL, LICENSE_URL, OG_IMAGE, RELEASES_URL, SITE } from '../../config
 import { HTML_LANG, fill, langPaths, localPath, texts } from '../../i18n'
 import type { Lang } from '../../i18n'
 import AudioConsole from '../../islands/AudioConsole'
+import ChaseLadder from '../../islands/ChaseLadder'
 import CosmicEye from '../../islands/CosmicEye'
 import Descent from '../../islands/Descent'
 import DownloadButton from '../../islands/DownloadButton'
+import FoundryBridge from '../../islands/FoundryBridge'
+import SceneScore from '../../islands/SceneScore'
 import VoicePreview from '../../islands/VoicePreview'
 import { voiceParams } from '../../audio/voice/voice-chain'
 import Layout from '../../layouts/Layout.astro'
@@ -42,11 +45,11 @@ const voiceName = (await getEntry('packs', VOICE))!.data.name[lang]
 type PillarId = Exclude<keyof typeof pillars, 'title' | 'live'>
 const spreads: { id: PillarId; layout: string; icon: typeof GiRun; sizes: string; href?: string }[] = [
   { id: 'sanity', layout: 'is-right', icon: GiBrokenSkull, sizes: '(min-width: 56rem) 40rem, 92vw' },
-  { id: 'scenes', layout: 'is-left', icon: GiMusicalScore, sizes: '(min-width: 56rem) 40rem, 92vw' },
+  { id: 'scenes', layout: 'is-wide', icon: GiMusicalScore, sizes: '' },
   { id: 'chase', layout: 'is-chase', icon: GiRun, sizes: '' },
   { id: 'voice', layout: 'is-left', icon: GiMicrophone, sizes: '', href: '/packs/' },
   { id: 'liber', layout: 'is-wide', icon: GiSpellBook, sizes: '(min-width: 80rem) 76rem, 92vw' },
-  { id: 'foundry', layout: 'is-right', icon: GiPortal, sizes: '(min-width: 56rem) 40rem, 92vw', href: '/docs/foundry-vtt/' }
+  { id: 'foundry', layout: 'is-right', icon: GiPortal, sizes: '', href: '/docs/foundry-vtt/' }
 ]
 
 const app = {
@@ -90,7 +93,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
       <div class="film" aria-hidden="true"><div class="film-grain"></div><div class="film-vignette"></div></div>
     </div>
     <div class="hero-text">
-      <h1>TENEBRISONA</h1>
+      <h1 translate="no">TENEBRISONA</h1>
       <p class="hero-subtitle">{hero.subtitle.split(/(?<=\.) /).map((sentence, i) => <>{i > 0 && <br />}{sentence}</>)}</p>
       <p class="kicker">{hero.kicker}</p>
       <div class="hero-actions">
@@ -132,7 +135,10 @@ const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
             {href && 'link' in pillar && <a class="pillar-link" href={localPath(lang, href)}>{pillar.link}</a>}
           </div>
           <figure>
-            {id === 'chase' ? <ChaseLadder lang={lang} /> : id === 'voice'
+            {id === 'chase' ? <ChaseLadder client:visible texts={table.chase} hint={pillars.chase.hint} failed={table.failed} />
+              : id === 'scenes' ? <SceneScore client:visible texts={pillars.scenes.score} mythos={table.mythos} failed={table.failed} />
+              : id === 'foundry' ? <FoundryBridge client:visible texts={pillars.foundry.bridge} sanity={table.sanity} failed={table.failed} />
+              : id === 'voice'
               ? <><Dials voice={voice} labels={t.packsPage.dials} label={fill(pillars.voice.alt, { name: voiceName })} /><figcaption>{voiceName}</figcaption><VoicePreview client:visible texts={t.voicePreview} name={voiceName} params={voiceParams(voice)} /></>
               : <Shot lang={lang} name={id} alt={'alt' in pillar ? pillar.alt : ''} sizes={sizes} />}
           </figure>

@@ -70,6 +70,7 @@ a:hover { color: var(--color-bone-bright); }
 main:focus { outline: none; }
 
 button, input { font: inherit; }
+:is(a, button, input, summary) { touch-action: manipulation; }
 .numeric { font-variant-numeric: tabular-nums lining-nums; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--page)); margin-inline: auto; }
 .quiet { color: var(--color-bone-dim); font-size: var(--text-m); }
@@ -311,3 +312,11 @@ kbd { display: inline-block; min-width: 1.9em; padding: 0.15em 0.5em; border: 1p
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* De uma página a outra a luz baixa e volta, e o cabeçalho fica no lugar */
+@media (prefers-reduced-motion: no-preference) {
+  .site-header { view-transition-name: header; }
+  ::view-transition-old(root) { animation: dim 180ms ease-in both; }
+  ::view-transition-new(root) { animation: dim 420ms 120ms var(--ease-out) reverse both; }
+}
+@keyframes dim { to { opacity: 0; filter: brightness(0.2); } }
