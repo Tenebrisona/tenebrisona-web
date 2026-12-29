@@ -1,4 +1,9 @@
 /* Baixar */
+.page-head .download-note { margin-top: 0.75rem; }
+.page-head .download-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; color: var(--color-bone); }
+.page-head .download-facts a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; color: var(--color-bone); }
+.page-head .smartscreen > div { display: grid; gap: 0.75rem; max-width: 42rem; padding: 1.25rem; border: 1px solid var(--color-brass); border-radius: var(--radius); background: var(--surface); }
+.page-head .smartscreen summary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; cursor: pointer; }
 .notice { padding: 1.5rem clamp(1.25rem, 3vw, 2rem); margin-bottom: 1.5rem; border: 1px solid var(--color-brass-dim); border-radius: var(--radius); background: var(--surface); }
 .notice h2 { font-size: 1.75rem; }
 .notice p { max-width: 46rem; margin-top: 0.6rem; }
@@ -11,7 +16,8 @@
 .package-name { display: flex; align-items: center; gap: 1rem; color: var(--color-bone-bright); font-weight: 600; }
 .package-name > svg { flex: none; color: var(--color-brass); font-size: 1.75rem; }
 .package-name small { display: block; color: var(--color-bone-dim); font-size: var(--text-m); font-weight: 400; }
-.hash { display: block; max-width: 20rem; font-size: 0.8125rem; line-height: 1.4; user-select: all; }
+/* Uma linha basta para conferir de olho; a tecla copia o código inteiro */
+.hash { display: block; max-width: 11rem; overflow: hidden; font-size: 0.8125rem; line-height: 1.6; text-overflow: ellipsis; white-space: nowrap; user-select: all; }
 .hash-line { display: flex; align-items: center; gap: 0.75rem; }
 .hash-line .hash { flex: 1; }
 .copy { flex: none; min-width: 7.5rem; }
@@ -23,12 +29,11 @@
 @media (min-width: 56rem) { .no-release { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 @media (max-width: 48rem) {
   .packages thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .packages tr { display: grid; gap: 0.6rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+  .packages tr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
   .packages tbody :is(th, td), .packages tbody tr:last-child > * { padding: 0; border: 0; text-align: left; }
   .packages td[data-label]:not(:empty)::before { content: attr(data-label) ': '; color: var(--color-bone-dim); }
   .packages td[data-empty] { display: none; }
-  .hash-line { flex-wrap: wrap; }
-  .hash-line .hash { flex: 1 1 14rem; max-width: none; }
+  .hash-line .hash { flex: 1 1 0; min-width: 0; max-width: none; }
   .packages .button { width: 100%; }
 }
 .columns { display: grid; gap: 2.5rem clamp(2rem, 6vw, 5rem); }
@@ -97,18 +102,26 @@
 .index { padding: 0; list-style: none; }
 .index li { border-top: 1px solid var(--line); }
 .index li:last-child { border-bottom: 1px solid var(--line); }
-.index a { display: grid; gap: 0.25rem 2rem; padding: 1.4rem 0.5rem; color: var(--color-bone); text-decoration: none; transition: background-color var(--time-fast); }
+.index i { grid-row: 1 / span 2; color: var(--color-brass); font: 400 1.625rem/1.2 var(--font-display); text-align: center; }
+.index a:hover i { color: var(--color-lamp); }
+.index a { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0.25rem 1rem; padding: 1.4rem 0.5rem; color: var(--color-bone); text-decoration: none; transition: background-color var(--time-fast); }
 .index a:hover { background: var(--surface); }
 .index a:hover strong { color: var(--color-lamp); }
 .index strong { font-family: var(--font-display); font-size: 1.625rem; font-weight: 400; line-height: 1.2; }
-@media (min-width: 56rem) { .index a { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: baseline; } }
+@media (min-width: 56rem) { .index i { grid-row: auto; } .index a { grid-template-columns: 3.5rem minmax(0, 5fr) minmax(0, 6fr); gap: 0 1.5rem; align-items: baseline; } }
 
-/* Comunidade */
+/* Comunidade: a porta principal é o servidor; as outras quatro são do GitHub */
+.discord-door { display: flex; align-items: center; gap: clamp(1rem, 4vw, 2.5rem); max-width: 46rem; padding: 0.5rem 0; margin-bottom: 3.5rem; color: var(--color-bone); text-decoration: none; }
+.discord-door .seal { --seal-size: clamp(6.5rem, 16vw, 10rem); }
+.discord-door strong { display: block; font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 400; line-height: 1.05; text-decoration: underline; text-decoration-color: var(--color-brass-dim); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.discord-door:hover strong { color: var(--color-lamp); }
+.discord-door > span:last-child > span { display: block; margin-top: 0.6rem; font-size: 1.1875rem; }
 .doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 2rem 1.5rem; }
 .doors .seal-button { display: grid; justify-items: center; align-content: start; padding: 1rem; color: var(--color-bone); text-align: center; text-decoration: none; }
 .doors strong { margin-top: 1rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; line-height: 1.2; }
 .doors .seal-button:hover strong { color: var(--color-lamp); }
 .doors p { margin-top: 0.4rem; font-size: var(--text-m); }
+@media (max-width: 40rem) { .doors .seal-button { grid-template-columns: auto minmax(0, 1fr); justify-items: start; gap: 0 1.1rem; padding: 0; text-align: left; } .doors .seal { --seal-size: 5rem; grid-row: 1 / span 2; } .doors strong { align-self: end; margin-top: 0; } }
 .board { display: grid; gap: 2.5rem clamp(2rem, 6vw, 5rem); }
 @media (min-width: 56rem) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .board h3 { margin-bottom: 1rem; font-size: 1.5rem; }
@@ -117,6 +130,8 @@
 .board-list small { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.3rem; color: var(--color-bone-dim); font-size: var(--text-s); }
 .votes { display: grid; flex: none; justify-items: center; align-content: center; min-width: 3rem; color: var(--color-lamp); }
 .board-empty { display: grid; justify-items: start; gap: 1rem; padding: 1.5rem; border: 1px dashed var(--line-control); border-radius: var(--radius); }
+.board-quiet { max-width: 44rem; }
+.board-quiet p + p { margin-top: 0.4rem; }
 .giscus-frame { min-height: 20rem; }
 
 /* Mudanças */
@@ -125,8 +140,37 @@
 .version h2 { font: 600 3rem/1 var(--font-ui); font-variant-numeric: tabular-nums; }
 .version header p { margin-top: 0.6rem; color: var(--color-bone-dim); font-size: var(--text-m); }
 .version .prose h3:first-child { margin-top: 0; }
-.lost { display: grid; justify-items: center; gap: 1rem; padding: 5rem 0 8rem; text-align: center; }
+.lost { position: relative; isolation: isolate; display: grid; justify-items: center; gap: 1rem; padding: 5rem 0 8rem; text-align: center; }
+.lost::before { content: ''; position: absolute; z-index: -1; inset: -4.75rem calc(50% - 50vw) 0; background: linear-gradient(rgba(4, 9, 10, 0.75), rgba(4, 9, 10, 0.55)), url('/eclipse-astral.webp') 50% 0 / cover no-repeat; mask-image: linear-gradient(#000 55%, transparent); }
 .lost div + div { margin-top: 1.75rem; }
 .lost p { margin-top: 0.5rem; }
 .lost img { width: 10rem; opacity: 0.6; }
 .lost h1 { font-size: clamp(2.25rem, 6vw, 4rem); }
+
+/* O teclado de ensaio. Um celular não tem as teclas, e fica só com as tabelas */
+.keymap { display: none; }
+@media (min-width: 48rem) and (scripting: enabled) {
+  .prose .keymap { display: grid; gap: 1.25rem; max-width: none; margin-block: 2rem; padding: 1.5rem; border: 1px solid var(--color-brass-dim); border-radius: var(--radius); background: url('/grain.png'), var(--surface-sunken); }
+}
+.keymap-heard { min-height: 4.5rem; font-size: 1.25rem; line-height: 1.4; }
+.keymap-heard strong { display: block; color: var(--color-lamp); font-family: var(--font-display); font-size: 1.75rem; font-weight: 400; line-height: 1.2; }
+.keymap-board { display: grid; gap: 0.4rem; }
+.keymap-board > div { display: flex; gap: 0.4rem; }
+.keymap-board > div:nth-child(3) { padding-left: 1.4rem; }
+.keymap-board > div:nth-child(4) { padding-left: 2.4rem; }
+.keymap-board button { width: 3.1rem; height: 2.9rem; padding: 0; border: 1px solid var(--line-control); border-radius: var(--radius); background: var(--surface-raised); box-shadow: var(--key-light), 0 3px 0 var(--color-leather); color: var(--color-bone-bright); font-size: var(--text-m); font-weight: 600; cursor: pointer; transition: translate 80ms, background-color var(--time-fast), border-color var(--time-fast); }
+.keymap-board button:disabled { border-color: var(--line-soft); background: none; box-shadow: none; color: var(--color-brass-dim); font-weight: 400; cursor: default; }
+.keymap-board button.is-on { translate: 0 3px; border-color: var(--color-lamp); background: var(--color-lamp); box-shadow: none; color: var(--color-ink); }
+
+/* No papel: tinta preta, sem a mobília da tela. O capítulo dos atalhos vira uma cola para a mesa */
+@media print {
+  html:root { --color-bone: #111; --color-bone-bright: #000; --color-bone-dim: #333; --color-lamp: #000; --color-brass: #333; --line: #999; --line-soft: #bbb; --surface: #fff; --surface-raised: #fff; --surface-sunken: #fff; color-scheme: light; }
+  html:root, html body, .manual .chapter { background: #fff; }
+  .site-header, .site-footer, .suggestion, .chapters, .chapters-fold, .sections, .chapter-foot, .edit, .keymap, .copy, .page-head::before { display: none !important; }
+  .manual { display: block; padding: 0; }
+  .manual .chapter { padding: 0; border: 0; box-shadow: none; }
+  .chapter h1 { font-size: 2rem; }
+  .prose { max-width: none; font-size: 11pt; line-height: 1.4; }
+  .prose h2 { margin-top: 1.25rem; font-size: 1.25rem; break-after: avoid; }
+  .prose tr, .prose li { break-inside: avoid; }
+}

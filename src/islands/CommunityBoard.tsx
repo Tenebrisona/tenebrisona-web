@@ -26,6 +26,16 @@ export default function CommunityBoard({ texts, initial, ideaUrl, guideUrl }: Pr
     }
   }, [])
 
+  // Two empty lists side by side only say it twice
+  if (board.ideas.length + board.helpWanted.length === 0) {
+    return (
+      <div className="board-quiet">
+        <p>{texts.ideasEmpty}</p>
+        <p>{texts.helpEmpty}</p>
+        <div className="actions"><a className="button" href={ideaUrl}>{texts.ideasAction}</a><a className="button" href={guideUrl}>{texts.helpAction}</a></div>
+      </div>
+    )
+  }
   return (
     <div className="board">
       <section>

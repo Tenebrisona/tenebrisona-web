@@ -12,7 +12,7 @@ for (const { path, file, phrase } of PICTURES) {
   await page.goto(DEV + path)
   await page.waitForSelector('.cosmic-eye.is-awake', { timeout: 60_000 })
   await page.addStyleTag({ content: `
-    .hero-actions, .hero-badges, .kicker, .site-header, .suggestion { display: none !important }
+    .hero-actions, .kicker, .site-header, .suggestion { display: none !important }
     .hero { height: 630px !important; min-height: 0 !important; margin: 0 !important }
     .hero::after { content: ''; position: absolute; inset: 18px; border: 1px solid #806a52; box-shadow: 0 0 0 4px #04090a80, inset 0 0 0 4px #04090a80, inset 0 0 0 5px #6b584280; border-radius: 6px }
     .hero-text { padding-bottom: 52px !important }

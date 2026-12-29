@@ -43,11 +43,14 @@ export interface ReleaseInfo {
 
 export interface ReleaseSummary {
   latest: ReleaseInfo | null
-  /** Of installers, in every version. */
+  /** Of installers, in every version, without the updates made by the app. */
   downloads: number
+  /** False when GitHub did not answer: then the page cannot say that nothing was published. */
+  isKnown: boolean
 }
 
-export const NO_RELEASE: ReleaseSummary = { latest: null, downloads: 0 }
+export const NO_RELEASE: ReleaseSummary = { latest: null, downloads: 0, isKnown: true }
+export const UNKNOWN_RELEASE: ReleaseSummary = { ...NO_RELEASE, isKnown: false }
 
 /** What electron-builder names each package: `Tenebrisona.Setup.1.0.0.exe`, `Tenebrisona.1.0.0.exe`, `Tenebrisona-1.0.0.AppImage`. */
 export function assetKind(name: string): AssetKind | null {
@@ -75,21 +78,35 @@ function readRelease(release: GitHubRelease): ReleaseInfo {
   }
 }
 
+/** The file that the app reads once, right before it downloads each package to update itself. */
+const UPDATE_FILE: Partial<Record<AssetKind, string>> = { 'windows-installer': 'latest.yml', 'linux-appimage': 'latest-linux.yml' }
+
+/**
+ * Downloads of one version, without the copies that were only updated. GitHub counts both together, so
+ * this is an estimate. It tends to be low, as anything else that reads the update file is also taken away.
+ * The portable copy never updates itself.
+ */
+function countNew(assets: GitHubAsset[]): number {
+  return assets.reduce((sum, { name, download_count }) => {
+    const kind = assetKind(name)
+    if (!kind) return sum
+    const updates = assets.find((asset) => asset.name === UPDATE_FILE[kind])?.download_count ?? 0
+    return sum + Math.max(0, download_count - updates)
+  }, 0)
+}
+
 /**
  * The newest version with a package to download: a stable one, or a preview while there is
- * nothing else. Anything that is not a list of releases, as an error of the API, counts as no release.
+ * nothing else. Anything that is not a list of releases, as an error of the API, is an unknown answer.
  */
 export function summarize(releases: unknown): ReleaseSummary {
-  if (!Array.isArray(releases)) return NO_RELEASE
+  if (!Array.isArray(releases)) return UNKNOWN_RELEASE
   const published = (releases as GitHubRelease[])
     .filter((release) => release && !release.draft && Array.isArray(release.assets))
     .sort((a, b) => (b.published_at ?? '').localeCompare(a.published_at ?? ''))
-  const downloads = published
-    .flatMap(({ assets }) => assets)
-    .filter(({ name }) => assetKind(name))
-    .reduce((sum, asset) => sum + asset.download_count, 0)
+  const downloads = published.reduce((sum, { assets }) => sum + countNew(assets), 0)
   const ready = published.map(readRelease).filter(({ assets }) => assets.length > 0)
-  return { latest: ready.find(({ isPrerelease }) => !isPrerelease) ?? ready[0] ?? null, downloads }
+  return { latest: ready.find(({ isPrerelease }) => !isPrerelease) ?? ready[0] ?? null, downloads, isKnown: true }
 }
 
 /** A phone cannot run the app, and Android also says it is Linux. */

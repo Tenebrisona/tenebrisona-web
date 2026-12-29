@@ -21,14 +21,16 @@ const doors = [
   { ...t.doors.question, icon: GiCandleLight, url: newDiscussionUrl('q-a'), aura: '' },
   { ...t.doors.idea, icon: GiQuillInk, url: ideaUrl, aura: 'is-astral' },
   { ...t.doors.show, icon: GiCultist, url: newDiscussionUrl('show-and-tell'), aura: 'is-depths' },
-  { ...t.doors.bug, icon: GiMagnifyingGlass, url: `${ISSUES_URL}/new?template=bug.yml`, aura: 'is-dusk' },
-  { ...t.doors.discord, icon: GiRoundTable, url: DISCORD_URL, aura: '' }
+  { ...t.doors.bug, icon: GiMagnifyingGlass, url: `${ISSUES_URL}/new?template=bug.yml`, aura: 'is-dusk' }
 ]
 ---
 
 <Layout lang={lang} title={meta.community.title} description={meta.community.description}>
   <div class="wrap">
-    <header class="page-head"><h1>{t.title}</h1><p>{t.lead}</p></header>
+    <header class="page-head" data-art="dusk"><h1>{t.title}</h1><p>{t.lead}</p></header>
+    <a class="seal-button is-astral discord-door" href={DISCORD_URL}>
+      <Seal icon={GiRoundTable} /><span><strong>{t.doors.discord.title}</strong><span>{t.doors.discord.text}</span></span>
+    </a>
     <div class="doors section">
       {doors.map(({ title, text, icon, url, aura }, i) => (
         <a class={`seal-button ${aura}`} href={url}><Seal icon={icon} seed={i * 3} /><strong>{title}</strong><p>{text}</p></a>

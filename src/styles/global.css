@@ -70,6 +70,7 @@ a:hover { color: var(--color-bone-bright); }
 main:focus { outline: none; }
 
 button, input { font: inherit; }
+:is(a, button, input, summary) { touch-action: manipulation; }
 .numeric { font-variant-numeric: tabular-nums lining-nums; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--page)); margin-inline: auto; }
 .quiet { color: var(--color-bone-dim); font-size: var(--text-m); }
@@ -204,6 +205,11 @@ button, input { font: inherit; }
   .site-header .wrap { gap: 0.6rem; }
   .languages a { padding: 0 0.5rem; }
 }
+@media (max-width: 22rem) {
+  .brand { gap: 0.3rem; }
+  .brand img { width: 1.75rem; height: 1.75rem; }
+  .brand span { font-size: 0.875rem; }
+}
 
 /* Sugestão de idioma */
 .suggestion {
@@ -230,11 +236,16 @@ button, input { font: inherit; }
 .suggestion::before { content: ''; position: absolute; top: -0.45rem; right: 2.25rem; width: 0.8rem; height: 0.8rem; border: solid var(--color-brass); border-width: 1px 0 0 1px; background: var(--surface); rotate: 45deg; }
 
 /* Páginas internas */
-.page-head { position: relative; isolation: isolate; padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem); }
-/* O mesmo olho da capa, ao fundo */
-.page-head::before { content: ''; position: absolute; z-index: -1; inset: -4.75rem calc(50% - 50vw) -2rem; background: url('/eye-wide.webp') right clamp(-14rem, -4vw, 0rem) top 22% / min(74rem, 150%) auto no-repeat; opacity: 0.6; mask-image: linear-gradient(to left, #000, transparent 68%), linear-gradient(#000 55%, transparent); mask-composite: intersect; }
-.page-head h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
-.page-head p { max-width: 38rem; margin-top: 1rem; color: var(--color-bone); font-size: 1.3125rem; line-height: 1.5; }
+.page-head { position: relative; isolation: isolate; padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3rem, 7vw, 5.5rem); }
+/* O céu do app ao fundo. Cada página tem uma das luzes dos selos; as outras, o olho da capa */
+.page-head { --art: url('/eye-wide.webp'); }
+.page-head[data-art='lantern'] { --art: url('/eclipse-lantern.webp'); }
+.page-head[data-art='depths'] { --art: url('/eclipse-depths.webp'); }
+.page-head[data-art='astral'] { --art: url('/eclipse-astral.webp'); }
+.page-head[data-art='dusk'] { --art: url('/eclipse-dusk.webp'); }
+.page-head::before { content: ''; position: absolute; z-index: -1; inset: -4.75rem calc(50% - 50vw) -6rem; background: linear-gradient(rgba(4, 9, 10, 0.82), rgba(4, 9, 10, 0.6) 4.75rem, transparent 11rem), var(--art) right clamp(-22rem, -12vw, -4rem) top / auto max(100%, 44rem) no-repeat; mask-image: linear-gradient(to left, #000 35%, transparent 72%), linear-gradient(#000 45%, transparent 96%); mask-composite: intersect; }
+.page-head h1 { max-width: 12ch; font-size: clamp(2.75rem, 7vw, 5.25rem); line-height: 1; text-shadow: 0 0 1.5rem var(--backdrop); }
+.page-head > p { max-width: 38rem; margin-top: 1rem; color: var(--color-bone); font-size: 1.3125rem; line-height: 1.5; }
 .page-head .button { margin-top: 1.5rem; }
 .section { padding-bottom: clamp(3.5rem, 8vw, 6rem); }
 .section > h2, .section-title { padding-bottom: 0.7rem; margin-bottom: 1.75rem; background: var(--rule-brass) left bottom / 100% 1px no-repeat; font-size: clamp(1.75rem, 3.5vw, 2.25rem); }
@@ -294,10 +305,18 @@ kbd { display: inline-block; min-width: 1.9em; padding: 0.15em 0.5em; border: 1p
 .site-footer .legal { display: grid; align-content: start; gap: 1.5rem; }
 .site-footer .legal p { max-width: 44rem; font-size: 0.9375rem; }
 .site-footer .legal a { color: var(--color-bone); }
-@media (max-width: 40rem) { .page-head::before { background-position: right -9rem top 0; background-size: 46rem auto; opacity: 0.35; } }
+@media (max-width: 40rem) { .page-head::before { background-position: 0 0, right -15rem top; background-size: auto, auto max(100%, 32rem); opacity: 0.5; } }
 @media (max-width: 50rem) { .site-footer .wrap { grid-template-columns: minmax(0, 1fr); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* De uma página a outra a luz baixa e volta, e o cabeçalho fica no lugar */
+@media (prefers-reduced-motion: no-preference) {
+  .site-header { view-transition-name: header; }
+  ::view-transition-old(root) { animation: dim 180ms ease-in both; }
+  ::view-transition-new(root) { animation: dim 420ms 120ms var(--ease-out) reverse both; }
+}
+@keyframes dim { to { opacity: 0; filter: brightness(0.2); } }

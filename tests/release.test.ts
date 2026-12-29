@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { NO_RELEASE, assetFor, assetKind, detectOs, formatSize, summarize } from '../src/lib/release'
+import { NO_RELEASE, UNKNOWN_RELEASE, assetFor, assetKind, detectOs, formatSize, summarize } from '../src/lib/release'
 import type { GitHubRelease } from '../src/lib/release'
 
 const HASH = 'a'.repeat(64)
@@ -34,7 +34,9 @@ describe('packages', () => {
 
 describe('releases', () => {
   it('has a fallback for no release and for an error of the API', () => {
-    for (const answer of [[], null, undefined, { message: 'API rate limit exceeded' }, 'x']) expect(summarize(answer)).toEqual(NO_RELEASE)
+    expect(summarize([])).toEqual(NO_RELEASE)
+    // A refusal is not an empty list: the page must not say that nothing was published
+    for (const answer of [null, undefined, { message: 'API rate limit exceeded' }, 'x']) expect(summarize(answer)).toEqual(UNKNOWN_RELEASE)
     expect(assetFor(null, 'windows')).toBeNull()
   })
   it('prefers the newest stable version, and leaves drafts out', () => {
@@ -45,6 +47,14 @@ describe('releases', () => {
     expect(latest?.version).toBe('1.1.0')
     // Installers only, and never the file of hashes
     expect(downloads).toBe(24)
+  })
+  it('does not count the updates of the app as downloads', () => {
+    const count = (...files: [string, number][]) => summarize([release('v1.0.0', '2027-01-01', { assets: files.map(([name, downloads]) => asset(name, downloads)) })]).downloads
+    const [setup, portable, linux] = ['Tenebrisona.Setup.1.0.0.exe', 'Tenebrisona.1.0.0.exe', 'Tenebrisona-1.0.0.AppImage']
+    // Each system takes away its own updates, and the portable copy has none
+    expect(count([setup, 10], ['latest.yml', 4], [portable, 3], [linux, 5], ['latest-linux.yml', 1])).toBe(6 + 3 + 4)
+    // An update that failed halfway never becomes a negative number
+    expect(count([setup, 1], ['latest.yml', 9], [portable, 2])).toBe(2)
   })
   it('offers a preview while there is nothing else', () => {
     const { latest } = summarize([release('v0.1.0-beta.1', '2027-01-01', { prerelease: true }), release('v0.2.0', '2027-01-02', { assets: [] })])
@@ -77,6 +87,6 @@ describe('build without GitHub', () => {
     vi.stubGlobal('fetch', vi.fn(answer))
     vi.resetModules()
     const { githubSnapshot } = await import('../src/lib/github-build')
-    await expect(githubSnapshot()).resolves.toEqual({ release: NO_RELEASE, releases: [], board: { ideas: [], helpWanted: [] }, stars: null, hasGiscus: false })
+    await expect(githubSnapshot()).resolves.toEqual({ release: UNKNOWN_RELEASE, releases: [], board: { ideas: [], helpWanted: [] }, stars: null, hasGiscus: false })
   })
 })

@@ -2,6 +2,8 @@
 import '../../styles/seal.css'
 import '../../styles/home.css'
 import '../../styles/console.css'
+import '../../styles/descent.css'
+import '../../styles/demos.css'
 import { readFile } from 'node:fs/promises'
 import { getEntry } from 'astro:content'
 import Dials from '../../components/Dials.astro'
@@ -15,8 +17,12 @@ import { APP_URL, LICENSE_URL, OG_IMAGE, RELEASES_URL, SITE } from '../../config
 import { HTML_LANG, fill, langPaths, localPath, texts } from '../../i18n'
 import type { Lang } from '../../i18n'
 import AudioConsole from '../../islands/AudioConsole'
+import ChaseLadder from '../../islands/ChaseLadder'
 import CosmicEye from '../../islands/CosmicEye'
+import Descent from '../../islands/Descent'
 import DownloadButton from '../../islands/DownloadButton'
+import FoundryBridge from '../../islands/FoundryBridge'
+import SceneScore from '../../islands/SceneScore'
 import VoicePreview from '../../islands/VoicePreview'
 import { voiceParams } from '../../audio/voice/voice-chain'
 import Layout from '../../layouts/Layout.astro'
@@ -28,7 +34,7 @@ interface Props { lang: Lang }
 
 const { lang } = Astro.props
 const t = texts(lang)
-const { hero, console: table, pillars, faq, closing } = t.home
+const { hero, descent, console: table, pillars, faq, closing } = t.home
 const { release, stars } = await githubSnapshot()
 
 /** The voice whose knobs illustrate the Voice Creator. */
@@ -39,18 +45,11 @@ const voiceName = (await getEntry('packs', VOICE))!.data.name[lang]
 type PillarId = Exclude<keyof typeof pillars, 'title' | 'live'>
 const spreads: { id: PillarId; layout: string; icon: typeof GiRun; sizes: string; href?: string }[] = [
   { id: 'sanity', layout: 'is-right', icon: GiBrokenSkull, sizes: '(min-width: 56rem) 40rem, 92vw' },
-  { id: 'scenes', layout: 'is-left', icon: GiMusicalScore, sizes: '(min-width: 56rem) 40rem, 92vw' },
-  { id: 'chase', layout: 'is-narrow', icon: GiRun, sizes: '20rem' },
-  { id: 'voice', layout: 'is-right', icon: GiMicrophone, sizes: '', href: '/packs/' },
+  { id: 'scenes', layout: 'is-wide', icon: GiMusicalScore, sizes: '' },
+  { id: 'chase', layout: 'is-chase', icon: GiRun, sizes: '' },
+  { id: 'voice', layout: 'is-left', icon: GiMicrophone, sizes: '', href: '/packs/' },
   { id: 'liber', layout: 'is-wide', icon: GiSpellBook, sizes: '(min-width: 80rem) 76rem, 92vw' },
-  { id: 'foundry', layout: 'is-right', icon: GiPortal, sizes: '(min-width: 56rem) 40rem, 92vw', href: '/docs/foundry-vtt/' }
-]
-
-const badges = [
-  { text: hero.badges.sanity, icon: GiBrokenSkull },
-  { text: hero.badges.scenes, icon: GiMusicalScore },
-  { text: hero.badges.voice, icon: GiMicrophone },
-  { text: hero.badges.bridge, icon: GiPortal }
+  { id: 'foundry', layout: 'is-right', icon: GiPortal, sizes: '', href: '/docs/foundry-vtt/' }
 ]
 
 const app = {
@@ -94,10 +93,9 @@ const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
       <div class="film" aria-hidden="true"><div class="film-grain"></div><div class="film-vignette"></div></div>
     </div>
     <div class="hero-text">
-      <h1>TENEBRISONA</h1>
-      <p class="kicker">{hero.kicker}</p>
+      <h1 translate="no">TENEBRISONA</h1>
       <p class="hero-subtitle">{hero.subtitle.split(/(?<=\.) /).map((sentence, i) => <>{i > 0 && <br />}{sentence}</>)}</p>
-      <ul class="hero-badges" aria-label={hero.badgesLabel}>{badges.map(({ text, icon: Icon }) => <li><Icon aria-hidden="true" />{text}</li>)}</ul>
+      <p class="kicker">{hero.kicker}</p>
       <div class="hero-actions">
         <DownloadButton
           client:idle texts={t.download} initial={release} stars={stars} locale={HTML_LANG[lang]}
@@ -107,6 +105,8 @@ const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
       </div>
     </div>
   </section>
+
+  <section aria-labelledby="descent-title"><Descent client:idle texts={descent} sanity={table.sanity} failed={table.failed} /></section>
 
   <section class="table-section" id="table" aria-labelledby="table-title">
     <div class="wrap">
@@ -127,7 +127,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
     {spreads.map(({ id, layout, icon, sizes, href }, i) => {
       const pillar = pillars[id]
       return (
-        <article class={`pillar ${layout}`}>
+        <article class={`pillar ${layout}`} data-art={id === 'chase' ? 'dusk' : id === 'voice' ? 'depths' : undefined}>
           <div class="pillar-text">
             <div class="pillar-head"><Seal icon={icon} seed={i * 2} isSmall /><h3>{pillar.title}</h3></div>
             <p>{pillar.text}</p>
@@ -135,9 +135,12 @@ const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
             {href && 'link' in pillar && <a class="pillar-link" href={localPath(lang, href)}>{pillar.link}</a>}
           </div>
           <figure>
-            {id === 'voice'
-              ? <><Dials voice={voice} labels={t.packsPage.dials} label={fill(pillar.alt, { name: voiceName })} /><figcaption>{voiceName}</figcaption><VoicePreview client:visible texts={t.voicePreview} name={voiceName} params={voiceParams(voice)} /></>
-              : <Shot lang={lang} name={id} alt={pillar.alt} sizes={sizes} />}
+            {id === 'chase' ? <ChaseLadder client:visible texts={table.chase} hint={pillars.chase.hint} failed={table.failed} />
+              : id === 'scenes' ? <SceneScore client:visible texts={pillars.scenes.score} mythos={table.mythos} failed={table.failed} />
+              : id === 'foundry' ? <FoundryBridge client:visible texts={pillars.foundry.bridge} sanity={table.sanity} failed={table.failed} />
+              : id === 'voice'
+              ? <><Dials voice={voice} labels={t.packsPage.dials} label={fill(pillars.voice.alt, { name: voiceName })} /><figcaption>{voiceName}</figcaption><VoicePreview client:visible texts={t.voicePreview} name={voiceName} params={voiceParams(voice)} /></>
+              : <Shot lang={lang} name={id} alt={'alt' in pillar ? pillar.alt : ''} sizes={sizes} />}
           </figure>
         </article>
       )
@@ -146,14 +149,16 @@ const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
 
   <Faq lang={lang} />
 
-  <section class="closing wrap">
-    <img class="closing-eye" src="/eye-wide.webp" alt="" width="1920" height="1080" loading="lazy" />
+  <section class="closing">
     <h2>{closing.title}</h2>
     <p>{closing.text}</p>
     <div class="closing-actions">
-      <a class="button is-primary" href={localPath(lang, '/community/')}>{closing.community}</a>
-      <a class="button" href={localPath(lang, '/docs/')}>{closing.manual}</a>
+      <DownloadButton
+        client:visible texts={t.download} initial={release} stars={stars} locale={HTML_LANG[lang]}
+        downloadPath={localPath(lang, '/download/')} releasesUrl={RELEASES_URL} repoUrl={APP_URL}
+      />
     </div>
+    <p class="closing-links"><a href={localPath(lang, '/community/')}>{closing.community}</a> <a href={localPath(lang, '/docs/')}>{closing.manual}</a></p>
   </section>
   <Lightbox lang={lang} />
 </Layout>

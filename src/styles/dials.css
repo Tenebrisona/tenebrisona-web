@@ -3,6 +3,17 @@
 .dial svg { width: 3.75rem; height: 3.75rem; }
 .dial b { color: var(--color-bone-bright); font-size: var(--text-m); font-weight: 600; }
 
+.tick { stroke: var(--color-brass-dim); transition: stroke 500ms; }
+.tick.is-lit { stroke: var(--color-lamp); }
+.needle { rotate: var(--at); transition: rotate 700ms var(--ease-out); }
+/* Com a voz limpa, a mão volta cada botão ao zero */
+:is(.voice, .pillar figure):has(.sides .key:first-child[aria-pressed='true']) {
+  .needle { rotate: var(--rest); }
+  .tick.is-lit { stroke: var(--color-brass-dim); }
+  .dial b { color: var(--color-bone-dim); text-decoration: line-through; }
+}
+@media (prefers-reduced-motion: reduce) { .needle, .tick { transition: none; } }
+
 /* A prévia: ouvir, e trocar entre a voz limpa e a transformada no meio da frase */
 .voice-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
 .voice-preview .hear { min-width: 8.5rem; border-color: var(--color-brass); }

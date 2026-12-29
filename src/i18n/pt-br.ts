@@ -87,13 +87,14 @@ export const ptBr: Dictionary = {
     follow: 'Acompanhar os lançamentos',
     version: 'Versão {version}',
     preview: 'prévia',
+    unknown: 'O GitHub não respondeu agora. Os instaladores estão na página de lançamentos.',
     none: 'O primeiro instalador ainda não saiu. Hoje o app roda pelo código-fonte, em quatro comandos.',
     otherSystem: 'Não há pacote para este sistema. Ele roda pelo código-fonte.',
     onPhone: 'O Tenebrisona roda em um computador com Windows ou Linux. Abra esta página nele para baixar.',
     hash: 'SHA-256',
     stars: 'Estrelas no GitHub: {count}',
     starsLabel: 'Estrelas no GitHub',
-    downloads: '{count} downloads',
+    downloads: '{count} downloads, sem contar atualizações',
     free: '100% livre e de código aberto (Apache 2.0)',
     smartScreenTitle: 'Aviso do Windows SmartScreen?',
     smartScreen: [
@@ -107,9 +108,13 @@ export const ptBr: Dictionary = {
     hero: {
       subtitle: 'O grimório sonoro sobre a mesa. Você narra, e ele cuida do pavor.',
       tryIt: 'Experimente o horror agora',
-      kicker: 'Sonoplastia, Música Adaptativa & Estúdio de Voz para Call of Cthulhu 7ª Edição · Windows & Linux',
-      badgesLabel: 'Em resumo',
-      badges: { sanity: 'Reativo à Sanidade', scenes: 'Cenas & Stems', voice: 'Voz Ao Vivo', bridge: 'Foundry VTT & Discord' }
+      kicker: 'Sonoplastia, música adaptativa e estúdio de voz para Call of Cthulhu 7ª edição, no Windows e no Linux.'
+    },
+    descent: {
+      title: 'Quando eles quebram, a música quebra junto',
+      text: 'Continue descendo e veja a Sanidade do grupo cair.',
+      hear: 'Ouvir a queda',
+      stop: 'Parar'
     },
     console: {
       title: 'Experimente o horror agora',
@@ -204,7 +209,13 @@ export const ptBr: Dictionary = {
           'Transições no compasso, com volume constante, que levam o tom em conta.',
           'Cenas em sequência também: uma porta, um silêncio, um grito, em um só botão.'
         ],
-        alt: 'Editor de uma cena contínua, com as camadas de música ligadas aos níveis do Mythos Meter'
+        score: {
+          hear: 'Ouvir a cena',
+          stop: 'Parar',
+          layers: { waltz: 'Valsa', drone: 'Drone grave', heart: 'Coração' },
+          open: 'aberta',
+          closed: 'fechada'
+        }
       },
       chase: {
         title: 'Um maestro para a perseguição',
@@ -214,7 +225,7 @@ export const ptBr: Dictionary = {
           'Quatro terrenos: a pé, veículo de 1920, subterrâneo e cósmico.',
           'Se escaparem, voltam a música e a tensão de antes.'
         ],
-        alt: 'Modo Ao Vivo com uma perseguição na distância 1, na nuca'
+        hint: 'Toque em uma distância para ouvi-la. Com fones, fica pior.'
       },
       voice: {
         title: 'A sua voz, e o que fala por ela',
@@ -245,7 +256,14 @@ export const ptBr: Dictionary = {
           'Botões nos seus Journals que tocam uma cena ou começam uma perseguição.',
           'A ponte só escuta dentro do seu computador, com um token.'
         ],
-        alt: 'Ajustes do Foundry VTT no app, com a ponte conectada',
+        bridge: {
+          sheet: 'Ficha no Foundry VTT',
+          sanity: 'Sanidade',
+          lose: 'Perder {loss} pontos',
+          again: 'Recomeçar',
+          hear: 'Ouvir a música',
+          stop: 'Parar'
+        },
         link: 'Como conectar'
       }
     },
@@ -254,7 +272,7 @@ export const ptBr: Dictionary = {
       items: [
         { question: 'Uso meus próprios arquivos MP3, WAV, FLAC ou OGG, ou preciso baixar pacotes?', answer: 'Os seus próprios arquivos. Traga MP3, WAV, FLAC, OGG, Opus, M4A, AAC ou WebM para a biblioteca, e os originais nunca mudam. Nenhum pacote é obrigatório: o app também sintetiza sussurros, drones, batimentos e outros efeitos, então ele toca até com a biblioteca vazia.' },
         { question: 'Consome muita RAM ou CPU junto com o Foundry VTT e o Discord?', answer: 'Ele foi feito para dividir o computador. Músicas e ambientes longos são lidos do disco em partes, em vez de abertos inteiros na memória, e só os efeitos curtos ficam carregados. Não publicamos uma medição de RAM ou CPU, porque isso depende da cena e do computador, então experimente com o seu Foundry e o seu Discord abertos antes da sessão.' },
-        { question: 'É 100% gratuito mesmo? Exige conta ou internet, ou coleta dados?', answer: 'Sim, é gratuito e de código aberto, sob a licença Apache 2.0, sem versão paga. Não há conta nem coleta de dados, e as suas campanhas ficam no seu computador. A internet só é necessária para o que depende dela: o Discord, a busca de capas, os sons trazidos de um link e as versões novas.' },
+        { question: 'É gratuito mesmo? Exige conta ou internet, ou coleta dados?', answer: 'Sim, é gratuito e de código aberto, sob a licença Apache 2.0, sem versão paga. Não há conta nem coleta de dados, e as suas campanhas ficam no seu computador. A internet só é necessária para o que depende dela: o Discord, a busca de capas, os sons trazidos de um link e as versões novas.' },
         { question: 'Funciona em outros RPGs, como Delta Green, Vaesen, Ordem Paranormal, Kult ou Alien?', answer: 'Sim, para o som. A biblioteca, as cenas, os níveis de tensão, a perseguição e as vozes não dependem de regra nenhuma. O que é específico de Call of Cthulhu 7ª edição é o controle de Sanidade, com os surtos de loucura, e a leitura automática das fichas no Foundry, que precisa do sistema CoC7.' },
         { question: 'Serve para mesa presencial ou on-line?', answer: 'Para as duas. Na presencial, a mesa ouve uma saída e o Guardião pode escutar outra, e os sussurros privados chegam aos celulares dos jogadores pelo Wi-Fi. Na on-line, um bot seu do Discord toca a sessão no canal de voz, e o módulo do Foundry VTT leva os sussurros a cada jogador.' }
       ]
@@ -296,6 +314,8 @@ export const ptBr: Dictionary = {
     howTo: 'Ver como',
     sums: 'Todos os hashes, em SHA256SUMS.txt',
     noHash: 'Em SHA256SUMS.txt',
+    unknownTitle: 'O GitHub não respondeu',
+    unknown: 'Os tamanhos e os hashes vêm de lá, e não deu para ler agora. Os instaladores estão na página de lançamentos.',
     emptyTitle: 'O primeiro instalador ainda não saiu',
     empty: 'Nada foi publicado nos lançamentos até agora, então não há arquivo nem hash para mostrar. Hoje o app roda pelo código-fonte, em quatro comandos:',
     comingTitle: 'O que vem com a primeira versão',
@@ -390,7 +410,8 @@ export const ptBr: Dictionary = {
     previous: 'Capítulo anterior',
     next: 'Próximo capítulo',
     edit: 'Melhorar esta página no GitHub',
-    all: 'Todos os capítulos'
+    all: 'Todos os capítulos',
+    keys: { label: 'Teclado para ensaiar os atalhos', hint: 'Ensaie aqui: aperte uma tecla e veja o que ela faz na sessão.' }
   },
 
   communityPage: {

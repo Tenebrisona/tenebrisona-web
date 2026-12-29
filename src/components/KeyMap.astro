@@ -1,0 +1,60 @@
+---
+import { texts } from '../i18n'
+import type { Lang } from '../i18n'
+
+/** A keyboard to rehearse the shortcuts. What each key does comes from the tables of the same page, so there is one text to keep. */
+interface Props { lang: Lang }
+
+const t = texts(Astro.props.lang).docsPage.keys
+const range = (count: number, prefix = '') => Array.from({ length: count }, (_, i) => `${prefix}${i + 1}`)
+const ROWS = [['Esc', ...range(9, 'F')], [...range(9), '0'], [...'QWERTYUIOP'], [...'ASDFGHJKL'], ['Ctrl', ...'ZXCVBNM']]
+---
+
+<div class="keymap">
+  <p class="keymap-heard" role="status" data-hint={t.hint}>{t.hint}</p>
+  <div class="keymap-board" role="group" aria-label={t.label}>
+    {ROWS.map((row) => <div>{row.map((key) => <button type="button" data-key={key.toLowerCase()} disabled>{key}</button>)}</div>)}
+  </div>
+</div>
+<script>
+  import { keysOf } from '../lib/key-map'
+
+  const map = document.querySelector<HTMLElement>('.keymap')!
+  const heard = map.querySelector<HTMLElement>('.keymap-heard')!
+  const buttons = new Map([...map.querySelectorAll<HTMLButtonElement>('button')].map((button) => [button.dataset.key!, button]))
+
+  const show = (button: HTMLButtonElement) => {
+    for (const other of buttons.values()) other.classList.toggle('is-on', other === button)
+    const [group, does] = [document.createElement('strong'), document.createElement('span')]
+    group.textContent = button.dataset.group!
+    does.textContent = button.dataset.does!
+    heard.replaceChildren(group, ' ', does)
+  }
+
+  let group = ''
+  for (const part of document.querySelectorAll('.prose > h2, .prose > table')) {
+    if (part.matches('h2')) {
+      group = part.firstChild!.textContent!.trim()
+      continue
+    }
+    for (const row of part.querySelectorAll('tbody tr')) {
+      const [cell, does] = row.children
+      for (const key of keysOf([...cell.querySelectorAll('kbd')].map((kbd) => kbd.textContent!), cell.textContent!.includes('+'))) {
+        const button = buttons.get(key)
+        if (!button) continue
+        button.disabled = false
+        button.dataset.group = group
+        button.dataset.does = does.textContent!
+        button.setAttribute('aria-label', `${cell.textContent!.includes('+') ? cell.textContent : button.textContent}: ${does.textContent}`)
+        for (const event of ['pointerenter', 'focus', 'click']) button.addEventListener(event, () => show(button))
+      }
+    }
+  }
+  // Only watched: the browser keeps every key it uses
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.metaKey || (e.target as Element).closest('input, textarea, select')) return
+    const button = buttons.get(e.key.toLowerCase())
+    // Z only works with Ctrl, and the others only without it
+    if (button && !button.disabled && e.ctrlKey === (button.dataset.key === 'z')) show(button)
+  })
+</script>

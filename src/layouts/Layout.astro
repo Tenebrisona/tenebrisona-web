@@ -28,6 +28,8 @@ const image = SITE + OG_IMAGE[lang]
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* In the page itself: in a stylesheet it may arrive after the first frame, and then there is no transition */}
+    <style is:inline>@view-transition { navigation: auto } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none } }</style>
     <title>{title}</title>
     <meta name="description" content={description} />
     {isIndexed ? (
