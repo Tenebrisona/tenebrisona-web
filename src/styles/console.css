@@ -44,7 +44,20 @@
 
 .console-body { position: relative; }
 .console-controls { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.75rem; transition: opacity 700ms var(--ease-out); }
-.console-controls[inert] { opacity: 0.2; }
+.console-body { --lantern-x: 50%; --lantern-y: 50%; }
+.console-controls[inert] { mask-image: radial-gradient(circle 17rem at var(--lantern-x) var(--lantern-y), #000 25%, rgba(0, 0, 0, 0.13)); }
+.console-body::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle 20rem at var(--lantern-x) var(--lantern-y), rgba(230, 189, 125, 0.2), transparent); opacity: 0; }
+.console:not([data-light='on']) .console-body::before { opacity: 1; }
+@property --lantern-x { syntax: '<length-percentage>'; inherits: true; initial-value: 50%; }
+@property --lantern-y { syntax: '<length-percentage>'; inherits: true; initial-value: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  /* O lampião balança sozinho onde não há cursor para levá-lo */
+  @media (hover: none) { .console:not([data-light='on']) .console-body { animation: sway 7s ease-in-out infinite alternate; } }
+  /* Aceso, a luz toma a mesa inteira */
+  .console[data-light='on'] .console-controls { animation: ignite 1100ms var(--ease-out); }
+}
+@keyframes sway { from { --lantern-x: 12%; --lantern-y: 70%; } to { --lantern-x: 88%; --lantern-y: 78%; } }
+@keyframes ignite { from { clip-path: circle(5rem at 50% 12rem); } to { clip-path: circle(80rem at 50% 12rem); } }
 
 .module { min-width: 0; padding: 0.4rem 1rem 1rem; margin: 0; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface-sunken) 78%, transparent); }
 .module legend { float: left; width: 100%; padding: 0.4rem 0 0.45rem; margin-bottom: 0.8rem; background: var(--rule-brass) left bottom / 100% 1px no-repeat; color: var(--color-bone-bright); font-family: var(--font-display); font-size: 1.25rem; line-height: 1.2; }
@@ -136,9 +149,9 @@
 .console[data-vacuum] .vacuum[aria-pressed='true'] { border-style: solid; box-shadow: inset 0 0 0 1px var(--color-bone); color: var(--color-bone-bright); }
 
 /* Antes de acender: a mesa fica dobrada, e o lampião aparece junto com o título */
-.console[data-light='off'] .console-body, .console[data-light='lighting'] .console-body { height: 25rem; overflow: hidden; mask-image: linear-gradient(#000 80%, transparent); }
+.console[data-light='off'] .console-body, .console[data-light='lighting'] .console-body { height: 34rem; overflow: hidden; mask-image: linear-gradient(#000 80%, transparent); }
 .console[data-light='off'] .console-power, .console[data-light='lighting'] .console-power { visibility: hidden; }
-.console-cover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1rem; background: radial-gradient(circle at 50% 50%, var(--surface-sunken) 6rem, transparent 20rem); text-align: center; }
+.console-cover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1rem; background: radial-gradient(circle at 50% 50%, var(--surface-sunken) 7rem, transparent 15rem); text-align: center; }
 .light-button { display: grid; justify-items: center; padding: 1rem 1.5rem; }
 .light-button .seal { --seal-size: clamp(8rem, 20vw, 11rem); }
 .light-label { margin-top: 1rem; color: var(--color-bone-bright); font-family: var(--font-display); font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.1; }

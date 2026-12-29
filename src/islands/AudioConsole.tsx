@@ -47,6 +47,7 @@ export default function AudioConsole({ texts }: { texts: Texts }) {
   const engineRef = useRef<TableEngine | null>(null)
   const turnRef = useRef<Turn | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
+  const bodyRef = useRef<HTMLDivElement>(null)
   const lightRef = useRef<HTMLButtonElement>(null)
 
   const isOn = light === 'on'
@@ -201,6 +202,14 @@ export default function AudioConsole({ texts }: { texts: Texts }) {
     return () => removeEventListener('keydown', listen)
   }, [isOn])
 
+  /** Before it is lit, the lantern goes with the cursor and shows what is on the table. */
+  const carry = (e: React.PointerEvent) => {
+    if (isOn) return
+    const { left, top } = bodyRef.current!.getBoundingClientRect()
+    bodyRef.current!.style.setProperty('--lantern-x', `${e.clientX - left}px`)
+    bodyRef.current!.style.setProperty('--lantern-y', `${e.clientY - top}px`)
+  }
+
   const playing = table.isVacuum
     ? texts.mythos.vacuum
     : [
@@ -240,7 +249,7 @@ export default function AudioConsole({ texts }: { texts: Texts }) {
         </div>
       </div>
 
-      <div className="console-body">
+      <div className="console-body" ref={bodyRef} onPointerMove={carry}>
         <div className="console-controls" inert={!isOn}>
           <fieldset className="module module-bed">
             <legend>{texts.bed.title}</legend>

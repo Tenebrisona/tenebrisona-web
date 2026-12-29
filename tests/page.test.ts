@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -112,5 +112,14 @@ describe('lost page', () => {
 describe('picture of a shared link', () => {
   it('exists in each language', () => {
     for (const lang of LANGS) expect(existsSync(`public${OG_IMAGE[lang]}`), lang).toBe(true)
+  })
+})
+
+describe('scroll animations', () => {
+  it('keeps the timeline out of reach of the minifier, which would break it in the published page', () => {
+    for (const file of readdirSync('src/styles').filter((name) => name.endsWith('.css'))) {
+      const rules = readFileSync(`src/styles/${file}`, 'utf8').replace(/@supports[^{]*/g, '')
+      expect(rules, file).not.toMatch(/animation-timeline:[^;]*(?:scroll|view)\(/)
+    }
   })
 })

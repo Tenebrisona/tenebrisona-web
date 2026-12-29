@@ -86,8 +86,6 @@
 .pillars-head { max-width: 46rem; margin: 0 auto 2.25rem; text-align: center; }
 .pillars-head h2 { font-size: clamp(2.5rem, 6.5vw, 4.75rem); line-height: 1.02; }
 .pillars-head p { margin-top: 0.75rem; font-size: 1.25rem; text-wrap: balance; }
-.live-shot { margin-bottom: var(--section); }
-.live-shot img { width: 100%; border: 1px solid var(--color-brass-dim); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-overlay), 0 0 7rem rgba(230, 189, 125, 0.13); }
 .pillar { display: grid; gap: 2rem clamp(2rem, 6vw, 5.5rem); align-items: center; margin-bottom: var(--section); }
 .pillar h3 { font-size: clamp(2rem, 3.9vw, 3.125rem); line-height: 1.06; }
 .pillar-head { display: flex; align-items: center; gap: 1.1rem; padding-bottom: 1rem; margin-bottom: 1.25rem; background: var(--rule-brass) left bottom / 100% 1px no-repeat; }
@@ -128,27 +126,48 @@
   .pillar-text > ul { order: 2; margin-top: 1.75rem; }
 }
 
+/* O passeio pela tela da sessão: a luz vai de uma parte à outra */
+.tour { margin-bottom: var(--section); }
+.tour-stops { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.tour-text { min-height: 3.2em; max-width: 40rem; margin: 1rem auto; font-size: 1.25rem; line-height: 1.45; text-align: center; text-wrap: balance; }
+.tour-frame { position: relative; overflow: hidden; aspect-ratio: 1824 / 1050; border: 1px solid var(--color-brass-dim); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-overlay), 0 0 7rem rgba(230, 189, 125, 0.13); }
+.tour-plane { position: relative; transform-origin: 0 0; transition: transform 900ms var(--ease-out); }
+.tour-plane img { display: block; width: 100%; height: auto; }
+.tour-light { position: absolute; border-radius: calc(0.6rem / var(--closer, 1)); box-shadow: 0 0 0 calc(2px / var(--closer, 1)) var(--color-lamp), 0 0 0 200rem rgba(4, 9, 10, 0.72); transition: 900ms var(--ease-out); transition-property: top, left, width, height, opacity; }
+.tour[data-stop='all'] .tour-light { opacity: 0; }
+@media (max-width: 40rem) { .tour-frame { aspect-ratio: 1; margin-inline: calc(-0.4 * var(--gutter)); } .tour-stops .key { flex: 1 1 auto; } }
+@media (prefers-reduced-motion: reduce) { .tour-plane, .tour-light { transition: none; } }
+
 /* As fotos sobem da escuridão quando chegam à tela */
+/* Em variáveis porque o compactador do CSS juntaria a linha do tempo à forma curta de `animation`, e o Chrome jogaria tudo fora */
+:root { --by-scroll: scroll(); --by-view: view(); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .pillar figure { animation: surface linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .pillar figure { animation: surface linear both; animation-timeline: var(--by-view); animation-range: entry 0% entry 55%; }
     /* Quem desce a página passa por dentro do olho */
-    .hero-art { animation: pass-dim linear both; animation-timeline: scroll(); animation-range: 15svh 95svh; }
-    .hero-art img, .cosmic-eye canvas { transform-origin: 50% 40%; animation: pass linear both; animation-timeline: scroll(); animation-range: 0svh 95svh; }
+    .hero-art { animation: pass-dim linear both, eyelid 1300ms cubic-bezier(0.6, 0, 0.2, 1); animation-timeline: var(--by-scroll), auto; animation-range: 15svh 95svh, normal; }
+    .hero-art img, .cosmic-eye canvas { transform-origin: 50% 40%; animation: pass linear both; animation-timeline: var(--by-scroll); animation-range: 0svh 95svh; }
+    /* No fim, o eclipse se afasta e deixa ver a sala inteira */
+    .closing::before { animation: eclipse linear both; animation-timeline: var(--by-view); animation-range: entry 0% contain 0%; }
     /* A tela do app se levanta da mesa */
-    .live-shot { perspective: 90rem; }
-    .live-shot .shot { transform-origin: 50% 100%; animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    .tour { perspective: 90rem; }
+    .tour-frame { transform-origin: 50% 100%; animation: rise linear both; animation-timeline: var(--by-view); animation-range: entry 0% cover 42%; }
   }
 }
 .pillar .voice-preview { justify-content: center; }
 @keyframes pass { to { transform: scale(1.6); } }
+/* A página abre os olhos. No fim não sobra recorte nenhum */
+@keyframes eyelid { from { clip-path: ellipse(75% 0.5% at 50% 34%); } to { clip-path: ellipse(130% 125% at 50% 34%); } }
 @keyframes pass-dim { to { opacity: 0.2; } }
+@keyframes eclipse { from { background-size: 100% 100%, max(190vw, 170rem) auto; } to { background-size: 100% 100%, max(100vw, 90rem) auto; } }
 @keyframes rise { from { transform: rotateX(38deg) scale(0.86); filter: brightness(0.35); } }
 @keyframes surface { from { opacity: 0.15; transform: translateY(2rem); } }
 
 /* Perguntas: folhas do mesmo grimório, uma sobre a outra */
-.faq { max-width: 52rem; margin-bottom: var(--section); }
-.faq > h2 { margin-bottom: 2rem; font-size: clamp(2.5rem, 6.5vw, 4.75rem); line-height: 1.02; text-align: center; }
+.faq { display: grid; gap: 2rem clamp(2rem, 6vw, 5.5rem); margin-bottom: var(--section); }
+.faq h2 { font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1.02; }
+.faq-head a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 1rem; }
+@media (min-width: 56rem) { .faq { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .faq-head { position: sticky; top: 7rem; align-self: start; } }
 .faq details { border-top: 1px solid var(--line); }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
 .faq summary { display: flex; align-items: baseline; gap: 0.9rem; padding: 1.1rem 0.5rem; cursor: pointer; list-style: none; }
@@ -161,10 +180,10 @@
 
 /* O fim da queda: o eclipse, na luz do lampião */
 .closing { position: relative; isolation: isolate; display: grid; align-content: end; justify-items: center; min-height: min(100svh, 58rem); padding: 18rem var(--gutter) clamp(3rem, 7vw, 5rem); text-align: center; }
-.closing::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(transparent 45%, color-mix(in srgb, var(--backdrop) 82%, transparent) 66%, var(--backdrop) 92%), url('/eclipse-lantern.webp') 50% 0 / cover no-repeat; mask-image: linear-gradient(transparent, #000 22%); }
+.closing::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(transparent 45%, color-mix(in srgb, var(--backdrop) 82%, transparent) 66%, var(--backdrop) 92%), url('/eclipse-lantern.webp') 50% 0 / max(100vw, 90rem) auto no-repeat; mask-image: linear-gradient(transparent, #000 22%); }
 .closing h2 { font-size: clamp(2.75rem, 7.5vw, 5.5rem); line-height: 1; text-shadow: 0 0 2rem var(--backdrop); }
 .closing > p { max-width: 34rem; margin: 1rem auto 1.75rem; font-size: 1.25rem; }
 .closing .download { display: grid; justify-items: center; }
 .closing > .closing-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2rem; margin: 0.25rem 0 0; font-size: var(--text-l); }
 .closing-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-@media (max-width: 40rem) { .closing .button { width: 100%; } .closing-actions { width: 100%; } }
+@media (max-width: 40rem) { .closing { min-height: 0; padding-top: 15rem; } .closing .button { width: 100%; } .closing-actions { width: 100%; } }

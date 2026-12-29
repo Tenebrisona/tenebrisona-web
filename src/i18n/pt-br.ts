@@ -189,6 +189,14 @@ export const ptBr: Dictionary = {
       title: 'O que ele faz enquanto você narra',
       live: {
         text: 'Este é o Ao Vivo, a tela da sessão: a Sanidade à esquerda, os sons no meio e a tensão à direita. Com os atalhos, dá para conduzir tudo no escuro.',
+        label: 'Partes da tela',
+        stops: {
+          all: { title: 'A tela toda', text: 'Tudo o que a sessão pede, em uma tela só. Escolha uma parte para chegar perto.' },
+          sanity: { title: 'Sanidade', text: 'Diga quem perdeu e quanto, em dois toques. O som segue a média do grupo.' },
+          sounds: { title: 'Sons', text: 'As cenas ficam em F1 a F9, e os nove primeiros efeitos, nas teclas de 1 a 9.' },
+          tension: { title: 'Tensão', text: 'Q, W e E mudam o nível da tensão. V corta tudo na hora.' },
+          voice: { title: 'Voz', text: 'Abra o microfone e fale com a voz escolhida. Aqui, a de um Profundo.' }
+        },
         alt: 'A tela Ao Vivo do app, com três investigadores, cenas, ambientes e efeitos, e o Mythos Meter no nível III'
       },
       sanity: {
@@ -199,7 +207,16 @@ export const ptBr: Dictionary = {
           'Sussurros privados: o jogador lê um QR Code, e só o fone dele ouve as vozes.',
           'Funciona no Wi-Fi de casa e, pelo Foundry VTT, para quem joga on-line.'
         ],
-        alt: 'Investigadores no modo Preparo, com a Sanidade, o teste de INT pendente e um surto em andamento'
+        whispers: {
+          label: 'De quem é o fone que você põe',
+          keeper: 'Guardião',
+          start: 'Alguém nesta mesa ouve vozes. Ponha o fone de cada um e descubra quem.',
+          calm: '{name}: só a música. Tente outro fone.',
+          calmAfter: '{name}: só a música, sem desconfiar de nada.',
+          found: '{name} ouve os sussurros. O resto da mesa só ouve a música.',
+          stop: 'Tirar o fone',
+          again: 'Jogar de novo'
+        }
       },
       scenes: {
         title: 'Cenas que reagem sem corte',
@@ -246,7 +263,21 @@ export const ptBr: Dictionary = {
           'Três horas de chuva abrem em 3 a 9 milissegundos, até do meio.',
           'Busca em português ou inglês, por título, nota, tom ou andamento.'
         ],
-        alt: 'A biblioteca do Liber Azathoth, com capa, andamento e tom de cada som'
+        alt: 'A biblioteca do Liber Azathoth, com capa, andamento e tom de cada som',
+        rooms: {
+          title: 'De onde vem esta valsa?',
+          low: 'Grave',
+          high: 'Agudo',
+          names: { original: 'Original', gramophone: 'Gramofone', telephone: 'Telefone', door: 'Atrás da porta' },
+          hear: {
+            original: 'O arquivo como ele é.',
+            gramophone: 'Só o meio passa pela corneta.',
+            telephone: 'Fina e distante, como uma ligação de Arkham.',
+            door: 'A madeira deixa passar só os graves.'
+          },
+          play: 'Ouvir a valsa',
+          stop: 'Parar'
+        }
       },
       foundry: {
         title: 'Uma ponte para o Foundry VTT',
@@ -268,6 +299,7 @@ export const ptBr: Dictionary = {
       }
     },
     faq: {
+      more: 'Ficou outra dúvida? Pergunte à comunidade',
       title: 'Antes que você pergunte',
       items: [
         { question: 'Uso meus próprios arquivos MP3, WAV, FLAC ou OGG, ou preciso baixar pacotes?', answer: 'Os seus próprios arquivos. Traga MP3, WAV, FLAC, OGG, Opus, M4A, AAC ou WebM para a biblioteca, e os originais nunca mudam. Nenhum pacote é obrigatório: o app também sintetiza sussurros, drones, batimentos e outros efeitos, então ele toca até com a biblioteca vazia.' },
