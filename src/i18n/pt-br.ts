@@ -87,6 +87,7 @@ export const ptBr: Dictionary = {
     follow: 'Acompanhar os lançamentos',
     version: 'Versão {version}',
     preview: 'prévia',
+    unknown: 'O GitHub não respondeu agora. Os instaladores estão na página de lançamentos.',
     none: 'O primeiro instalador ainda não saiu. Hoje o app roda pelo código-fonte, em quatro comandos.',
     otherSystem: 'Não há pacote para este sistema. Ele roda pelo código-fonte.',
     onPhone: 'O Tenebrisona roda em um computador com Windows ou Linux. Abra esta página nele para baixar.',
@@ -107,9 +108,13 @@ export const ptBr: Dictionary = {
     hero: {
       subtitle: 'O grimório sonoro sobre a mesa. Você narra, e ele cuida do pavor.',
       tryIt: 'Experimente o horror agora',
-      kicker: 'Sonoplastia, Música Adaptativa & Estúdio de Voz para Call of Cthulhu 7ª Edição · Windows & Linux',
-      badgesLabel: 'Em resumo',
-      badges: { sanity: 'Reativo à Sanidade', scenes: 'Cenas & Stems', voice: 'Voz Ao Vivo', bridge: 'Foundry VTT & Discord' }
+      kicker: 'Sonoplastia, música adaptativa e estúdio de voz para Call of Cthulhu 7ª edição, no Windows e no Linux.'
+    },
+    descent: {
+      title: 'Quando eles quebram, a música quebra junto',
+      text: 'Continue descendo e veja a Sanidade do grupo cair.',
+      hear: 'Ouvir a queda',
+      stop: 'Parar'
     },
     console: {
       title: 'Experimente o horror agora',
@@ -213,8 +218,7 @@ export const ptBr: Dictionary = {
           'Cinco distâncias, de 108 a 172 batidas por minuto.',
           'Quatro terrenos: a pé, veículo de 1920, subterrâneo e cósmico.',
           'Se escaparem, voltam a música e a tensão de antes.'
-        ],
-        alt: 'Modo Ao Vivo com uma perseguição na distância 1, na nuca'
+        ]
       },
       voice: {
         title: 'A sua voz, e o que fala por ela',
@@ -296,6 +300,8 @@ export const ptBr: Dictionary = {
     howTo: 'Ver como',
     sums: 'Todos os hashes, em SHA256SUMS.txt',
     noHash: 'Em SHA256SUMS.txt',
+    unknownTitle: 'O GitHub não respondeu',
+    unknown: 'Os tamanhos e os hashes vêm de lá, e não deu para ler agora. Os instaladores estão na página de lançamentos.',
     emptyTitle: 'O primeiro instalador ainda não saiu',
     empty: 'Nada foi publicado nos lançamentos até agora, então não há arquivo nem hash para mostrar. Hoje o app roda pelo código-fonte, em quatro comandos:',
     comingTitle: 'O que vem com a primeira versão',

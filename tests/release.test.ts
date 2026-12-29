@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { NO_RELEASE, assetFor, assetKind, detectOs, formatSize, summarize } from '../src/lib/release'
+import { NO_RELEASE, UNKNOWN_RELEASE, assetFor, assetKind, detectOs, formatSize, summarize } from '../src/lib/release'
 import type { GitHubRelease } from '../src/lib/release'
 
 const HASH = 'a'.repeat(64)
@@ -34,7 +34,9 @@ describe('packages', () => {
 
 describe('releases', () => {
   it('has a fallback for no release and for an error of the API', () => {
-    for (const answer of [[], null, undefined, { message: 'API rate limit exceeded' }, 'x']) expect(summarize(answer)).toEqual(NO_RELEASE)
+    expect(summarize([])).toEqual(NO_RELEASE)
+    // A refusal is not an empty list: the page must not say that nothing was published
+    for (const answer of [null, undefined, { message: 'API rate limit exceeded' }, 'x']) expect(summarize(answer)).toEqual(UNKNOWN_RELEASE)
     expect(assetFor(null, 'windows')).toBeNull()
   })
   it('prefers the newest stable version, and leaves drafts out', () => {
@@ -77,6 +79,6 @@ describe('build without GitHub', () => {
     vi.stubGlobal('fetch', vi.fn(answer))
     vi.resetModules()
     const { githubSnapshot } = await import('../src/lib/github-build')
-    await expect(githubSnapshot()).resolves.toEqual({ release: NO_RELEASE, releases: [], board: { ideas: [], helpWanted: [] }, stars: null, hasGiscus: false })
+    await expect(githubSnapshot()).resolves.toEqual({ release: UNKNOWN_RELEASE, releases: [], board: { ideas: [], helpWanted: [] }, stars: null, hasGiscus: false })
   })
 })

@@ -5,6 +5,7 @@ import Rich from '../../components/Rich.astro'
 import { APP_URL, FOUNDRY_MODULE_URL, RELEASES_URL } from '../../config/site'
 import { HTML_LANG, langPaths, localPath, texts } from '../../i18n'
 import type { Lang } from '../../i18n'
+import DownloadButton from '../../islands/DownloadButton'
 import PackageTable from '../../islands/PackageTable'
 import Layout from '../../layouts/Layout.astro'
 import { githubSnapshot } from '../../lib/github-build'
@@ -14,7 +15,7 @@ interface Props { lang: Lang }
 
 const { lang } = Astro.props
 const { meta, downloadPage: t, download, copy } = texts(lang)
-const { release } = await githubSnapshot()
+const { release, stars } = await githubSnapshot()
 const checkHash = 'Get-FileHash .\\Tenebrisona.Setup.*.exe -Algorithm SHA256'
 const runAppImage = 'sha256sum Tenebrisona-*.AppImage\nchmod +x Tenebrisona-*.AppImage\n./Tenebrisona-*.AppImage'
 const fromSource = `git clone ${APP_URL}.git\ncd tenebrisona-app\nnpm ci\nnpm run dev`
@@ -23,7 +24,15 @@ const forEachSystem = 'npm run dist:win\nnpm run dist:linux\nnpm run dist:mac'
 
 <Layout lang={lang} title={meta.download.title} description={meta.download.description}>
   <div class="wrap">
-    <header class="page-head"><h1>{t.title}</h1><p>{t.lead}</p></header>
+    <header class="page-head" data-art="lantern">
+      <h1>{t.title}</h1><p>{t.lead}</p>
+      {release.latest && (
+        <DownloadButton
+          client:load texts={download} initial={release} stars={stars} locale={HTML_LANG[lang]}
+          downloadPath={localPath(lang, '/download/')} releasesUrl={RELEASES_URL} repoUrl={APP_URL}
+        />
+      )}
+    </header>
 
     <div class="section" id="packages"><PackageTable client:load texts={t} copy={copy} initial={release} locale={HTML_LANG[lang]} releasesUrl={RELEASES_URL} fromSource={fromSource} /></div>
 

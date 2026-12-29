@@ -13,7 +13,7 @@ interface Props { lang: Lang }
 
 const { lang } = Astro.props
 const { meta, changelogPage: t } = texts(lang)
-const { releases } = await githubSnapshot()
+const { release: { isKnown }, releases } = await githubSnapshot()
 const entries = (await getCollection('changelog', ({ data }) => data.lang === lang)).sort((a, b) => a.data.order - b.data.order)
 const date = new Intl.DateTimeFormat(HTML_LANG[lang], { dateStyle: 'long', timeZone: 'UTC' })
 const versions = await Promise.all(entries.map(async (entry) => ({
@@ -33,7 +33,8 @@ const versions = await Promise.all(entries.map(async (entry) => ({
       <article class="version">
         <header>
           <h2>{/^\d/.test(version) ? version : t.unreleased}</h2>
-          <p>{release?.published_at ? fill(t.published, { date: date.format(new Date(release.published_at)) }) : t.inDevelopment}</p>
+          {release?.published_at && <p>{fill(t.published, { date: date.format(new Date(release.published_at)) })}</p>}
+          {isKnown && !release?.published_at && <p>{t.inDevelopment}</p>}
           {release && <p><a href={release.html_url}>{t.onGitHub}</a></p>}
         </header>
         <div class="prose"><Content /></div>

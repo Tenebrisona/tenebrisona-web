@@ -24,8 +24,18 @@ const EXTENSIONS: Record<AssetKind, string> = { 'windows-installer': '.exe', 'wi
 
 /** Every package, with its size and hash. Before the first release there is no table, only what can be done today. */
 export default function PackageTable({ texts, copy, initial, locale, releasesUrl, fromSource }: Props) {
-  const { summary: { latest } } = useRelease(initial)
+  const { summary: { latest, isKnown } } = useRelease(initial)
   const { columns } = texts
+
+  if (!isKnown) {
+    return (
+      <div className="notice">
+        <h2>{texts.unknownTitle}</h2>
+        <p>{texts.unknown}</p>
+        <p><a className="button is-primary" href={releasesUrl}><PiGithubLogoFill aria-hidden /> {texts.releases}</a></p>
+      </div>
+    )
+  }
 
   if (!latest) {
     return (

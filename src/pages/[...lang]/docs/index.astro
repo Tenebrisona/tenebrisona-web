@@ -15,7 +15,7 @@ const list = await chapters(lang)
 
 <Layout lang={lang} title={meta.docs.title} description={meta.docs.description}>
   <div class="wrap">
-    <header class="page-head"><h1>{t.title}</h1><p>{t.lead}</p></header>
+    <header class="page-head" data-art="astral"><h1>{t.title}</h1><p>{t.lead}</p></header>
     <search class="filter">
       <label for="chapter-filter">{t.filter}</label>
       <input type="search" id="chapter-filter" class="field" placeholder={t.filterHint} autocomplete="off" />

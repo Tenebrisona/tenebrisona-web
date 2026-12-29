@@ -10,7 +10,7 @@ import { LANGS, texts } from '../src/i18n'
 import PackageTable from '../src/islands/PackageTable'
 import { matches } from '../src/lib/filter'
 import { prefersPortuguese } from '../src/lib/lost'
-import { NO_RELEASE } from '../src/lib/release'
+import { NO_RELEASE, UNKNOWN_RELEASE } from '../src/lib/release'
 import type { ReleaseSummary } from '../src/lib/release'
 
 const HASH = 'b'.repeat(64)
@@ -29,6 +29,11 @@ describe('packages', () => {
     for (const { name } of Object.values(texts(lang).downloadPage.kinds)) expect(html).toContain(name)
     expect(html.match(/\(\.exe\)/g)).toHaveLength(2)
     expect(html).toContain('(.AppImage)')
+  })
+  it.each(LANGS)('does not say that nothing was published when GitHub is silent (%s)', (lang) => {
+    const html = table(lang, UNKNOWN_RELEASE)
+    expect(html).not.toContain(texts(lang).downloadPage.emptyTitle)
+    expect(html).toContain(`href="${RELEASES_URL}"`)
   })
   it.each(LANGS)('lists only the files that exist, each hash with its button (%s)', (lang) => {
     const latest = {

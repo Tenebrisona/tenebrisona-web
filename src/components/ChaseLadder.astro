@@ -1,0 +1,22 @@
+---
+import type { ChaseDistance } from '../audio/chase.types'
+import { chaseBpm } from '../audio/table-rules'
+import { fill, texts } from '../i18n'
+import type { Lang } from '../i18n'
+
+/** The five distances of the chase, closer and louder. Each one beats at its own real pace. */
+interface Props { lang: Lang }
+
+const { chase } = texts(Astro.props.lang).home.console
+const DISTANCES: ChaseDistance[] = [5, 4, 3, 2, 1]
+---
+
+<ol class="ladder">
+  {DISTANCES.map((distance, i) => (
+    <li style={`--near: ${i / 4}; --beat: ${(60 / chaseBpm(distance)).toFixed(3)}s`}>
+      <span class="ladder-beat" aria-hidden="true"></span>
+      <strong>{chase.distances[distance]}</strong>
+      <span class="numeric">{fill(chase.bpm, { bpm: String(chaseBpm(distance)) })}</span>
+    </li>
+  ))}
+</ol>

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { SyntheticEvent } from 'react'
 import { PiCaretRightBold, PiDownloadSimpleBold, PiGithubLogoFill, PiStarFill, PiTerminalWindowFill } from 'react-icons/pi'
 import type { Dictionary } from '../i18n/en'
@@ -15,6 +16,9 @@ interface Props {
   repoUrl: string
 }
 
+/** A small number next to the button says that nobody uses it yet. Below this, the page keeps it to itself. */
+const WORTH_SHOWING = 100
+
 const fill = (text: string, value: string) => text.replace(/\{\w+\}/, value)
 
 /** The notice opens over the next section, which may be below the screen. */
@@ -24,26 +28,33 @@ const showWhole = ({ currentTarget }: SyntheticEvent<HTMLDetailsElement>) => {
 
 /** The main action of the site. Before the first release it says so, and points to the source code. */
 export default function DownloadButton({ texts, initial, stars, locale, downloadPath, releasesUrl, repoUrl }: Props) {
-  const { summary: { latest, downloads }, os } = useRelease(initial)
+  const { summary: { latest, downloads, isKnown }, os } = useRelease(initial)
+  // The notice helps who is about to see it, and only scares everybody else
+  const [hasTaken, setHasTaken] = useState(false)
   const asset = assetFor(latest, os)
-  const hasInstaller = latest?.assets.some(({ kind }) => kind === 'windows-installer')
+  const hasStars = stars !== null && stars >= WORTH_SHOWING
   const number = new Intl.NumberFormat(locale)
 
   const label = os === 'linux' ? texts.linux : texts.windows
   let note: string | null = null
-  if (!latest) note = texts.none
+  if (!isKnown) note = texts.unknown
+  else if (!latest) note = texts.none
   else if (os === 'mobile') note = texts.onPhone
   else if (os === 'mac') note = texts.otherSystem
 
   return (
     <div className="download">
       {asset ? (
-        <a className="button is-primary" href={asset.url} data-eye-attention>
+        <a className="button is-primary" href={asset.url} onClick={() => setHasTaken(true)} data-eye-attention>
           <PiDownloadSimpleBold aria-hidden /> {label}
         </a>
       ) : latest && os !== 'mac' ? (
-        <a className="button is-primary" href={downloadPath} data-eye-attention>
+        <a className="button is-primary" href={`${downloadPath}#packages`} data-eye-attention>
           <PiDownloadSimpleBold aria-hidden /> {texts.see}
+        </a>
+      ) : !isKnown ? (
+        <a className="button is-primary" href={releasesUrl} data-eye-attention>
+          <PiGithubLogoFill aria-hidden /> {texts.see}
         </a>
       ) : (
         <a className="button is-primary" href={`${downloadPath}#source`} data-eye-attention>
@@ -51,7 +62,7 @@ export default function DownloadButton({ texts, initial, stars, locale, download
         </a>
       )}
       <p className="download-note">
-        {note && <span>{note} {!latest && <a href={releasesUrl}>{texts.follow}</a>}</span>}
+        {note && <span>{note} {isKnown && !latest && <a href={releasesUrl}>{texts.follow}</a>}</span>}
         {latest && (
           <span className="numeric">
             {fill(texts.version, latest.version)}{latest.isPrerelease && ` (${texts.preview})`}
@@ -61,22 +72,20 @@ export default function DownloadButton({ texts, initial, stars, locale, download
       </p>
       <p className="download-facts">
         <span>{texts.free}</span>
-        {stars !== null && stars > 0 && (
+        {hasStars && (
           <a href={repoUrl} title={texts.starsLabel}>
             <PiStarFill aria-hidden /> <span className="numeric">{fill(texts.stars, number.format(stars))}</span>
           </a>
         )}
-        {(stars === null || stars === 0) && <a href={repoUrl}><PiGithubLogoFill aria-hidden /> GitHub</a>}
-        {downloads > 0 && <span className="numeric">{fill(texts.downloads, number.format(downloads))}</span>}
+        {!hasStars && <a href={repoUrl}><PiGithubLogoFill aria-hidden /> GitHub</a>}
+        {downloads >= WORTH_SHOWING && <span className="numeric">{fill(texts.downloads, number.format(downloads))}</span>}
       </p>
-      {hasInstaller && os === 'windows' && (
-        <details className="smartscreen" onToggle={showWhole}>
+      {hasTaken && os === 'windows' && (
+        <details className="smartscreen" open onToggle={showWhole}>
           <summary><PiCaretRightBold aria-hidden />{texts.smartScreenTitle}</summary>
           <div>{texts.smartScreen.map((text) => <p key={text}>{text}</p>)}</div>
         </details>
       )}
-      {/* The room of the notice, until the page knows the system */}
-      {hasInstaller && os === 'unknown' && <span className="smartscreen-room" />}
     </div>
   )
 }

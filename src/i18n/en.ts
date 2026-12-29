@@ -86,6 +86,7 @@ export const en = {
     follow: 'Follow the releases',
     version: 'Version {version}',
     preview: 'preview',
+    unknown: 'GitHub did not answer just now. The installers are on the releases page.',
     none: 'The first installer is not out yet. Today the app runs from the source code, in four commands.',
     otherSystem: 'There is no package for this system. It runs from the source code.',
     onPhone: 'Tenebrisona runs on a Windows or Linux computer. Open this page there to download it.',
@@ -106,9 +107,13 @@ export const en = {
     hero: {
       subtitle: 'The sound grimoire on your table. You narrate, and it takes care of the dread.',
       tryIt: 'Try the horror now',
-      kicker: 'Soundboard, Adaptive Music & Voice Studio for Call of Cthulhu 7th Edition · Windows & Linux',
-      badgesLabel: 'In short',
-      badges: { sanity: 'Reacts to Sanity', scenes: 'Scenes & Stems', voice: 'Live Voice', bridge: 'Foundry VTT & Discord' }
+      kicker: 'Soundboard, adaptive music and voice studio for Call of Cthulhu 7th Edition, on Windows and Linux.'
+    },
+    descent: {
+      title: 'When they break, the music breaks with them',
+      text: 'Keep going down, and watch the Sanity of the group fall.',
+      hear: 'Hear the fall',
+      stop: 'Stop'
     },
     console: {
       title: 'Try the horror now',
@@ -212,8 +217,7 @@ export const en = {
           'Five distances, from 108 to 172 beats a minute.',
           'Four terrains: on foot, 1920s vehicle, underground and cosmic.',
           'If they escape, the music and the tension from before come back.'
-        ],
-        alt: 'Live mode with a chase at distance 1, at the heels'
+        ]
       },
       voice: {
         title: 'Your voice, and what speaks through it',
@@ -295,6 +299,8 @@ export const en = {
     howTo: 'See how',
     sums: 'All hashes, in SHA256SUMS.txt',
     noHash: 'In SHA256SUMS.txt',
+    unknownTitle: 'GitHub did not answer',
+    unknown: 'The sizes and hashes come from there, and they could not be read just now. The installers are on the releases page.',
     emptyTitle: 'The first installer is not out yet',
     empty: 'Nothing was published in the releases so far, so there is no file and no hash to show. Today the app runs from the source code, in four commands:',
     comingTitle: 'What comes with the first version',
