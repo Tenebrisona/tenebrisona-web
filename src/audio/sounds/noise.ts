@@ -1,31 +1,11 @@
 import type { SoundHandle } from './types'
 
-const NOISE_SECONDS = 3
 const STOP_FADE = 0.4
 const MIN_FADE = 0.01 // shorter than this clicks
 
 /** Seconds scheduled ahead: hidden windows may run timers only once per second. */
 export const HORIZON = 1.5
 export const FILL_INTERVAL = 0.25
-
-const noiseBuffers = new WeakMap<BaseAudioContext, AudioBuffer>()
-
-export function noiseBuffer(ctx: BaseAudioContext): AudioBuffer {
-  const cached = noiseBuffers.get(ctx)
-  if (cached) return cached
-  const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * NOISE_SECONDS), ctx.sampleRate)
-  const samples = buffer.getChannelData(0)
-  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1
-  noiseBuffers.set(ctx, buffer)
-  return buffer
-}
-
-export function noiseSource(ctx: BaseAudioContext): AudioBufferSourceNode {
-  const source = ctx.createBufferSource()
-  source.buffer = noiseBuffer(ctx)
-  source.loop = true
-  return source
-}
 
 export function oscillator(ctx: BaseAudioContext, type: OscillatorType, frequency: number): OscillatorNode {
   const node = ctx.createOscillator()
@@ -58,76 +38,6 @@ export function strike(param: AudioParam, time: number, peak: number, attack: nu
   param.linearRampToValueAtTime(peak, time + attack)
   param.exponentialRampToValueAtTime(peak * 0.002, time + attack + decay * 0.95)
   param.linearRampToValueAtTime(0, time + attack + decay)
-}
-
-/** Rises, holds and falls inside `length`; `attack` and `release` are fractions of it. */
-export function swell(
-  param: AudioParam,
-  time: number,
-  peak: number,
-  length: number,
-  attack: number,
-  release: number
-): void {
-  param.setValueAtTime(0, time)
-  param.linearRampToValueAtTime(peak, time + length * attack)
-  param.setValueAtTime(peak, time + length * (1 - release))
-  param.linearRampToValueAtTime(0, time + length)
-}
-
-export function softClipper(ctx: BaseAudioContext, amount: number): WaveShaperNode {
-  const curve = new Float32Array(1025)
-  const scale = Math.tanh(amount)
-  for (let i = 0; i < curve.length; i++) curve[i] = Math.tanh(((i / (curve.length - 1)) * 2 - 1) * amount) / scale
-  const node = ctx.createWaveShaper()
-  node.curve = curve
-  node.oversample = '4x'
-  return node
-}
-
-export type Vowel = 'a' | 'e' | 'i' | 'o' | 'u'
-
-export const VOWELS: readonly Vowel[] = ['a', 'e', 'i', 'o', 'u']
-
-const FORMANTS: Record<Vowel, readonly [number, number, number]> = {
-  a: [730, 1090, 2440],
-  e: [530, 1840, 2480],
-  i: [300, 2250, 3000],
-  o: [570, 900, 2400],
-  u: [330, 870, 2240]
-}
-
-export interface FormantBank {
-  input: GainNode
-  output: GainNode
-  nodes: AudioNode[]
-  /** Glides the mouth into a vowel, arriving `glide` seconds after `time`. */
-  shape(vowel: Vowel, time: number, glide: number): void
-}
-
-export function formantBank(
-  ctx: BaseAudioContext,
-  { q, levels, shift = 1 }: { q: number; levels: readonly [number, number, number]; shift?: number }
-): FormantBank {
-  const input = gainNode(ctx, 1)
-  const output = gainNode(ctx, 0)
-  const filters = levels.map(() => filterNode(ctx, 'bandpass', 1000, q))
-  const gains = levels.map((level) => gainNode(ctx, level))
-  filters.forEach((filter, i) => chain(input, filter, gains[i], output))
-  let shaped = false
-  return {
-    input,
-    output,
-    nodes: [input, output, ...filters, ...gains],
-    shape(vowel, time, glide) {
-      filters.forEach((filter, i) => {
-        const frequency = FORMANTS[vowel][i] * shift
-        if (shaped) filter.frequency.setTargetAtTime(frequency, time, glide / 3)
-        else filter.frequency.setValueAtTime(frequency, time)
-      })
-      shaped = true
-    }
-  }
 }
 
 export interface LookAhead {
@@ -243,19 +153,9 @@ export class SoundGraph implements SoundHandle {
         voice.running--
         if (voice.running === 0) this.release(voice)
       }
-      // A random offset keeps repeated bursts from sounding identical
-      if (source instanceof AudioBufferSourceNode) source.start(start, Math.random() * NOISE_SECONDS)
-      else source.start(start)
+      source.start(start)
       if (end !== Infinity) source.stop(end)
     }
-  }
-
-  /** Slow sine movement around the current value of a parameter. */
-  modulate(param: AudioParam, frequency: number, depth: number): void {
-    const source = oscillator(this.ctx, 'sine', frequency)
-    const amount = gainNode(this.ctx, depth)
-    source.connect(amount).connect(param)
-    this.play([source], [amount], this.startTime)
   }
 
   schedule(first: number, next: (time: number) => number | null): LookAhead {
@@ -285,12 +185,6 @@ export class SoundGraph implements SoundHandle {
         change(time, count)
       })
     }
-  }
-
-  /** Marks the sound as finite: it cleans itself up after its last voice. */
-  endWithLastVoice(onEnded?: () => void): void {
-    this.finite = true
-    this.onEnded = onEnded
   }
 
   stop(fadeSeconds = STOP_FADE): void {
@@ -351,8 +245,4 @@ function disconnect(voice: Voice): void {
 
 export function between(random: () => number, min: number, max: number): number {
   return min + random() * (max - min)
-}
-
-export function pick<T>(random: () => number, items: readonly T[]): T {
-  return items[Math.min(items.length - 1, Math.floor(random() * items.length))]
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { SANITY_STOPS, sanityThreshold } from '../src/audio/table-rules'
-import { ARM, armAngle, fallAt, sanityAt } from '../src/lib/descent'
+import { cameraAt, fallAt, sanityAt } from '../src/lib/descent'
 
 const steps = Array.from({ length: 201 }, (_, i) => i / 200)
 
@@ -17,12 +17,18 @@ describe('the fall', () => {
       expect(steps.filter((step) => fallAt(step) === i).length).toBeGreaterThan(15)
     })
   })
-  it('keeps the needle on the record, from the edge to the label', () => {
-    const needle = (fall: number) => {
-      const angle = (armAngle(fall) * Math.PI) / 180
-      return Math.hypot(ARM.x + ARM.length * Math.cos(angle), ARM.y + ARM.length * Math.sin(angle))
+  it('rises from the needle until it faces the eye', () => {
+    for (const shape of [0.46, 1, 1.6, 2.4]) {
+      const tilts = [0, 1, 2, 3].map((fall) => cameraAt(fall, shape).tilt)
+      expect(tilts).toEqual([...tilts].sort((a, b) => b - a))
+      expect(tilts[3]).toBe(0)
     }
-    expect(needle(0)).toBeCloseTo(92, 0)
-    expect(needle(3)).toBeCloseTo(46, 0)
+  })
+  it('keeps the whole eye on the screen', () => {
+    for (const shape of [0.46, 0.75, 1, 1.6, 2.4]) {
+      const { place, distance, zoom } = cameraAt(3, shape)
+      expect(Math.abs(place[0]) + zoom / distance).toBeLessThan(shape * 1.02)
+      expect(Math.abs(place[1]) + zoom / distance).toBeLessThan(1)
+    }
   })
 })

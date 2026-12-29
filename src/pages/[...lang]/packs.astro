@@ -5,7 +5,7 @@ import { getCollection } from 'astro:content'
 import { PiDownloadSimpleBold, PiHourglassMediumFill, PiPlusBold } from 'react-icons/pi'
 import Dials from '../../components/Dials.astro'
 import { WEB_URL, newDiscussionUrl } from '../../config/site'
-import { langPaths, texts } from '../../i18n'
+import { fill, langPaths, texts } from '../../i18n'
 import type { Lang } from '../../i18n'
 import PackSketch from '../../islands/PackSketch'
 import VoicePreview from '../../islands/VoicePreview'
@@ -37,14 +37,14 @@ const submitUrl = newDiscussionUrl('show-and-tell', t.submissionTitle, t.submiss
 
     <section class="section">
       <h2>{t.voicesTitle}</h2>
-      <div class="measure"><p>{t.voicesLead}</p><p class="quiet">{t.voicePreviewNote}</p></div>
+      <div class="measure"><p>{t.voicesLead}</p><p class="quiet">{fill(t.voicePreviewNote, voicePreview)}</p></div>
       <div class="voices" style="margin-top: 2rem">
         {voices.map(({ id, data, voice }) => (
           <article class="voice">
             <div>
               <h3>{data.name[lang]}</h3>
               <p class="summary">{data.summary[lang]}</p>
-              <VoicePreview client:visible texts={voicePreview} name={data.name[lang]} params={voiceParams(voice)} />
+              <VoicePreview client:visible texts={voicePreview} lang={lang} name={data.name[lang]} params={voiceParams(voice)} />
               <details><summary>{t.acting}</summary><p>{voice.acting_notes}</p></details>
               <div class="voice-meta">
                 <a class="button" href={`/voices/${lang}/${id}.json`} download={`${id}.json`} aria-label={`${t.downloadVoice}: ${data.name[lang]}`}><PiDownloadSimpleBold /> {t.downloadVoice}</a>

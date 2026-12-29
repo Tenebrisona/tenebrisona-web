@@ -1,71 +1,60 @@
 /* A queda: o disco enlouquece com a Sanidade, até virar o olho.
    Sem movimento, sem JavaScript ou em janela baixa, é só uma lista ao lado de um disco parado. */
 .descent { position: relative; }
-.descent-view { position: relative; display: grid; gap: 1.5rem clamp(1.5rem, 5vw, 5rem); align-items: center; width: min(100% - 2 * var(--gutter), 82rem); padding-block: var(--section); margin-inline: auto; }
-.descent-head h2 { max-width: 15ch; font-size: clamp(2.5rem, 5.4vw, 4.75rem); line-height: 1.02; }
-.descent-head p { max-width: 30rem; margin-top: 1rem; font-size: 1.25rem; line-height: 1.45; }
+.descent-view { position: relative; isolation: isolate; display: grid; gap: 2rem clamp(1.5rem, 5vw, 5rem); align-items: center; padding: var(--section) max(var(--gutter), 50% - 41rem); }
+.descent-head h2 { max-width: 12ch; font-size: clamp(2.5rem, 6.4vw, 6rem); line-height: 0.98; text-wrap: balance; }
+.descent-head p { max-width: 24rem; margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.45; }
 
-.record { position: relative; width: min(100%, 40rem); aspect-ratio: 1; margin-inline: auto; }
-.record > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.record canvas { opacity: 0; transition: opacity 600ms ease-out; }
-.record.is-awake canvas { opacity: 1; }
-.record.is-awake .record-still { visibility: hidden; }
 .record-still { display: grid; place-items: center; }
-.record-still::before { content: ''; grid-area: 1 / 1; width: 80%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle closest-side, #24170d 35%, var(--color-brass) 35.5% 36%, transparent 36.5%), conic-gradient(from 20deg, transparent, rgba(230, 189, 125, 0.3) 8%, transparent 16% 50%, rgba(230, 189, 125, 0.3) 58%, transparent 66%), repeating-radial-gradient(circle closest-side, #0d0b0a 0 0.6%, #191512 1.1%, #0d0b0a 1.6%); box-shadow: var(--shadow-overlay); }
-.record-still img { grid-area: 1 / 1; width: 19%; }
-.record-arm { overflow: visible; }
-.record-arm path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.arm-shade { stroke: rgba(0, 0, 0, 0.55); stroke-width: 6; translate: -2px 4px; }
-.arm-tube { stroke: var(--color-brass); stroke-width: 3; }
-.arm-weight { fill: var(--color-brass-dim); }
-.arm-head { fill: var(--color-brass-bright); }
-.arm-pivot { fill: var(--surface-raised); stroke: var(--color-brass); stroke-width: 1.5; }
-.arm-pin { fill: var(--color-brass-bright); }
+.record-still::before { content: ''; grid-area: 1 / 1; width: min(100%, 34rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle closest-side, #24170d 35%, var(--color-brass) 35.5% 36%, transparent 36.5%), conic-gradient(from 20deg, transparent, rgba(230, 189, 125, 0.3) 8%, transparent 16% 50%, rgba(230, 189, 125, 0.3) 58%, transparent 66%), repeating-radial-gradient(circle closest-side, #0d0b0a 0 0.6%, #191512 1.1%, #0d0b0a 1.6%); box-shadow: var(--shadow-overlay); }
+.record-still img { grid-area: 1 / 1; width: 7rem; }
 
 .descent-count { display: none; }
 .descent-state ol { display: grid; gap: 1.25rem; padding: 0; margin: 0 0 1.75rem; list-style: none; }
-.descent-state strong { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 400; line-height: 1.2; }
+.descent-state strong { display: block; color: var(--color-bone-bright); font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 400; line-height: 1.15; }
 .descent-state strong .numeric { margin-left: 0.35rem; color: var(--color-bone-dim); font: 600 1.125rem/1 var(--font-ui); }
 .descent-state li p { max-width: 26rem; margin-top: 0.3rem; font-size: 1.1875rem; line-height: 1.45; }
+.descent-state [role='alert'] { margin-top: 0.75rem; color: var(--danger-text); }
 .hear-fall { min-height: 3.25rem; padding-inline: 1.5rem; }
+@media (max-width: 55.99rem) { .descent-head { order: -1; } .record-still::before { width: min(70%, 20rem); } .record-still img { width: 4rem; } }
 @media (min-width: 56rem) {
-  .descent-view { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto; }
-  .record { grid-row: 1 / span 2; grid-column: 2; }
+  .descent-view { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .descent-scene { grid-row: 1 / span 2; grid-column: 2; }
   .descent-head { align-self: end; }
   .descent-state { align-self: start; }
 }
 
-/* A mesma pergunta de Descent.tsx */
+/* A mesma pergunta de Descent.tsx: aqui o disco é a paisagem, e o texto fica por cima dela */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
   .descent { height: 420svh; }
-  .descent-view { position: sticky; top: 0; height: 100svh; padding-block: 5.5rem 1.5rem; }
-  .descent-count { display: flex; align-items: flex-end; gap: 1rem; color: var(--color-bone-dim); line-height: 1; }
-  .descent-count .numeric { min-width: 2ch; color: var(--sanity-normal); font-size: clamp(5rem, 11vw, 9rem); font-weight: 600; letter-spacing: -0.04em; line-height: 0.85; transition: color 500ms var(--ease-out); }
-  .descent-count small { max-width: 8rem; padding-bottom: 0.2rem; font-size: var(--text-l); line-height: 1.25; }
+  .descent-view { position: sticky; top: 0; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; height: 100svh; padding-block: clamp(6rem, 15svh, 9.5rem) clamp(1.25rem, 6svh, 4rem); overflow: hidden; }
+  .descent-scene { position: absolute; z-index: -1; inset: 0; grid-area: auto; mask-image: linear-gradient(transparent, #000 14% 90%, transparent); }
+  .descent-scene > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .descent-scene canvas { opacity: 0; transition: opacity 600ms ease-out; }
+  .descent-scene.is-awake canvas { opacity: 1; }
+  .descent-scene.is-awake .record-still { visibility: hidden; }
+  /* O texto se lê até com o olho atrás dele */
+  .descent-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(4, 9, 10, 0.88), rgba(4, 9, 10, 0.5) 32%, transparent 55%); }
+  .descent-head { grid-row: 1; grid-column: 1; align-self: start; }
+  .descent-state { grid-row: 3; grid-column: 1; align-self: end; }
+  .descent-count { display: block; color: var(--color-bone-dim); font-size: var(--text-l); }
+  .descent-count .numeric { display: inline-block; min-width: 2ch; margin-left: 0.25rem; color: var(--sanity-normal); font-weight: 600; transition: color 500ms var(--ease-out); }
   .descent[data-sanity='stressed'] .descent-count .numeric { color: var(--sanity-stressed); }
   .descent[data-sanity='broken'] .descent-count .numeric { color: var(--sanity-broken); }
   .descent[data-sanity='abyss'] .descent-count .numeric { color: var(--sanity-abyss); }
-  .descent-state ol { gap: 0; margin: 1rem 0 1.5rem; }
+  .descent-state ol { gap: 0; margin: 0.35rem 0 1.5rem; }
   .descent-state li { grid-area: 1 / 1; opacity: 0; translate: 0 0.75rem; transition: opacity 260ms var(--ease-out), translate 360ms var(--ease-out); }
   .descent-state li[data-on] { opacity: 1; translate: 0; transition-delay: 160ms; }
   .descent-state strong .numeric { display: none; }
-  /* A luz da sala apaga junto */
-  .descent-view::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: radial-gradient(circle at 72% 50%, rgba(230, 189, 125, 0.1), transparent 55%); transition: opacity 900ms; }
-  .descent[data-sanity='broken'] .descent-view::before { opacity: 0.35; }
-  .descent-view::after { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: url('/eclipse-depths.webp') 50% 50% / cover no-repeat; mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000, transparent); opacity: 0; transition: opacity 1400ms ease-out; }
-  .descent[data-sanity='abyss'] .descent-view::after { opacity: 0.22; }
-  .descent[data-sanity='abyss'] .descent-view::before { opacity: 0; }
-  @media (min-width: 56rem) { .record { width: min(108%, 96svh); margin-inline: -2% -6%; } }
   @media (max-width: 55.99rem) {
     .descent { height: 340svh; }
-    .descent-view { grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; align-items: start; padding-block: 5.25rem 1rem; }
-    .descent-head h2 { max-width: none; font-size: clamp(1.75rem, 8vw, 3rem); }
-    .descent-head p { margin-top: 0.4rem; font-size: var(--text-l); }
-    @media (max-height: 40rem) { .descent-head p { display: none; } .descent-count .numeric { font-size: 3.25rem; } .descent-state ol { min-height: 5.5rem; margin-block: 0.25rem; } }
-    .record { align-self: center; width: auto; height: 100%; max-width: 100%; }
-    .descent-count .numeric { font-size: 4.5rem; }
-    .descent-state ol { min-height: 7rem; margin: 0.6rem 0 0.75rem; }
+    .descent-view { padding-block: 5.5rem 1.25rem; }
+    .descent-head h2 { max-width: 16ch; font-size: clamp(2.125rem, 9vw, 4rem); }
+    .descent-head p { margin-top: 0.6rem; font-size: var(--text-l); }
+    .descent-scene::after { background: linear-gradient(rgba(4, 9, 10, 0.8), transparent 34% 58%, rgba(4, 9, 10, 0.92) 82%); }
+    .descent-state ol { margin-bottom: 1rem; }
     .descent-state li p { font-size: var(--text-l); }
     .hear-fall { width: 100%; }
+    @media (max-height: 40rem) { .descent-head p { display: none; } }
   }
 }

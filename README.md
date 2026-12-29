@@ -29,7 +29,7 @@ Astro makes static pages, and React wakes up only where there is something to to
 | `src/i18n` | Every text, in both languages |
 | `src/content` | The manual, the packs and a copy of the changelog |
 | `src/abyss` | The Cosmic Eye, from the app, in WebGL |
-| `src/audio` | The small table of the home page, with synthesizers from the app |
+| `src/audio` | The small table of the home page, with the recorded effects of the app and a synthesized waltz. `recordings/CREDITS.md` has the source of each file |
 | `src/islands` | What is interactive |
 
 The build reads the releases, the issues and the changelog of the app from GitHub. When GitHub does not answer, the pages say the truth: nothing published, and a link.

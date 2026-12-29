@@ -7,7 +7,7 @@
 .tick.is-lit { stroke: var(--color-lamp); }
 .needle { rotate: var(--at); transition: rotate 700ms var(--ease-out); }
 /* Com a voz limpa, a mão volta cada botão ao zero */
-:is(.voice, .pillar figure):has(.sides .key:first-child[aria-pressed='true']) {
+.voice:has(.sides .key:first-child[aria-pressed='true']) {
   .needle { rotate: var(--rest); }
   .tick.is-lit { stroke: var(--color-brass-dim); }
   .dial b { color: var(--color-bone-dim); text-decoration: line-through; }

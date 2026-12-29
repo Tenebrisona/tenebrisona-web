@@ -1,0 +1,146 @@
+/* Os dois palcos da página inicial: a mesa que ouve vozes e a voz sobre a água.
+   Sem selo, sem moldura e sem losango: a cena ocupa a página, e o texto fica ao lado dela. */
+.stage { position: relative; isolation: isolate; margin-bottom: var(--section); }
+.stage h3 { font-size: clamp(2.5rem, 5.4vw, 4.75rem); line-height: 1; text-wrap: balance; }
+.stage-text p { max-width: 36rem; }
+.stage ul { padding: 0; margin: 0; list-style: none; }
+
+/* A loucura: a mesa vista de cima, na luz do lampião */
+.is-madness { display: grid; gap: 1.5rem; align-items: center; }
+.is-madness .stage-text > p { margin-top: 1.25rem; }
+.is-madness ul { display: grid; gap: 0.9rem; margin-top: 1.75rem; }
+.is-madness ul li { max-width: 32rem; padding-top: 0.9rem; border-top: 1px solid var(--line-soft); color: var(--color-bone-dim); line-height: 1.45; }
+@media (min-width: 60rem) {
+  .is-madness { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(1rem, 3vw, 3rem); }
+  .is-madness .whispers { margin-right: calc(-1 * var(--gutter)); }
+}
+@media (max-width: 59.99rem) {
+  .is-madness .stage-text { display: contents; }
+  .is-madness .whispers { order: 1; }
+  .is-madness ul { order: 2; margin-top: 0.5rem; }
+}
+
+.whispers { display: grid; justify-items: center; }
+.whispers-table { position: relative; width: 100%; max-width: 60rem; aspect-ratio: 92 / 81; }
+.whispers-table svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 12% 88%, transparent), linear-gradient(transparent, #000 8% 94%, transparent); mask-composite: intersect; }
+.wt-floor { stroke: #0d0805; stroke-width: 2.5; }
+.wt-rug { fill: none; stroke: #7d4a2c; opacity: 0.6; }
+.wt-planks { stroke: #1c0f07; stroke-width: 1.6; opacity: 0.8; }
+.wt-edge { fill: none; stroke: #a8794a; stroke-width: 2; }
+.wt-paper > g > path:first-child { fill: #d9c7a3; stroke: #7d6a4b; stroke-width: 0.6; filter: drop-shadow(1px 3px 2px rgba(0, 0, 0, 0.5)); }
+.wt-ink { fill: none; stroke: #4d3a25; stroke-width: 1.7; opacity: 0.75; }
+.wt-dice path { fill: #7c2417; stroke: #dd9a6d; stroke-width: 1.2; stroke-linejoin: round; }
+.wt-dice path:nth-child(even) { fill: none; }
+.wt-screen path { fill: none; stroke: #0f0a07; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+.wt-brass { fill: none; stroke: var(--color-brass-bright); }
+.wt-glow { mix-blend-mode: screen; }
+.wt-brim { fill: none; stroke: rgba(236, 226, 208, 0.22); stroke-width: 1.2; }
+.wt-shine { fill: rgba(236, 226, 208, 0.2); }
+.wt-strands { fill: none; stroke: #675c4d; stroke-width: 1.3; opacity: 0.7; }
+.wt-sleeve { fill: none; stroke: #59442f; stroke-width: 21; stroke-linecap: round; }
+.wt-hand { fill: #b98e68; }
+.wt-phones path { fill: none; stroke: #0c0a09; stroke-width: 7; stroke-linecap: round; transition: stroke 400ms; }
+.wt-phones rect { fill: #0c0a09; stroke: var(--color-brass); stroke-width: 1.6; transition: fill 400ms; }
+.wt-person[data-on] .wt-phones path { stroke: var(--color-lamp); }
+.wt-person[data-on] .wt-phones rect { fill: var(--color-lamp); }
+.whispers[data-haunted] .wt-person[data-on] .wt-phones path { stroke: var(--aura-depths); }
+.whispers[data-haunted] .wt-person[data-on] .wt-phones rect { fill: var(--aura-depths); }
+
+/* A sombra: humana, até deixar de ser */
+.wt-tentacles { transition: opacity 900ms; }
+.wt-tentacles { opacity: 0; fill: #020405; stroke: rgba(95, 211, 172, 0.5); stroke-width: 1.4; }
+.wt-tentacles path { scale: 0.25; transition: scale 1600ms var(--ease-out); transition-delay: calc(var(--t) * 60ms); }
+.wt-shadow[data-on] .wt-tentacles { opacity: 1; }
+.wt-shadow[data-on] .wt-tentacles path { scale: 1; }
+.wt-night { transition: transform 1100ms var(--ease-out); }
+.whispers[data-listening] .wt-glow, .whispers[data-listening] .wt-flame { opacity: 0.75; }
+.wt-murmur text { fill: var(--aura-depths); font: italic 1.3125rem var(--font-display); }
+.wt-cold { mix-blend-mode: color; opacity: 0; transition: opacity 1200ms; pointer-events: none; }
+.whispers[data-haunted] .wt-cold { opacity: 0.5; }
+@media (prefers-reduced-motion: no-preference) {
+  .whispers[data-haunted] .wt-shadow[data-on] .wt-tentacles path { animation: writhe calc(4.2s + var(--t) * 0.7s) ease-in-out calc(var(--t) * -1.3s) infinite alternate; }
+  .wt-murmur { animation: murmur-turn 46s linear infinite, murmur-in 900ms ease-out; }
+  .wt-flame { animation: flame 3.1s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) { .wt-night, .wt-tentacles, .wt-tentacles path, .wt-cold { transition: none; } }
+@keyframes writhe { from { rotate: -7deg; } to { rotate: 8deg; } }
+@keyframes murmur-turn { to { rotate: -360deg; } }
+@keyframes murmur-in { from { opacity: 0; } }
+@keyframes flame { 40% { opacity: 0.85; } to { opacity: 0.95; scale: 1.1; } }
+
+/* Cada pessoa inteira é o botão, e o nome fica na etiqueta */
+.whispers-seat { position: absolute; display: grid; align-items: end; justify-items: center; width: 27%; height: 31%; padding: 0; border: 0; background: none; color: var(--color-bone); font-size: var(--text-l); translate: -50% -50%; cursor: pointer; }
+.whispers-seat > span { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2rem; padding: 0.15rem 0.7rem; border: 1px solid var(--line-control); border-radius: var(--radius-s); background: rgba(16, 13, 11, 0.88); line-height: 1.2; white-space: nowrap; transition: color var(--time-fast), border-color var(--time-fast); }
+.whispers-seat svg { position: static; width: 1.1em; height: 1.1em; mask: none; color: var(--color-brass); }
+.whispers-seat[data-seat='0'] { top: 62%; left: 20.4%; }
+.whispers-seat[data-seat='1'] { top: 26%; left: 50%; align-items: start; height: 33%; }
+.whispers-seat[data-seat='2'] { top: 62%; left: 79.6%; }
+.whispers-seat:hover > span { border-color: var(--color-brass); color: var(--color-bone-bright); }
+.whispers-seat[aria-pressed='true'] > span { border-color: var(--color-lamp); color: var(--color-lamp); }
+.whispers[data-haunted] .whispers-seat[aria-pressed='true'] > span { border-color: var(--aura-depths); color: var(--aura-depths); }
+.whispers-keeper { position: absolute; top: 95.5%; left: 50%; color: var(--color-bone-dim); font-size: var(--text-m); translate: -50% -50%; }
+.whispers-line { min-height: 2.7em; max-width: 34rem; margin-top: 0.75rem; color: var(--color-bone-bright); font-family: var(--font-display); font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.3; text-align: center; text-wrap: balance; }
+.whispers-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; min-height: 2.75rem; margin-top: 0.5rem; }
+@media (max-width: 40rem) {
+  .whispers { margin-inline: calc(-1 * var(--gutter)); }
+  .whispers-line { padding-inline: var(--gutter); }
+  .whispers-seat { width: 32%; font-size: var(--text-m); }
+  .whispers-seat > span { padding-inline: 0.45rem; }
+  @media (max-width: 23rem) { .whispers-seat svg { display: none; } }
+}
+
+/* A voz: a frase em cima da água, e embaixo dela o que responde */
+.is-voice { padding-block: clamp(4rem, 9vw, 8rem) clamp(2rem, 5vw, 4rem); }
+.is-voice::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: linear-gradient(rgba(4, 9, 10, 0.55), rgba(4, 9, 10, 0.72)), url('/eclipse-depths.webp') 50% 40% / cover no-repeat; mask-image: linear-gradient(transparent, #000 25% 80%, transparent); opacity: 0.7; }
+.is-voice .stage-text { display: grid; gap: 1.25rem clamp(2rem, 6vw, 5.5rem); align-items: end; }
+.is-voice > ul { display: grid; gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); color: var(--color-bone-dim); }
+@media (min-width: 56rem) {
+  .is-voice .stage-text { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .is-voice > ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.mirror { --said: 0; position: relative; margin-top: clamp(2.5rem, 6vw, 5rem); }
+.mirror-line { max-width: 60rem; margin: 0 auto; padding: 0; border: 0; text-align: center; }
+.mirror-line p { max-width: none; color: var(--color-bone-bright); font-family: var(--font-display); font-size: clamp(1.5rem, 3.2vw, 2.5rem); font-style: italic; line-height: 1.25; text-wrap: balance; }
+.mirror-water { position: relative; width: 100vw; height: clamp(15rem, 34vw, 27rem); margin: 0.5rem calc(50% - 50vw) 0; }
+.mirror-water svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* A linha d'água */
+.mirror-water::before { content: ''; position: absolute; top: 45.45%; right: 0; left: 0; height: 1px; background: linear-gradient(to right, transparent, var(--color-brass) 20% 80%, transparent); opacity: 0.7; }
+.air-top { stop-color: #f3e6cb; }
+.air-low { stop-color: #8f7450; stop-opacity: 0.35; }
+.deep-top { stop-color: #0c3b34; stop-opacity: 0.5; }
+.deep-low { stop-color: #5fd3ac; }
+.mirror-water .is-above { fill: url(#mirror-air); transition: opacity 500ms; }
+.mirror-water .is-below { fill: url(#mirror-deep); opacity: 0.65; transition: opacity 500ms, d 1100ms var(--ease-out); }
+.mirror[data-side='clean'] .is-below { opacity: 0.2; }
+.mirror[data-side='changed'] .is-above { opacity: 0.7; }
+.mirror[data-side='clean'] .is-above { opacity: 1; }
+.mirror[data-state='playing'][data-side='changed'] .is-above { opacity: 0.35; }
+.mirror[data-state='playing'][data-side='changed'] .is-below { opacity: 1; }
+/* O lampião vai junto com a palavra */
+.mirror-said { position: absolute; top: 0; bottom: 0; left: calc(var(--said) * 100%); width: 14rem; margin-left: -7rem; background: radial-gradient(closest-side, rgba(230, 189, 125, 0.4), transparent); mix-blend-mode: screen; opacity: 0; transition: opacity 400ms; }
+.mirror-said::after { content: ''; position: absolute; top: 6%; bottom: 6%; left: 50%; width: 1px; background: linear-gradient(transparent, var(--color-lamp), transparent); }
+.mirror[data-side='changed'] .mirror-said { background: radial-gradient(closest-side, rgba(95, 211, 172, 0.35), transparent); }
+.mirror[data-state='playing'] .mirror-said { opacity: 1; }
+.mirror-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.mirror-controls .hear { min-width: 9rem; min-height: 3.25rem; border-color: var(--color-brass); }
+.mirror-controls .sides { display: flex; }
+.mirror-controls .key { min-height: 3.25rem; padding-inline: 1rem; }
+.mirror-controls .key:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.mirror-controls .key:last-child { margin-left: -1px; border-radius: 0 var(--radius) var(--radius) 0; }
+.mirror-controls .key[aria-pressed='true'] { z-index: 1; }
+.mirror [role='alert'] { margin-top: 0.75rem; color: var(--danger-text); text-align: center; }
+.stage .mirror-voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); margin-top: 1.75rem; }
+.mirror-voices button { display: grid; align-content: start; gap: 0.3rem; width: 100%; height: 100%; padding: 1rem; border: 0; border-top: 1px solid var(--line-control); background: none; color: var(--color-bone-dim); font-size: var(--text-m); line-height: 1.35; text-align: left; cursor: pointer; transition: color var(--time-fast), border-color var(--time-fast), background-color var(--time-fast); }
+.mirror-voices strong { color: var(--color-bone); font-family: var(--font-display); font-size: 1.375rem; font-weight: 400; line-height: 1.15; }
+.mirror-voices button:hover { background: var(--tint); }
+.mirror-voices button[aria-pressed='true'] { border-top-color: var(--aura-depths); box-shadow: inset 0 2px var(--aura-depths); color: var(--color-bone); }
+.mirror-voices button[aria-pressed='true'] strong { color: var(--aura-depths); }
+.stage .mirror-source { max-width: none; margin-top: 1.25rem; color: var(--color-bone-dim); font-size: var(--text-m); text-align: center; }
+@media (max-width: 40rem) {
+  .mirror-water { height: 13rem; }
+  .mirror-controls > *, .mirror-controls .key { flex: 1 1 auto; }
+  .stage .mirror-voices { grid-auto-columns: 72%; grid-auto-flow: column; grid-template-columns: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
+  .mirror-voices li { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .mirror-water .is-above, .mirror-water .is-below, .mirror-said { transition: none; } }

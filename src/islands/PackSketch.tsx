@@ -6,7 +6,7 @@ import type { Turn } from '../audio/page-audio'
 
 const SKETCH_SECONDS = 24
 
-/** A short idea of how a pack sounds, played by the synthesizers of the app. */
+/** A short idea of how a pack sounds, played with the sounds that come with the app. */
 export default function PackSketch({ listen, stop, name }: { listen: string; stop: string; name: string }) {
   const [isPlaying, setIsPlaying] = useState(false)
   const engineRef = useRef<TableEngine | null>(null)

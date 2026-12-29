@@ -90,6 +90,7 @@ export default function AudioConsole({ texts }: { texts: Texts }) {
       const next = new TableEngine(ctx)
       next.setVolume(volume / 100)
       next.setBed(START.bed)
+      void next.prepare()
       engineRef.current = next
       setEngine(next)
       setTable(START)

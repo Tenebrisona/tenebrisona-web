@@ -1,8 +1,9 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { SPEECH_SECONDS, speechSamples } from '../src/audio/voice/speech'
+import { SPEECH } from '../src/audio/voice/speech'
 import { cleanParams, connectVoice, voiceParams } from '../src/audio/voice/voice-chain'
 import { VOICE_PARAM_RANGES } from '../src/lib/voice-schema'
+import { loudnessBars, shorePath } from '../src/lib/wave'
 
 const RATE = 16_000
 const folder = 'public/voices/en'
@@ -10,16 +11,27 @@ const voices = readdirSync(folder).map((file) => ({ name: file.replace('.json', 
 const voice = (name: string) => voices.find((candidate) => candidate.name === name)!.params
 
 describe('the speech', () => {
-  const speech = speechSamples(RATE)
-  it('is synthesized, complete and always the same', () => {
-    expect(speech.length / RATE).toBeCloseTo(SPEECH_SECONDS, 1)
-    expect(speechSamples(RATE)).toEqual(speech)
-    expect(speech.every(Number.isFinite)).toBe(true)
+  it('has a reading in each language, and the shape of its voice', () => {
+    for (const { url, seconds, peaks } of Object.values(SPEECH)) {
+      expect(url).toMatch(/speech-(en|pt-br)/)
+      expect(seconds).toBeGreaterThan(5)
+      expect(Math.min(...peaks)).toBeGreaterThanOrEqual(0)
+      expect(Math.max(...peaks)).toBe(99)
+    }
   })
-  it('does not clip, and starts and ends in silence', () => {
-    expect(Math.max(...speech.map(Math.abs))).toBeLessThanOrEqual(1)
-    expect(Math.abs(speech[0])).toBeLessThan(0.01)
-    expect(Math.abs(speech.at(-1)!)).toBeLessThan(0.01)
+})
+
+describe('the shore', () => {
+  it('is tall where the voice is loud', () => {
+    const samples = Float32Array.from({ length: 400 }, (_, i) => (i < 200 ? 0 : i < 300 ? 0.1 : 0.8))
+    const bars = loudnessBars(samples, 4)
+    expect(bars.slice(0, 2)).toEqual([0, 0])
+    expect(bars[2]).toBeLessThan(bars[3])
+    expect(bars[3]).toBe(99)
+  })
+  it('goes down in the water, from side to side', () => {
+    expect(shorePath([0, 99], 100, 50)).toBe('M0 0L0 0C50 0 50 -50 100 -50L100 0Z')
+    expect(shorePath([0, 99], 100, -50)).toContain('100 50L')
   })
 })
 
