@@ -102,11 +102,13 @@
 .index { padding: 0; list-style: none; }
 .index li { border-top: 1px solid var(--line); }
 .index li:last-child { border-bottom: 1px solid var(--line); }
-.index a { display: grid; gap: 0.25rem 2rem; padding: 1.4rem 0.5rem; color: var(--color-bone); text-decoration: none; transition: background-color var(--time-fast); }
+.index i { grid-row: 1 / span 2; color: var(--color-brass); font: 400 1.625rem/1.2 var(--font-display); text-align: center; }
+.index a:hover i { color: var(--color-lamp); }
+.index a { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0.25rem 1rem; padding: 1.4rem 0.5rem; color: var(--color-bone); text-decoration: none; transition: background-color var(--time-fast); }
 .index a:hover { background: var(--surface); }
 .index a:hover strong { color: var(--color-lamp); }
 .index strong { font-family: var(--font-display); font-size: 1.625rem; font-weight: 400; line-height: 1.2; }
-@media (min-width: 56rem) { .index a { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: baseline; } }
+@media (min-width: 56rem) { .index i { grid-row: auto; } .index a { grid-template-columns: 3.5rem minmax(0, 5fr) minmax(0, 6fr); gap: 0 1.5rem; align-items: baseline; } }
 
 /* Comunidade: a porta principal é o servidor; as outras quatro são do GitHub */
 .discord-door { display: flex; align-items: center; gap: clamp(1rem, 4vw, 2.5rem); max-width: 46rem; padding: 0.5rem 0; margin-bottom: 3.5rem; color: var(--color-bone); text-decoration: none; }
@@ -128,6 +130,8 @@
 .board-list small { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.3rem; color: var(--color-bone-dim); font-size: var(--text-s); }
 .votes { display: grid; flex: none; justify-items: center; align-content: center; min-width: 3rem; color: var(--color-lamp); }
 .board-empty { display: grid; justify-items: start; gap: 1rem; padding: 1.5rem; border: 1px dashed var(--line-control); border-radius: var(--radius); }
+.board-quiet { max-width: 44rem; }
+.board-quiet p + p { margin-top: 0.4rem; }
 .giscus-frame { min-height: 20rem; }
 
 /* Mudanças */
@@ -142,3 +146,31 @@
 .lost p { margin-top: 0.5rem; }
 .lost img { width: 10rem; opacity: 0.6; }
 .lost h1 { font-size: clamp(2.25rem, 6vw, 4rem); }
+
+/* O teclado de ensaio. Um celular não tem as teclas, e fica só com as tabelas */
+.keymap { display: none; }
+@media (min-width: 48rem) and (scripting: enabled) {
+  .prose .keymap { display: grid; gap: 1.25rem; max-width: none; margin-block: 2rem; padding: 1.5rem; border: 1px solid var(--color-brass-dim); border-radius: var(--radius); background: url('/grain.png'), var(--surface-sunken); }
+}
+.keymap-heard { min-height: 4.5rem; font-size: 1.25rem; line-height: 1.4; }
+.keymap-heard strong { display: block; color: var(--color-lamp); font-family: var(--font-display); font-size: 1.75rem; font-weight: 400; line-height: 1.2; }
+.keymap-board { display: grid; gap: 0.4rem; }
+.keymap-board > div { display: flex; gap: 0.4rem; }
+.keymap-board > div:nth-child(3) { padding-left: 1.4rem; }
+.keymap-board > div:nth-child(4) { padding-left: 2.4rem; }
+.keymap-board button { width: 3.1rem; height: 2.9rem; padding: 0; border: 1px solid var(--line-control); border-radius: var(--radius); background: var(--surface-raised); box-shadow: var(--key-light), 0 3px 0 var(--color-leather); color: var(--color-bone-bright); font-size: var(--text-m); font-weight: 600; cursor: pointer; transition: translate 80ms, background-color var(--time-fast), border-color var(--time-fast); }
+.keymap-board button:disabled { border-color: var(--line-soft); background: none; box-shadow: none; color: var(--color-brass-dim); font-weight: 400; cursor: default; }
+.keymap-board button.is-on { translate: 0 3px; border-color: var(--color-lamp); background: var(--color-lamp); box-shadow: none; color: var(--color-ink); }
+
+/* No papel: tinta preta, sem a mobília da tela. O capítulo dos atalhos vira uma cola para a mesa */
+@media print {
+  html:root { --color-bone: #111; --color-bone-bright: #000; --color-bone-dim: #333; --color-lamp: #000; --color-brass: #333; --line: #999; --line-soft: #bbb; --surface: #fff; --surface-raised: #fff; --surface-sunken: #fff; color-scheme: light; }
+  html:root, html body, .manual .chapter { background: #fff; }
+  .site-header, .site-footer, .suggestion, .chapters, .chapters-fold, .sections, .chapter-foot, .edit, .keymap, .copy, .page-head::before { display: none !important; }
+  .manual { display: block; padding: 0; }
+  .manual .chapter { padding: 0; border: 0; box-shadow: none; }
+  .chapter h1 { font-size: 2rem; }
+  .prose { max-width: none; font-size: 11pt; line-height: 1.4; }
+  .prose h2 { margin-top: 1.25rem; font-size: 1.25rem; break-after: avoid; }
+  .prose tr, .prose li { break-inside: avoid; }
+}

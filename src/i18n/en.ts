@@ -409,7 +409,8 @@ export const en = {
     previous: 'Previous chapter',
     next: 'Next chapter',
     edit: 'Improve this page on GitHub',
-    all: 'All chapters'
+    all: 'All chapters',
+    keys: { label: 'Keyboard to rehearse the shortcuts', hint: 'Rehearse here: press a key and see what it does in the session.' }
   },
 
   communityPage: {

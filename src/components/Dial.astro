@@ -9,16 +9,18 @@ const { id, value, label } = Astro.props
 const { min, max } = VOICE_PARAM_RANGES[id]
 const SWEEP = 270
 const angle = -SWEEP / 2 + ((value - min) / (max - min)) * SWEEP
+/** Where the knob rests when the voice is clean. */
+const rest = -SWEEP / 2 + ((Math.max(min, 0) - min) / (max - min)) * SWEEP
 const text = min < 0 ? `${value > 0 ? '+' : ''}${value}`.replace('-', '−') : `${Math.round((value / max) * 100)}%`
 const ticks = Array.from({ length: 11 }, (_, i) => -SWEEP / 2 + (i / 10) * SWEEP)
 ---
 
 <div class="dial">
   <svg viewBox="-30 -30 60 60" aria-hidden="true">
-    {ticks.map((tick) => <path d="M0-28V-25" stroke={tick <= angle + 0.1 ? 'var(--color-lamp)' : 'var(--color-brass-dim)'} stroke-width="1.6" transform={`rotate(${tick})`} />)}
+    {ticks.map((tick) => <path class:list={['tick', { 'is-lit': tick <= angle + 0.1 }]} d="M0-28V-25" stroke-width="1.6" transform={`rotate(${tick})`} />)}
     <circle r="20" fill="var(--color-brass-dim)" />
     <circle r="18.5" fill="var(--color-ink)" stroke="var(--color-brass)" />
-    <path d="M0-17V-7" stroke="var(--color-bone-bright)" stroke-width="2.6" stroke-linecap="round" transform={`rotate(${angle})`} />
+    <path class="needle" d="M0-17V-7" stroke="var(--color-bone-bright)" stroke-width="2.6" stroke-linecap="round" style={`--at: ${angle}deg; --rest: ${rest}deg`} />
   </svg>
   <span>{label}</span>
   <b class="numeric">{text}</b>

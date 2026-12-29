@@ -410,7 +410,8 @@ export const ptBr: Dictionary = {
     previous: 'Capítulo anterior',
     next: 'Próximo capítulo',
     edit: 'Melhorar esta página no GitHub',
-    all: 'Todos os capítulos'
+    all: 'Todos os capítulos',
+    keys: { label: 'Teclado para ensaiar os atalhos', hint: 'Ensaie aqui: aperte uma tecla e veja o que ela faz na sessão.' }
   },
 
   communityPage: {

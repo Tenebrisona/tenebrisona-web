@@ -11,6 +11,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props
 const { meta, nav, docsPage: t } = texts(lang)
 const list = await chapters(lang)
+const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 ---
 
 <Layout lang={lang} title={meta.docs.title} description={meta.docs.description}>
@@ -22,7 +23,7 @@ const list = await chapters(lang)
       <p id="chapter-count" class="visually-hidden" role="status" data-text={t.filterCount}></p>
     </search>
     <ol class="index section" id="chapter-list">
-      {list.map(({ slug, title, description, keywords }) => <li data-text={[title, description, ...keywords].join(' ')}><a href={localPath(lang, `/docs/${slug}/`)}><strong>{title}</strong><span>{description}</span></a></li>)}
+      {list.map(({ slug, title, description, keywords }, i) => <li data-text={[title, description, ...keywords].join(' ')}><a href={localPath(lang, `/docs/${slug}/`)}><i aria-hidden="true">{NUMERALS[i]}</i><strong>{title}</strong><span>{description}</span></a></li>)}
     </ol>
     <p id="chapter-none" class="section" hidden>{t.filterEmpty} <a href={localPath(lang, '/community/')}>{nav.community}</a></p>
   </div>

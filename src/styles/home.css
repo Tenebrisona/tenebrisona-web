@@ -119,16 +119,30 @@
 
 .pillar figcaption { margin-top: 0.75rem; color: var(--color-bone-dim); font-family: var(--font-display); font-size: 1.1875rem; text-align: center; }
 
+/* No celular, a demonstração vem logo depois da explicação, e a lista fica para quem quer mais */
+@media (max-width: 55.99rem) {
+  .pillar { gap: 0; }
+  .pillar-text { display: contents; }
+  .pillar-link { justify-self: start; margin-top: 0.5rem; }
+  .pillar > figure { order: 1; margin-top: 1.75rem; }
+  .pillar-text > ul { order: 2; margin-top: 1.75rem; }
+}
+
 /* As fotos sobem da escuridão quando chegam à tela */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .pillar figure { animation: surface linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    /* Quem desce a página passa por dentro do olho */
+    .hero-art { animation: pass-dim linear both; animation-timeline: scroll(); animation-range: 15svh 95svh; }
+    .hero-art img, .cosmic-eye canvas { transform-origin: 50% 40%; animation: pass linear both; animation-timeline: scroll(); animation-range: 0svh 95svh; }
     /* A tela do app se levanta da mesa */
     .live-shot { perspective: 90rem; }
     .live-shot .shot { transform-origin: 50% 100%; animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
   }
 }
 .pillar .voice-preview { justify-content: center; }
+@keyframes pass { to { transform: scale(1.6); } }
+@keyframes pass-dim { to { opacity: 0.2; } }
 @keyframes rise { from { transform: rotateX(38deg) scale(0.86); filter: brightness(0.35); } }
 @keyframes surface { from { opacity: 0.15; transform: translateY(2rem); } }
 
