@@ -1,4 +1,6 @@
 import { RecordSkips } from './RecordSkips'
+import { ACOUSTICS, ACOUSTIC_STAGES } from './acoustics'
+import type { AcousticId } from './acoustics'
 import type { ChaseDistance } from './chase.types'
 import { createLimiter } from './limiter'
 import { CHASE_BPM, CHASE_SPOTS, SANITY_SOUNDS, VACUUM_SECONDS, chasePace, safeRamp } from './table-rules'
@@ -42,9 +44,9 @@ interface Chase {
 /**
  * The sound of the mini-table: the same graph of the app, reduced to one screen.
  *
- *   bed → low-pass → wow → skips → echo → bass → duck ┐
- *   drone, heart, chase, whispers ────────────────────┴ gate → master → limiter → analyser → out
- *   stings and residual hum ────────────────────────────────────┘
+ *   bed → low-pass → wow → skips → echo → bass → acoustics → duck ┐
+ *   drone, heart, chase, whispers ────────────────────────────────┴ gate → master → limiter → analyser → out
+ *   stings and residual hum ────────────────────────────────────────────────┘
  *
  * The AudioContext belongs to the page (page-audio.ts). Every change of gain is a ramp, so
  * nothing clicks.
@@ -57,6 +59,7 @@ export class TableEngine {
   private readonly echo: GainNode
   private readonly skips: RecordSkips
   private readonly bass: BiquadFilterNode
+  private readonly straight: GainNode
   private readonly duck: GainNode
   private readonly gate: GainNode
   private readonly master: GainNode
@@ -67,6 +70,10 @@ export class TableEngine {
   private bed: { kind: Bed; handles: SoundHandle[]; level: GainNode } | null = null
   private threshold: SanityThreshold = 'normal'
   private whispers: SoundHandle | null = null
+  private privateWhispers: SoundHandle | null = null
+  private acoustics: AcousticId = 'original'
+  /** The filters that the music goes through, and their level. Null while it goes straight. */
+  private room: { filters: BiquadFilterNode[]; level: GainNode } | null = null
   private mythos: MythosLevel = 1
   private omen: SoundHandle | null = null
   private encounter: SoundHandle | null = null
@@ -90,6 +97,7 @@ export class TableEngine {
     const dull = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 2200 })
     this.echo = new GainNode(ctx, { gain: 0 })
     this.bass = new BiquadFilterNode(ctx, { type: 'lowshelf', frequency: 180, gain: 0 })
+    this.straight = new GainNode(ctx)
     this.duck = new GainNode(ctx)
     this.gate = new GainNode(ctx)
     this.master = new GainNode(ctx, { gain: 0 })
@@ -98,7 +106,7 @@ export class TableEngine {
     this.skips.output.connect(this.bass)
     this.skips.output.connect(this.echo).connect(delay).connect(dull).connect(this.bass)
     dull.connect(feedback).connect(delay)
-    this.bass.connect(this.duck).connect(this.gate).connect(this.master)
+    this.bass.connect(this.straight).connect(this.duck).connect(this.gate).connect(this.master)
 
     const limiter = createLimiter(ctx)
     this.analyser = new AnalyserNode(ctx, { fftSize: 1024, smoothingTimeConstant: 0.75 })
@@ -139,6 +147,40 @@ export class TableEngine {
     if (sound.whispers === 'sharp') this.whispers = startWhispers(this.ctx, this.gate, { sharp: true, mouths: 2, maxPause: 0.9 })
     if (sound.skips) this.skips.start()
     else this.skips.stop()
+  }
+
+  /** The whispers of one player, over clean music: what only their headphones play. */
+  setPrivateWhispers(isOn: boolean): void {
+    if (isOn === (this.privateWhispers !== null)) return
+    if (isOn) this.privateWhispers = startWhispers(this.ctx, this.gate, { sharp: true, mouths: 2, maxPause: 0.9 })
+    else {
+      this.privateWhispers?.stop(0.4)
+      this.privateWhispers = null
+    }
+  }
+
+  /** Moves the music to another place, with both sounding for a moment. */
+  setAcoustics(id: AcousticId): void {
+    if (id === this.acoustics) return
+    this.acoustics = id
+    const old = this.room
+    if (old) {
+      this.ramp(old.level.gain, 0, 0.3)
+      setTimeout(() => {
+        for (const filter of old.filters) filter.disconnect()
+        old.level.disconnect()
+      }, 500)
+    }
+    const place = ACOUSTICS[id]
+    this.ramp(this.straight.gain, place ? 0 : 1, 0.3)
+    this.room = null
+    if (!place) return
+    const { type, frequency } = place
+    const filters = ACOUSTIC_STAGES[type].map((Q) => new BiquadFilterNode(this.ctx, { type, frequency, Q }))
+    const level = new GainNode(this.ctx, { gain: 0 })
+    filters.reduce<AudioNode>((from, filter) => from.connect(filter), this.bass).connect(level).connect(this.duck)
+    this.ramp(level.gain, place.level, 0.3)
+    this.room = { filters, level }
   }
 
   setMythos(level: MythosLevel): void {
@@ -243,7 +285,7 @@ export class TableEngine {
     this.ramp(this.master.gain, 0, 0.25)
     await new Promise((resolve) => setTimeout(resolve, 320))
     this.skips.stop()
-    const sounds = [...(this.bed?.handles ?? []), this.whispers, this.omen, this.encounter, this.hum, this.heart, this.chase?.pulse, this.chase?.pursuer]
+    const sounds = [...(this.bed?.handles ?? []), this.whispers, this.privateWhispers, this.omen, this.encounter, this.hum, this.heart, this.chase?.pulse, this.chase?.pursuer]
     for (const sound of sounds) sound?.stop(0)
     this.chase?.orbit.stop()
     this.swing.stop()

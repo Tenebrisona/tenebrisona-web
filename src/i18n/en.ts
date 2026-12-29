@@ -188,6 +188,14 @@ export const en = {
       title: 'What it does while you narrate',
       live: {
         text: 'This is Live, the screen of the session: Sanity on the left, the sounds in the middle and the tension on the right. The shortcuts let you run it in the dark.',
+        label: 'Parts of the screen',
+        stops: {
+          all: { title: 'The whole screen', text: 'All that a session asks for, on a single screen. Choose a part to come closer.' },
+          sanity: { title: 'Sanity', text: 'Say who lost it and how much, in two taps. The sound follows the average of the group.' },
+          sounds: { title: 'Sounds', text: 'The scenes are on F1 to F9, and the first nine effects on the keys 1 to 9.' },
+          tension: { title: 'Tension', text: 'Q, W and E change the level of the tension. V cuts everything at once.' },
+          voice: { title: 'Voice', text: 'Open the microphone and speak with the chosen voice. Here, that of a Deep One.' }
+        },
         alt: 'The Live screen of the app, with three investigators, scenes, ambiences and effects, and the Mythos Meter at level III'
       },
       sanity: {
@@ -198,7 +206,16 @@ export const en = {
           'Private whispers: a player reads a QR code, and only their headphones hear the voices.',
           'It works on the Wi-Fi of the house, and through Foundry VTT for those who play online.'
         ],
-        alt: 'Investigators in Prep mode, with their Sanity, the pending INT roll and a bout of madness in progress'
+        whispers: {
+          label: 'Whose headphones you put on',
+          keeper: 'Keeper',
+          start: 'Someone at this table hears voices. Put on the headphones of each one and find out who.',
+          calm: '{name}: only the music. Try other headphones.',
+          calmAfter: '{name}: only the music, suspecting nothing.',
+          found: '{name} hears the whispers. The rest of the table hears only the music.',
+          stop: 'Take them off',
+          again: 'Play again'
+        }
       },
       scenes: {
         title: 'Scenes that react without a cut',
@@ -245,7 +262,21 @@ export const en = {
           'Three hours of rain open in 3 to 9 milliseconds, even from the middle.',
           'Search in English or Portuguese, by title, note, key or tempo.'
         ],
-        alt: 'The library of Liber Azathoth, with covers, tempo and key of each sound'
+        alt: 'The library of Liber Azathoth, with covers, tempo and key of each sound',
+        rooms: {
+          title: 'Where does this waltz come from?',
+          low: 'Low',
+          high: 'High',
+          names: { original: 'Original', gramophone: 'Gramophone', telephone: 'Telephone', door: 'Behind the door' },
+          hear: {
+            original: 'The file as it is.',
+            gramophone: 'Only the middle gets through the horn.',
+            telephone: 'Thin and far away, like a call from Arkham.',
+            door: 'The wood lets only the lows through.'
+          },
+          play: 'Hear the waltz',
+          stop: 'Stop'
+        }
       },
       foundry: {
         title: 'A bridge to Foundry VTT',
@@ -267,6 +298,7 @@ export const en = {
       }
     },
     faq: {
+      more: 'Still wondering? Ask the community',
       title: 'Before you ask',
       items: [
         { question: 'Do I use my own MP3, WAV, FLAC or OGG files, or do I need to download packs?', answer: 'Your own files. Bring MP3, WAV, FLAC, OGG, Opus, M4A, AAC or WebM into the library, and the originals are never changed. No pack is required: the app also synthesizes whispers, drones, heartbeats and other effects, so it plays even with an empty library.' },

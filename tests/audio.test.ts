@@ -1,9 +1,21 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { TableEngine } from '../src/audio/TableEngine'
+import { ACOUSTIC_IDS, acousticBars } from '../src/audio/acoustics'
 import { CHASE_DISTANCES } from '../src/audio/chase.types'
 import { CEILING, ceilingCurve } from '../src/audio/limiter'
 import { CHASE_SPOTS, SANITY_SOUNDS, SANITY_STOPS, SHORTEST_RAMP, VACUUM_SECONDS, chaseBpm, safeRamp, sanityThreshold } from '../src/audio/table-rules'
 import { FakeContext, installFakeAudio } from './fake-audio'
+
+describe('acoustics', () => {
+  it('draws what each filter lets through', () => {
+    expect(new Set(acousticBars('original', 8))).toEqual(new Set([1]))
+    const door = acousticBars('door', 20)
+    expect(door[0]).toBeGreaterThan(0.95)
+    expect(door[19]).toBeLessThan(0.05)
+    const [low, high] = [acousticBars('gramophone', 41), acousticBars('telephone', 41)].map((bars) => bars.indexOf(Math.max(...bars)))
+    expect(low).toBeLessThan(high)
+  })
+})
 
 describe('sanity', () => {
   it('changes at the limits of the app', () => {
@@ -63,6 +75,10 @@ describe('the table', () => {
     for (const level of [2, 3, 2, 1, 3] as const) table.setMythos(level)
     table.setVacuum(true)
     table.setVacuum(false)
+    for (const id of ACOUSTIC_IDS) table.setAcoustics(id)
+    table.setAcoustics('original')
+    table.setPrivateWhispers(true)
+    table.setPrivateWhispers(false)
     table.setBed('cosmic')
     table.setBed('none')
     for (const result of ['success', 'fail', null] as const) {
