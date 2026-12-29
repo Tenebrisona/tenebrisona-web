@@ -140,7 +140,7 @@
 
 /* As fotos sobem da escuridão quando chegam à tela */
 /* Em variáveis porque o compactador do CSS juntaria a linha do tempo à forma curta de `animation`, e o Chrome jogaria tudo fora */
-:root { --by-scroll: scroll(); --by-view: view(); }
+:root { --by-scroll: scroll(root); --by-view: view(); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .pillar figure { animation: surface linear both; animation-timeline: var(--by-view); animation-range: entry 0% entry 55%; }
