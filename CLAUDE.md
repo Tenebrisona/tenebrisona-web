@@ -17,7 +17,7 @@ Commits e pull requests são só do mantenedor, com o `user.name` e o `user.emai
 - **Visual.** Vale o `DESIGN.md` do app. Aon Cari só no nome; IM Fell nos títulos; Source Sans 3 no resto. Nada de neon, vidro desfocado, grade de cards iguais ou emoji como ícone.
 - **Som.** Um `AudioContext`, criado no clique. Todo ganho muda por rampa (`src/audio/table-rules.ts`).
 - **Acesso.** A cor nunca é o único sinal. Alvos de 44 px, foco visível, teclado e `prefers-reduced-motion`.
-- **Licenças.** A música do menu do app e as gravações nativas dele não podem entrar aqui. Nem texto dos livros.
+- **Licenças.** A música do menu do app não pode entrar aqui. Das gravações nativas dele, só as feitas inteiras de fontes CC0, com a origem em `src/audio/recordings/CREDITS.md`. Nem texto dos livros.
 - **CSP.** Um script novo de fora precisa entrar em `public/_headers`. Os hashes dos scripts embutidos são calculados no build.
 
 ## Antes de entregar

@@ -72,6 +72,9 @@ export class FakeContext {
     const data = Array.from({ length: channels }, () => new Float32Array(length))
     return { length, getChannelData: (channel: number) => data[channel] }
   }
+  decodeAudioData() {
+    return Promise.resolve(this.createBuffer(2, 8000))
+  }
   close() {
     this.state = 'closed'
     return Promise.resolve()
@@ -80,6 +83,7 @@ export class FakeContext {
 
 export function installFakeAudio() {
   for (const name of ['GainNode', 'OscillatorNode', 'BiquadFilterNode', 'DelayNode', 'StereoPannerNode', 'AnalyserNode', 'AudioBufferSourceNode']) vi.stubGlobal(name, FakeNode)
+  vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: true, arrayBuffer: () => Promise.resolve(new ArrayBuffer(0)) })))
   // The engine asks if it is drawing to a file. Here it never is
   vi.stubGlobal('OfflineAudioContext', class {})
 }

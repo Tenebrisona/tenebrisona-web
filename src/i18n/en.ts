@@ -117,7 +117,7 @@ export const en = {
     },
     console: {
       title: 'Try the horror now',
-      lead: 'A small table from the real app, with the same synthesizers, in your browser. Put on headphones.',
+      lead: 'A small table from the real app, with the same sounds, in your browser. Put on headphones.',
       light: 'Light the lantern',
       lightDetail: 'turns the sound on',
       unsupported: 'This browser cannot play the table. Any recent Chrome, Edge, Firefox or Safari can.',
@@ -134,7 +134,7 @@ export const en = {
       bed: {
         title: 'On the gramophone',
         waltz: 'A 1920s waltz',
-        cosmic: 'Cosmic drone',
+        cosmic: 'Restless ambience',
         none: 'Silence'
       },
       sanity: {
@@ -165,9 +165,9 @@ export const en = {
         holding: 'Tension held',
         success: 'Success',
         fail: 'Disaster',
-        hearHold: 'The music steps back, and a heart speeds up until you decide.',
-        hearSuccess: 'Relief. The music comes back.',
-        hearFail: 'Silence, and then the bell.'
+        hearHold: 'The music steps back, and a clock and a heart hurry until you decide.',
+        hearSuccess: 'A chord resolves, someone breathes out, and the music comes back.',
+        hearFail: 'Silence, and then the blow and the bell.'
       },
       chase: {
         title: 'Chase',
@@ -178,10 +178,10 @@ export const en = {
         escaped: 'They escaped',
         caught: 'They were caught',
         hear: 'The score runs at {bpm} beats a minute. With headphones, the pursuer circles you.',
-        hearEscaped: 'One long breath out.',
+        hearEscaped: 'The breath slows down, until one last sigh.',
         hearCaught: 'It got them.'
       },
-      note: 'Everything here is synthesized in your browser. Nothing is recorded and nothing is sent.',
+      note: 'The effects are recordings from the app, made from sounds in the public domain. Only the waltz is synthesized. Nothing is sent.',
       keysHint: 'With the lantern lit, the keys on the buttons work as they do in the app.'
     },
     pillars: {
@@ -251,7 +251,6 @@ export const en = {
           'A Voice Creator with pitch, throat, bubbles, echo, radio hiss and a test recording.',
           'A Discord bot of your own plays the session in the voice channel, with no virtual cable.'
         ],
-        alt: 'The knobs of a voice from this site: {name}',
         link: 'Voices ready to import'
       },
       liber: {
@@ -301,7 +300,7 @@ export const en = {
       more: 'Still wondering? Ask the community',
       title: 'Before you ask',
       items: [
-        { question: 'Do I use my own MP3, WAV, FLAC or OGG files, or do I need to download packs?', answer: 'Your own files. Bring MP3, WAV, FLAC, OGG, Opus, M4A, AAC or WebM into the library, and the originals are never changed. No pack is required: the app also synthesizes whispers, drones, heartbeats and other effects, so it plays even with an empty library.' },
+        { question: 'Do I use my own MP3, WAV, FLAC or OGG files, or do I need to download packs?', answer: 'Your own files. Bring MP3, WAV, FLAC, OGG, Opus, M4A, AAC or WebM into the library, and the originals are never changed. No pack is required: the app also comes with whispers, drones, heartbeats and other effects, so it plays even with an empty library.' },
         { question: 'Does it use a lot of RAM or CPU next to Foundry VTT and Discord?', answer: 'It was made to share the computer. Long music and ambiences are read from the disk in parts, instead of being opened whole in memory, and only short effects stay loaded. We have not published a measurement of RAM or CPU, because it depends on the scene and on the computer, so try it with your Foundry and Discord open before the session.' },
         { question: 'Is it really free? Does it need an account or the internet, or collect data?', answer: 'Yes, it is free and open source, under the Apache 2.0 license, with no paid version. There is no account and no data collection, and your campaigns stay on your computer. The internet is only needed for what depends on it: Discord, cover search, sounds brought from a link and new versions.' },
         { question: 'Does it work with other RPGs, such as Delta Green, Vaesen, Ordem Paranormal, Kult or Alien?', answer: 'Yes, for the sound. The library, the scenes, the tension levels, the chase and the voices do not depend on any rules. What is specific to Call of Cthulhu 7th Edition is the Sanity tracking, with its bouts of madness, and the automatic reading of the sheets in Foundry, which needs the CoC7 system.' },
@@ -321,6 +320,9 @@ export const en = {
   copy: { copy: 'Copy', copied: 'Copied', hash: 'Copy the SHA-256 of {name}' },
 
   voicePreview: {
+    line: 'The most merciful thing in the world, I think, is the inability of the human mind to correlate all its contents.',
+    source: 'From “The Call of Cthulhu”, by H. P. Lovecraft (1928). Read by Martin Reyto for LibriVox, in the public domain.',
+    choose: 'Who speaks through it',
     label: 'Voice preview',
     hear: 'Hear voice',
     stop: 'Stop',
@@ -395,7 +397,7 @@ export const en = {
     submit: 'Send your pack or voice',
     voicesTitle: 'Voices ready to import',
     voicesLead: 'Download the file and open Liber Azathoth > Voice Creator > Import voice. Everything can be adjusted there.',
-    voicePreviewNote: 'In the preview, a synthesizer in your browser says “Iä! Iä! Cthulhu fhtagn!” through the same effects as the app. Your own voice gives it the acting.',
+    voicePreviewNote: 'Each preview is a real reading, “{line}”, through the same effects as the app. {source}',
     downloadVoice: 'Download voice',
     dials: {
       pitch_semitones: 'Pitch',
@@ -412,7 +414,7 @@ export const en = {
     preparing: 'In preparation',
     listen: 'Hear a sketch',
     stopListening: 'Stop',
-    previewNote: 'The sketch is played by the app’s synthesizers in your browser. It is not a recording from the pack.',
+    previewNote: 'The sketch uses the sounds that come with the app. It is not a recording from the pack.',
     license: 'License',
     credits: 'By',
     openPack: 'Open the pack',

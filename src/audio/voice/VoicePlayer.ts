@@ -1,6 +1,8 @@
 import { createLimiter } from '../limiter'
 import { safeRamp } from '../table-rules'
-import { SPEECH_SECONDS, speechSamples } from './speech'
+import { loadSound } from '../recordings'
+import { SPEECH } from './speech'
+import type { SpeechLang } from './speech'
 import { cleanParams, connectVoice, toBuffer } from './voice-chain'
 import type { VoiceParams } from './voice-chain'
 
@@ -14,7 +16,7 @@ const SWITCH_SECONDS = 0.06
 const FADE_SECONDS = 0.15
 const LOOP_FADE_SECONDS = 0.3
 /** How many times the phrase is said. */
-export const ROUNDS = 4
+export const ROUNDS = 2
 const OFFSET_DB = -0.691
 
 /** Loudness in LUFS of what the two filters of ITU-R BS.1770 let through. */
@@ -24,11 +26,12 @@ export const loudness = (power: number): number => OFFSET_DB + 10 * Math.log10(p
  * Speaks the phrase through the chain, away from the speakers and much faster than it plays. The preset asks for a
  * loudness, so the result is also measured and brought to it, as the app does.
  */
-export async function renderVoice(sampleRate: number, voice: VoiceParams): Promise<AudioBuffer> {
-  const length = Math.round((SPEECH_SECONDS + TAIL_SECONDS) * sampleRate)
+export async function renderVoice(recording: AudioBuffer, voice: VoiceParams): Promise<AudioBuffer> {
+  const { sampleRate } = recording
+  const length = recording.length + Math.round(TAIL_SECONDS * sampleRate)
   // Two channels to hear and two to measure
   const ctx = new OfflineAudioContext(4, length, sampleRate)
-  const speech = new AudioBufferSourceNode(ctx, { buffer: toBuffer([speechSamples(sampleRate)], sampleRate) })
+  const speech = new AudioBufferSourceNode(ctx, { buffer: recording })
   const spoken = connectVoice(ctx, speech.connect(new GainNode(ctx, { gain: MICROPHONE_PEAK })), voice)
   const stereo = new GainNode(ctx, { channelCount: 2, channelCountMode: 'explicit' })
   const heard = new ChannelSplitterNode(ctx, { numberOfOutputs: 2 })
@@ -47,7 +50,7 @@ export async function renderVoice(sampleRate: number, voice: VoiceParams): Promi
   speech.start()
   const result = await ctx.startRendering()
 
-  const words = Math.round(SPEECH_SECONDS * sampleRate)
+  const words = recording.length
   const power = [2, 3].reduce((sum, channel) => sum + result.getChannelData(channel).subarray(0, words).reduce((total, x) => total + x * x, 0) / words, 0)
   const gain = 10 ** ((voice.target_lufs - loudness(power)) / 20) * voice.output_gain
   // The loop goes back to the first word, so what is left of the room fades before it
@@ -60,14 +63,15 @@ export async function renderVoice(sampleRate: number, voice: VoiceParams): Promi
 export class VoicePlayer {
   private readonly output: GainNode
   private readonly sides: Record<Side, { source: AudioBufferSourceNode; level: GainNode }>
+  private readonly start: number
   private isOver = false
 
-  constructor(private readonly ctx: AudioContext, buffers: Record<Side, AudioBuffer>, side: Side, onEnd: () => void) {
+  constructor(private readonly ctx: AudioContext, readonly buffers: Record<Side, AudioBuffer>, side: Side, onEnd: () => void) {
     this.output = new GainNode(ctx, { gain: 0 })
     const limiter = createLimiter(ctx)
     this.output.connect(limiter.input)
     limiter.output.connect(ctx.destination)
-    const start = ctx.currentTime + 0.02
+    const start = this.start = ctx.currentTime + 0.02
     const end = start + ROUNDS * buffers.changed.duration
     const play = (name: Side) => {
       const source = new AudioBufferSourceNode(ctx, { buffer: buffers[name], loop: true })
@@ -83,6 +87,11 @@ export class VoicePlayer {
       if (!this.isOver) onEnd()
     }
     this.ramp(this.output.gain, 1, safeRamp(0))
+  }
+
+  /** Seconds since the first word of this round. */
+  position(): number {
+    return Math.max(0, this.ctx.currentTime - this.start) % this.buffers.changed.duration
   }
 
   /** Goes to the same word in the other voice. */
@@ -108,12 +117,13 @@ export class VoicePlayer {
 const rendered = new Map<string, Promise<AudioBuffer>>()
 
 /** Each voice is made once per visit. */
-async function buffersOf(sampleRate: number, voice: VoiceParams): Promise<Record<Side, AudioBuffer>> {
+async function buffersOf(ctx: AudioContext, lang: SpeechLang, voice: VoiceParams): Promise<Record<Side, AudioBuffer>> {
+  const recording = await loadSound(ctx, SPEECH[lang].url)
   const make = (params: VoiceParams) => {
-    const key = JSON.stringify([sampleRate, params])
+    const key = JSON.stringify([lang, params])
     let buffer = rendered.get(key)
     if (!buffer) {
-      buffer = renderVoice(sampleRate, params)
+      buffer = renderVoice(recording, params)
       rendered.set(key, buffer)
       // A failure is not kept, so that the next click tries again
       buffer.catch(() => rendered.delete(key))
@@ -125,7 +135,7 @@ async function buffersOf(sampleRate: number, voice: VoiceParams): Promise<Record
 }
 
 /** Loads the voice and plays it, or null when `isWanted` changed its mind meanwhile. */
-export async function playVoice(ctx: AudioContext, voice: VoiceParams, side: () => Side, isWanted: () => boolean, onEnd: () => void): Promise<VoicePlayer | null> {
-  const buffers = await buffersOf(ctx.sampleRate, voice)
+export async function playVoice(ctx: AudioContext, lang: SpeechLang, voice: VoiceParams, side: () => Side, isWanted: () => boolean, onEnd: () => void): Promise<VoicePlayer | null> {
+  const buffers = await buffersOf(ctx, lang, voice)
   return isWanted() ? new VoicePlayer(ctx, buffers, side(), onEnd) : null
 }

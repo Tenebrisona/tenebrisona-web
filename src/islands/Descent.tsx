@@ -7,7 +7,7 @@ import type { TableEngine } from '../audio/TableEngine'
 import { SANITY_STOPS, sanityThreshold } from '../audio/table-rules'
 import type { SanityThreshold } from '../audio/table-rules'
 import type { Dictionary } from '../i18n/en'
-import { ARM, armAngle, fallAt, sanityAt } from '../lib/descent'
+import { fallAt, sanityAt } from '../lib/descent'
 import { createRecordRenderer } from './record-renderer'
 
 interface Props {
@@ -24,8 +24,7 @@ const SPEED = 0.18
 /** The promise of the app, seen and heard: the page falls, the Sanity falls with it, and the record becomes the eye. */
 export default function Descent({ texts, sanity, failed }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
-  const discRef = useRef<HTMLDivElement>(null)
-  const armRef = useRef<SVGGElement>(null)
+  const sceneRef = useRef<HTMLDivElement>(null)
   const countRef = useRef<HTMLSpanElement>(null)
   const engineRef = useRef<TableEngine | null>(null)
   const turnRef = useRef<Turn | null>(null)
@@ -45,7 +44,7 @@ export default function Descent({ texts, sanity, failed }: Props) {
   }, [fadeOut])
 
   useEffect(() => {
-    const [root, disc] = [rootRef.current!, discRef.current!]
+    const [root, scene] = [rootRef.current!, sceneRef.current!]
     const moves = matchMedia(MOVES)
     let undo = () => {}
 
@@ -55,17 +54,17 @@ export default function Descent({ texts, sanity, failed }: Props) {
       let record: ReturnType<typeof createRecordRenderer> | null = null
       let isGone = false
 
-      const resize = () => record?.resize(disc.clientWidth)
+      const resize = () => record?.resize(scene.clientWidth, scene.clientHeight)
       const emblem = new Image()
       emblem.src = '/emblem.webp'
       emblem.decode().then(() => {
         if (isGone) return
         record = createRecordRenderer(emblem)
-        disc.prepend(record.canvas)
+        scene.prepend(record.canvas)
         resize()
         record.draw(pose)
-        disc.classList.add('is-awake')
-        record.canvas.addEventListener('webglcontextlost', () => disc.classList.remove('is-awake'))
+        scene.classList.add('is-awake')
+        record.canvas.addEventListener('webglcontextlost', () => scene.classList.remove('is-awake'))
       }).catch(() => {
         // No WebGL: the still record of the page stays
       })
@@ -84,9 +83,6 @@ export default function Descent({ texts, sanity, failed }: Props) {
 
         const average = sanityAt(pose.fall)
         countRef.current!.textContent = String(average)
-        const skip = pose.fall > 1.4 && pose.fall < 2.6 ? Math.max(0, Math.sin(pose.time * 2.4) - 0.9) * 22 : 0
-        armRef.current!.setAttribute('transform', `translate(${ARM.x} ${ARM.y}) rotate(${armAngle(pose.fall) - skip})`)
-        armRef.current!.style.opacity = String(1 - Math.min(1, Math.max(0, (pose.fall - 2.1) / 0.5)))
         const next = sanityThreshold(average)
         if (next === thresholdRef.current) return
         thresholdRef.current = next
@@ -103,9 +99,9 @@ export default function Descent({ texts, sanity, failed }: Props) {
       })
       seeing.observe(root)
       const resizing = new ResizeObserver(resize)
-      resizing.observe(disc)
+      resizing.observe(scene)
       const follow = (e: PointerEvent) => {
-        const { left, top, width, height } = disc.getBoundingClientRect()
+        const { left, top, width, height } = scene.getBoundingClientRect()
         const clamp = (value: number) => Math.min(1, Math.max(-1, value))
         pointer.x = clamp((e.clientX - left - width / 2) / width)
         pointer.y = clamp((e.clientY - top - height / 2) / height)
@@ -118,7 +114,7 @@ export default function Descent({ texts, sanity, failed }: Props) {
         seeing.disconnect()
         resizing.disconnect()
         root.removeEventListener('pointermove', follow)
-        disc.classList.remove('is-awake')
+        scene.classList.remove('is-awake')
         record?.canvas.remove()
         record?.destroy()
       }
@@ -166,25 +162,15 @@ export default function Descent({ texts, sanity, failed }: Props) {
   return (
     <div className="descent" ref={rootRef} data-sanity={threshold}>
       <div className="descent-view">
+        <div className="descent-scene" ref={sceneRef} aria-hidden="true">
+          <span className="record-still"><img src="/emblem.webp" alt="" width="256" height="256" loading="lazy" /></span>
+        </div>
         <div className="descent-head">
           <h2 id="descent-title">{texts.title}</h2>
           <p>{texts.text}</p>
         </div>
-        <div className="record" ref={discRef} aria-hidden="true">
-          <span className="record-still"><img src="/emblem.webp" alt="" width="256" height="256" loading="lazy" /></span>
-          <svg className="record-arm" viewBox="-125 -125 250 250">
-            <g ref={armRef} transform={`translate(${ARM.x} ${ARM.y}) rotate(${armAngle(0)})`}>
-              <path className="arm-shade" d={`M-14 0H70Q86 0 ${ARM.length - 14} 6L${ARM.length} 0`} />
-              <path className="arm-tube" d={`M-14 0H70Q86 0 ${ARM.length - 14} 6L${ARM.length} 0`} />
-              <rect className="arm-weight" x="-22" y="-5" width="11" height="10" rx="2" />
-              <rect className="arm-head" x={ARM.length - 15} y="-3" width="17" height="8" rx="2" transform={`rotate(-20 ${ARM.length - 8} 2)`} />
-              <circle className="arm-pivot" r="8" />
-              <circle className="arm-pin" r="3" />
-            </g>
-          </svg>
-        </div>
         <div className="descent-state">
-          <p className="descent-count" aria-hidden="true"><span className="numeric" ref={countRef}>{SANITY_STOPS[0].value}</span><small>{sanity.title}</small></p>
+          <p className="descent-count" aria-hidden="true">{sanity.title} <span className="numeric" ref={countRef}>{SANITY_STOPS[0].value}</span></p>
           <ol>
             {SANITY_STOPS.map(({ threshold: id, value }) => (
               <li key={id} data-on={id === threshold || undefined}><strong>{sanity.stops[id]} <span className="numeric">{value}</span></strong><p>{sanity.hear[id]}</p></li>

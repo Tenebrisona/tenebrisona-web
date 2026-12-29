@@ -4,20 +4,20 @@ import '../../styles/home.css'
 import '../../styles/console.css'
 import '../../styles/descent.css'
 import '../../styles/demos.css'
+import '../../styles/stages.css'
 import { readFile } from 'node:fs/promises'
 import { getImage } from 'astro:assets'
-import { getEntry } from 'astro:content'
+import { getCollection } from 'astro:content'
 import screenEn from '../../assets/shots/en/live.png'
 import screenPt from '../../assets/shots/pt-br/live.png'
-import Dials from '../../components/Dials.astro'
 import Faq from '../../components/Faq.astro'
 import Lightbox from '../../components/Lightbox.astro'
 import Shot from '../../components/Shot.astro'
-import { GiBrokenSkull, GiPortal, GiMusicalScore, GiMicrophone, GiRun, GiSpellBook } from 'react-icons/gi'
+import { GiPortal, GiMusicalScore, GiRun, GiSpellBook } from 'react-icons/gi'
 import { PiWaveformFill } from 'react-icons/pi'
 import Seal from '../../components/Seal'
 import { APP_URL, LICENSE_URL, OG_IMAGE, RELEASES_URL, SITE } from '../../config/site'
-import { HTML_LANG, fill, langPaths, localPath, texts } from '../../i18n'
+import { HTML_LANG, langPaths, localPath, texts } from '../../i18n'
 import type { Lang } from '../../i18n'
 import AcousticRooms from '../../islands/AcousticRooms'
 import AudioConsole from '../../islands/AudioConsole'
@@ -28,7 +28,7 @@ import DownloadButton from '../../islands/DownloadButton'
 import FoundryBridge from '../../islands/FoundryBridge'
 import LiveTour from '../../islands/LiveTour'
 import SceneScore from '../../islands/SceneScore'
-import VoicePreview from '../../islands/VoicePreview'
+import VoiceMirror from '../../islands/VoiceMirror'
 import WhisperTable from '../../islands/WhisperTable'
 import { voiceParams } from '../../audio/voice/voice-chain'
 import Layout from '../../layouts/Layout.astro'
@@ -43,22 +43,26 @@ const t = texts(lang)
 const { hero, descent, console: table, pillars, faq, closing } = t.home
 const { release, stars } = await githubSnapshot()
 
-/** The voice whose knobs illustrate the Voice Creator. */
-const VOICE = 'deep-priest-of-innsmouth'
-const { voice } = JSON.parse(await readFile(`public/voices/${lang}/${VOICE}.json`, 'utf8')) as VoiceFile
-const voiceName = (await getEntry('packs', VOICE))!.data.name[lang]
+/** The voices of the site, the deepest first: it is the one that changes the phrase the most. */
+const FIRST_VOICE = 'deep-priest-of-innsmouth'
+const packs = await getCollection('packs', ({ data }) => data.kind === 'voice')
+const voices = await Promise.all(
+  packs.sort((a, b) => Number(b.id === FIRST_VOICE) - Number(a.id === FIRST_VOICE) || a.data.order - b.data.order).map(async ({ id, data }) => {
+    const { voice } = JSON.parse(await readFile(`public/voices/${lang}/${id}.json`, 'utf8')) as VoiceFile
+    return { name: data.name[lang], summary: data.summary[lang], params: voiceParams(voice) }
+  })
+)
 
 /** The screen of the session, for the tour. */
 const screen = lang === 'pt-br' ? screenPt : screenEn
 const SCREEN_SIZES = '(max-width: 40rem) 1000px, (min-width: 80rem) 76rem, 92vw'
 const live = await getImage({ src: screen, widths: [1200, 1824], sizes: SCREEN_SIZES, quality: 82 })
 
-type PillarId = Exclude<keyof typeof pillars, 'title' | 'live'>
+/** The ones with the same page of the book. Madness and the voice have a stage of their own. */
+type PillarId = Exclude<keyof typeof pillars, 'title' | 'live' | 'sanity' | 'voice'>
 const spreads: { id: PillarId; layout: string; icon: typeof GiRun; sizes: string; href?: string }[] = [
-  { id: 'sanity', layout: 'is-right', icon: GiBrokenSkull, sizes: '' },
   { id: 'scenes', layout: 'is-wide', icon: GiMusicalScore, sizes: '' },
   { id: 'chase', layout: 'is-chase', icon: GiRun, sizes: '' },
-  { id: 'voice', layout: 'is-left', icon: GiMicrophone, sizes: '', href: '/packs/' },
   { id: 'liber', layout: 'is-wide', icon: GiSpellBook, sizes: '(min-width: 80rem) 50rem, (min-width: 56rem) 62vw, 92vw' },
   { id: 'foundry', layout: 'is-right', icon: GiPortal, sizes: '', href: '/docs/foundry-vtt/' }
 ]
@@ -135,10 +139,19 @@ const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
       <p>{pillars.live.text}</p>
     </div>
     <LiveTour client:visible texts={pillars.live} image={{ src: live.src, srcSet: live.srcSet.attribute, sizes: SCREEN_SIZES, width: screen.width, height: screen.height }} />
+    <article class="stage is-madness">
+      <div class="stage-text">
+        <h3>{pillars.sanity.title}</h3>
+        <p>{pillars.sanity.text}</p>
+        <ul>{pillars.sanity.points.map((point) => <li>{point}</li>)}</ul>
+      </div>
+      <WhisperTable client:visible texts={pillars.sanity.whispers} failed={table.failed} />
+    </article>
     {spreads.map(({ id, layout, icon, sizes, href }, i) => {
       const pillar = pillars[id]
       return (
-        <article class={`pillar ${layout}`} data-art={id === 'chase' ? 'dusk' : id === 'voice' ? 'depths' : undefined}>
+        <>
+        <article class={`pillar ${layout}`} data-art={id === 'chase' ? 'dusk' : undefined}>
           <div class="pillar-text">
             <div class="pillar-head"><Seal icon={icon} seed={i * 2} isSmall /><h3>{pillar.title}</h3></div>
             <p>{pillar.text}</p>
@@ -146,15 +159,23 @@ const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
             {href && 'link' in pillar && <a class="pillar-link" href={localPath(lang, href)}>{pillar.link}</a>}
           </div>
           <figure>
-            {id === 'sanity' ? <WhisperTable client:visible texts={pillars.sanity.whispers} failed={table.failed} />
-              : id === 'chase' ? <ChaseLadder client:visible texts={table.chase} hint={pillars.chase.hint} failed={table.failed} />
+            {id === 'chase' ? <ChaseLadder client:visible texts={table.chase} hint={pillars.chase.hint} failed={table.failed} />
               : id === 'scenes' ? <SceneScore client:visible texts={pillars.scenes.score} mythos={table.mythos} failed={table.failed} />
               : id === 'foundry' ? <FoundryBridge client:visible texts={pillars.foundry.bridge} sanity={table.sanity} failed={table.failed} />
-              : id === 'voice'
-              ? <><Dials voice={voice} labels={t.packsPage.dials} label={fill(pillars.voice.alt, { name: voiceName })} /><figcaption>{voiceName}</figcaption><VoicePreview client:visible texts={t.voicePreview} name={voiceName} params={voiceParams(voice)} /></>
               : <div class="shelf"><Shot lang={lang} name="liber" alt={pillars.liber.alt} sizes={sizes} /><AcousticRooms client:visible texts={pillars.liber.rooms} failed={table.failed} /></div>}
           </figure>
         </article>
+        {id === 'chase' && (
+          <article class="stage is-voice">
+            <div class="stage-text">
+              <h3>{pillars.voice.title}</h3>
+              <div><p>{pillars.voice.text}</p><a class="pillar-link" href={localPath(lang, '/packs/')}>{pillars.voice.link}</a></div>
+            </div>
+            <VoiceMirror client:visible texts={t.voicePreview} lang={lang} voices={voices} />
+            <ul>{pillars.voice.points.map((point) => <li>{point}</li>)}</ul>
+          </article>
+        )}
+        </>
       )
     })}
   </section>

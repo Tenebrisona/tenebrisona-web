@@ -18,14 +18,33 @@ export function sanityAt(fall: number): number {
   return Math.round(a + (b - a) * (clamp(fall, LAST) - from))
 }
 
-/** Degrees of the arm over the record: the needle walks from the edge to the label, as a side plays. */
-export function armAngle(fall: number): number {
-  const [toCenter, length] = [Math.hypot(ARM.x, ARM.y), ARM.length]
-  const needle = 92 - 46 * (clamp(fall, LAST) / LAST)
-  const open = Math.acos((toCenter ** 2 + length ** 2 - needle ** 2) / (2 * toCenter * length))
-  // Rounded, because two engines may disagree about the last digits of an arc, and the page would not match itself
-  return Math.round((((Math.atan2(-ARM.y, -ARM.x) - open) * 180) / Math.PI) * 100) / 100
+interface Camera {
+  /** Where the hole of the record is, from the middle of the scene, in halves of its height. */
+  place: [number, number]
+  /** Radians from above: 0 looks straight down, and a quarter of a turn would be level with the record. */
+  tilt: number
+  /** In radii of the record. */
+  distance: number
+  zoom: number
 }
 
-/** Where the arm turns, and how long it is, in hundredths of the radius of the record. */
-export const ARM = { x: 110, y: -90, length: 116 } as const
+const LEVEL = 1.17
+const mix = (from: number, to: number, at: number) => from + (to - from) * at
+
+/** It starts beside the needle, and rises until it faces what the record became. `shape` is the width over the height. */
+export function cameraAt(fall: number, shape: number): Camera {
+  const at = clamp(fall / LAST, 1)
+  const rise = at * at * (3 - 2 * at)
+  // A tall screen has the text over and under the scene. A wide one has it at the left
+  const wide = clamp((shape - 0.8) / 0.5, 1)
+  const across = Math.min(shape, 1.9)
+  const aside = mix(0, across * 0.36, wide)
+  // The eye gets smaller before it leaves by the side, or goes under the text of a tall screen
+  const eyeZoom = Math.min(mix(Math.min(across * 2.3, 1.2), 2.1, wide), (shape - aside) * 2.4)
+  return {
+    place: [aside, mix(mix(0.08, -0.12, wide), mix(0.08, -0.04, wide), rise)],
+    tilt: LEVEL * (1 - rise),
+    distance: mix(2, 2.4, rise),
+    zoom: mix(mix(across * 1.75, 2.1, wide), eyeZoom, rise)
+  }
+}

@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { TableEngine } from '../src/audio/TableEngine'
 import { ACOUSTIC_IDS, acousticBars } from '../src/audio/acoustics'
@@ -102,6 +103,16 @@ describe('the table', () => {
     expect(ctx.state).toBe('running')
     // A value set directly on a gain that already plays would click
     expect(ctx.jumps).toEqual([])
+  })
+
+  it('has a file for each recording it plays, with its source', async () => {
+    const table = new TableEngine(new FakeContext() as unknown as AudioContext)
+    await table.prepare()
+    const asked = vi.mocked(fetch).mock.calls.map(([url]) => String(url).split('/').at(-1)!.split('?')[0])
+    const files = readdirSync('src/audio/recordings').filter((file) => file.endsWith('.mp3'))
+    const credits = readFileSync('src/audio/recordings/CREDITS.md', 'utf8')
+    for (const file of files) expect(credits).toContain(`\`${file}\``)
+    for (const file of asked) expect(files).toContain(file)
   })
 
   it('cuts everything in 50 ms with the Vacuum', () => {

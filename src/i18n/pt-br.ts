@@ -118,7 +118,7 @@ export const ptBr: Dictionary = {
     },
     console: {
       title: 'Experimente o horror agora',
-      lead: 'Uma mesinha tirada do app de verdade, com os mesmos sintetizadores, no seu navegador. Ponha os fones.',
+      lead: 'Uma mesinha tirada do app de verdade, com os mesmos sons, no seu navegador. Ponha os fones.',
       light: 'Acender o lampião',
       lightDetail: 'liga o som',
       unsupported: 'Este navegador não consegue tocar a mesa. Qualquer Chrome, Edge, Firefox ou Safari recente consegue.',
@@ -135,7 +135,7 @@ export const ptBr: Dictionary = {
       bed: {
         title: 'No gramofone',
         waltz: 'Uma valsa dos anos 1920',
-        cosmic: 'Drone cósmico',
+        cosmic: 'Ambiência inquieta',
         none: 'Silêncio'
       },
       sanity: {
@@ -166,9 +166,9 @@ export const ptBr: Dictionary = {
         holding: 'Tensão no ar',
         success: 'Sucesso',
         fail: 'Desastre',
-        hearHold: 'A música recua, e um coração acelera até você decidir.',
-        hearSuccess: 'Alívio. A música volta.',
-        hearFail: 'Silêncio, e então o sino.'
+        hearHold: 'A música recua, e um relógio e um coração se apressam até você decidir.',
+        hearSuccess: 'Um acorde se resolve, alguém solta o ar, e a música volta.',
+        hearFail: 'Silêncio, e então o baque e o sino.'
       },
       chase: {
         title: 'Perseguição',
@@ -179,10 +179,10 @@ export const ptBr: Dictionary = {
         escaped: 'Escaparam',
         caught: 'Foram pegos',
         hear: 'A trilha corre a {bpm} batidas por minuto. Com fones, quem persegue dá voltas em você.',
-        hearEscaped: 'Um longo suspiro.',
+        hearEscaped: 'O fôlego se espaça, até um último suspiro.',
         hearCaught: 'Ele os alcançou.'
       },
-      note: 'Tudo aqui é sintetizado no seu navegador. Nada é gravado e nada é enviado.',
+      note: 'Os efeitos são gravações do app, feitas com sons em domínio público. Só a valsa é sintetizada. Nada é enviado.',
       keysHint: 'Com o lampião aceso, as teclas mostradas nos botões funcionam como no app.'
     },
     pillars: {
@@ -252,7 +252,6 @@ export const ptBr: Dictionary = {
           'Um Criador de Vozes com tom, garganta, bolhas, eco, chiado de rádio e gravação de teste.',
           'Um bot seu do Discord toca a sessão no canal de voz, sem cabo virtual.'
         ],
-        alt: 'Os botões de uma voz deste site: {name}',
         link: 'Vozes prontas para importar'
       },
       liber: {
@@ -302,7 +301,7 @@ export const ptBr: Dictionary = {
       more: 'Ficou outra dúvida? Pergunte à comunidade',
       title: 'Antes que você pergunte',
       items: [
-        { question: 'Uso meus próprios arquivos MP3, WAV, FLAC ou OGG, ou preciso baixar pacotes?', answer: 'Os seus próprios arquivos. Traga MP3, WAV, FLAC, OGG, Opus, M4A, AAC ou WebM para a biblioteca, e os originais nunca mudam. Nenhum pacote é obrigatório: o app também sintetiza sussurros, drones, batimentos e outros efeitos, então ele toca até com a biblioteca vazia.' },
+        { question: 'Uso meus próprios arquivos MP3, WAV, FLAC ou OGG, ou preciso baixar pacotes?', answer: 'Os seus próprios arquivos. Traga MP3, WAV, FLAC, OGG, Opus, M4A, AAC ou WebM para a biblioteca, e os originais nunca mudam. Nenhum pacote é obrigatório: o app também traz sussurros, drones, batimentos e outros efeitos, então ele toca até com a biblioteca vazia.' },
         { question: 'Consome muita RAM ou CPU junto com o Foundry VTT e o Discord?', answer: 'Ele foi feito para dividir o computador. Músicas e ambientes longos são lidos do disco em partes, em vez de abertos inteiros na memória, e só os efeitos curtos ficam carregados. Não publicamos uma medição de RAM ou CPU, porque isso depende da cena e do computador, então experimente com o seu Foundry e o seu Discord abertos antes da sessão.' },
         { question: 'É gratuito mesmo? Exige conta ou internet, ou coleta dados?', answer: 'Sim, é gratuito e de código aberto, sob a licença Apache 2.0, sem versão paga. Não há conta nem coleta de dados, e as suas campanhas ficam no seu computador. A internet só é necessária para o que depende dela: o Discord, a busca de capas, os sons trazidos de um link e as versões novas.' },
         { question: 'Funciona em outros RPGs, como Delta Green, Vaesen, Ordem Paranormal, Kult ou Alien?', answer: 'Sim, para o som. A biblioteca, as cenas, os níveis de tensão, a perseguição e as vozes não dependem de regra nenhuma. O que é específico de Call of Cthulhu 7ª edição é o controle de Sanidade, com os surtos de loucura, e a leitura automática das fichas no Foundry, que precisa do sistema CoC7.' },
@@ -322,6 +321,9 @@ export const ptBr: Dictionary = {
   copy: { copy: 'Copiar', copied: 'Copiado', hash: 'Copiar o SHA-256 de {name}' },
 
   voicePreview: {
+    line: 'Meia-noite. Ao meu quarto me recolho. Meu Deus! E este morcego!',
+    source: 'De “O Morcego”, de Augusto dos Anjos (1912). Leitura de Leni para o LibriVox, em domínio público.',
+    choose: 'Quem fala através dela',
     label: 'Prévia da voz',
     hear: 'Ouvir voz',
     stop: 'Parar',
@@ -396,7 +398,7 @@ export const ptBr: Dictionary = {
     submit: 'Enviar seu pack ou voz da comunidade',
     voicesTitle: 'Vozes prontas para importar',
     voicesLead: 'Baixe o arquivo e abra Liber Azathoth > Criador de Vozes > Importar voz. Lá, tudo pode ser ajustado.',
-    voicePreviewNote: 'Na prévia, um sintetizador no seu navegador diz “Iä! Iä! Cthulhu fhtagn!” pelos mesmos efeitos do app. A interpretação fica por conta da sua voz.',
+    voicePreviewNote: 'Cada prévia é uma leitura de verdade, “{line}”, pelos mesmos efeitos do app. {source}',
     downloadVoice: 'Baixar voz',
     dials: {
       pitch_semitones: 'Tom',
@@ -413,7 +415,7 @@ export const ptBr: Dictionary = {
     preparing: 'Em preparação',
     listen: 'Ouvir um esboço',
     stopListening: 'Parar',
-    previewNote: 'O esboço é tocado pelos sintetizadores do app, no seu navegador. Não é uma gravação do pack.',
+    previewNote: 'O esboço usa os sons que vêm com o app. Não é uma gravação do pack.',
     license: 'Licença',
     credits: 'De',
     openPack: 'Abrir o pack',
