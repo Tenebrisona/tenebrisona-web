@@ -48,6 +48,14 @@ describe('releases', () => {
     // Installers only, and never the file of hashes
     expect(downloads).toBe(24)
   })
+  it('does not count the updates of the app as downloads', () => {
+    const count = (...files: [string, number][]) => summarize([release('v1.0.0', '2027-01-01', { assets: files.map(([name, downloads]) => asset(name, downloads)) })]).downloads
+    const [setup, portable, linux] = ['Tenebrisona.Setup.1.0.0.exe', 'Tenebrisona.1.0.0.exe', 'Tenebrisona-1.0.0.AppImage']
+    // Each system takes away its own updates, and the portable copy has none
+    expect(count([setup, 10], ['latest.yml', 4], [portable, 3], [linux, 5], ['latest-linux.yml', 1])).toBe(6 + 3 + 4)
+    // An update that failed halfway never becomes a negative number
+    expect(count([setup, 1], ['latest.yml', 9], [portable, 2])).toBe(2)
+  })
   it('offers a preview while there is nothing else', () => {
     const { latest } = summarize([release('v0.1.0-beta.1', '2027-01-01', { prerelease: true }), release('v0.2.0', '2027-01-02', { assets: [] })])
     expect(latest).toMatchObject({ version: '0.1.0-beta.1', isPrerelease: true })

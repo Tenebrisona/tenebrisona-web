@@ -94,7 +94,7 @@ export const ptBr: Dictionary = {
     hash: 'SHA-256',
     stars: 'Estrelas no GitHub: {count}',
     starsLabel: 'Estrelas no GitHub',
-    downloads: '{count} downloads',
+    downloads: '{count} downloads, sem contar atualizações',
     free: '100% livre e de código aberto (Apache 2.0)',
     smartScreenTitle: 'Aviso do Windows SmartScreen?',
     smartScreen: [

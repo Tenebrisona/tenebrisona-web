@@ -93,7 +93,7 @@ export const en = {
     hash: 'SHA-256',
     stars: 'GitHub stars: {count}',
     starsLabel: 'GitHub stars',
-    downloads: '{count} downloads',
+    downloads: '{count} downloads, updates not counted',
     free: '100% free and open source (Apache 2.0)',
     smartScreenTitle: 'Did Windows show a SmartScreen warning?',
     smartScreen: [
