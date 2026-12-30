@@ -36,6 +36,8 @@
   /* O texto se lê até com o olho atrás dele */
   .descent-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(4, 9, 10, 0.88), rgba(4, 9, 10, 0.5) 32%, transparent 55%); }
   .descent-head { grid-row: 1; grid-column: 1; align-self: start; }
+  /* O título cede a altura que o texto e o botão precisam: numa janela baixa, nada fica cortado embaixo */
+  .descent-head h2 { font-size: clamp(2rem, min(6.4vw, (100svh - 30rem) / 4), 6rem); }
   .descent-state { grid-row: 3; grid-column: 1; align-self: end; }
   .descent-count { display: block; color: var(--color-bone-dim); font-size: var(--text-l); }
   .descent-count .numeric { display: inline-block; min-width: 2ch; margin-left: 0.25rem; color: var(--sanity-normal); font-weight: 600; transition: color 200ms var(--ease-out); }
@@ -49,7 +51,7 @@
   @media (max-width: 55.99rem) {
     .descent { height: 340svh; }
     .descent-view { padding-block: 5.5rem 1.25rem; }
-    .descent-head h2 { max-width: 16ch; font-size: clamp(2.125rem, 9vw, 4rem); }
+    .descent-head h2 { max-width: 16ch; font-size: clamp(2.125rem, min(9vw, 8svh), 4rem); }
     .descent-head p { margin-top: 0.6rem; font-size: var(--text-l); }
     .descent-scene::after { background: linear-gradient(rgba(4, 9, 10, 0.8), transparent 34% 58%, rgba(4, 9, 10, 0.92) 82%); }
     .descent-state ol { margin-bottom: 1rem; }
