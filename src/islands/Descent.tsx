@@ -7,7 +7,7 @@ import type { TableEngine } from '../audio/TableEngine'
 import { SANITY_STOPS, sanityThreshold } from '../audio/table-rules'
 import type { SanityThreshold } from '../audio/table-rules'
 import type { Dictionary } from '../i18n/en'
-import { fallAt, recordFrame, sanityAt } from '../lib/descent'
+import { createRecordMotion, fallAt, recordStill, sanityAt } from '../lib/descent'
 import { createRecordFilm } from './record-film'
 
 interface Props {
@@ -52,7 +52,8 @@ export default function Descent({ texts, sanity, failed }: Props) {
 
     const start = () => {
       const canvas = filmRef.current!
-      const film = createRecordFilm(canvas, () => scene.classList.add('is-awake'))
+      const film = createRecordFilm(canvas, (isReady) => scene.classList.toggle('is-awake', isReady))
+      const move = createRecordMotion()
       const pointer = { x: 0, y: 0 }
       const drift = { x: 0, y: 0 }
       let progress = 0
@@ -62,7 +63,7 @@ export default function Descent({ texts, sanity, failed }: Props) {
         const goal = Math.min(1, Math.max(0, -top / Math.max(1, height - innerHeight)))
         progress += (goal - progress) * (1 - Math.exp(-dt / SETTLE_SECONDS))
         if (Math.abs(goal - progress) < 0.0005) progress = goal
-        film.draw(progress)
+        film?.draw(progress, dt, move(progress, dt))
         // Whoever looks leans a little, and the lamp is never still
         const eased = 1 - Math.exp(-dt / 0.3)
         drift.x += (pointer.x - drift.x) * eased
@@ -78,7 +79,7 @@ export default function Descent({ texts, sanity, failed }: Props) {
         engineRef.current?.setSanity(next)
       })
 
-      const resizing = new ResizeObserver(() => film.resize(scene.clientWidth, scene.clientHeight))
+      const resizing = new ResizeObserver(() => film?.resize(scene.clientWidth, scene.clientHeight))
       // The film is read some screens before it is seen, so that it is whole when the page gets there
       const nearing = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return
@@ -109,7 +110,7 @@ export default function Descent({ texts, sanity, failed }: Props) {
         resizing.disconnect()
         root.removeEventListener('pointermove', follow)
         scene.classList.remove('is-awake')
-        film.destroy()
+        film?.destroy()
       }
     }
 
@@ -157,8 +158,8 @@ export default function Descent({ texts, sanity, failed }: Props) {
       <div className="descent-view">
         <div className="descent-scene" ref={sceneRef} aria-hidden="true">
           <picture>
-            <source media="(max-aspect-ratio: 1/1)" srcSet={recordFrame('tall', 0)} type="image/webp" />
-            <img src={recordFrame('wide', 0)} alt="" width="1440" height="900" loading="lazy" decoding="async" />
+            <source media="(max-aspect-ratio: 1/1)" srcSet={recordStill('tall')} type="image/webp" />
+            <img src={recordStill('wide')} alt="" width="1440" height="900" loading="lazy" decoding="async" />
           </picture>
           <canvas ref={filmRef}></canvas>
         </div>
