@@ -19,6 +19,9 @@ interface Props {
 /** The same question of home.css. Without it, the four states are a list, and nothing moves. */
 const MOVES = '(prefers-reduced-motion: no-preference) and (min-height: 34rem)'
 
+/** Just enough to round the steps of a wheel. More than that, and the record trails behind the page. */
+const SETTLE_SECONDS = 0.03
+
 /** The promise of the app, seen and heard: the page falls, the Sanity falls with it, and the record breaks until something looks back. */
 export default function Descent({ texts, sanity, failed }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -57,7 +60,7 @@ export default function Descent({ texts, sanity, failed }: Props) {
       const loop = createFrameLoop((dt) => {
         const { top, height } = root.getBoundingClientRect()
         const goal = Math.min(1, Math.max(0, -top / Math.max(1, height - innerHeight)))
-        progress += (goal - progress) * (1 - Math.exp(-dt / 0.12))
+        progress += (goal - progress) * (1 - Math.exp(-dt / SETTLE_SECONDS))
         if (Math.abs(goal - progress) < 0.0005) progress = goal
         film.draw(progress)
         // Whoever looks leans a little, and the lamp is never still
@@ -76,12 +79,12 @@ export default function Descent({ texts, sanity, failed }: Props) {
       })
 
       const resizing = new ResizeObserver(() => film.resize(scene.clientWidth, scene.clientHeight))
-      // The film is read one screen before it is seen
+      // The film is read some screens before it is seen, so that it is whole when the page gets there
       const nearing = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return
         nearing.disconnect()
         resizing.observe(scene)
-      }, { rootMargin: '100% 0px' })
+      }, { rootMargin: '300% 0px' })
       nearing.observe(root)
       const seeing = new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting) loop.start()

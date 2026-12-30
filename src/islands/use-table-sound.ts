@@ -33,7 +33,7 @@ export function useTableSound(root: RefObject<HTMLElement | null>) {
   }, [root, stop])
 
   /** Call it inside the click. `setUp` runs when the engine is ready, and reads what was chosen meanwhile. */
-  const play = async (setUp: (engine: TableEngine) => void) => {
+  const play = async (setUp: (engine: TableEngine) => void | Promise<void>) => {
     if (!canPlay()) {
       setSound('failed')
       return
@@ -47,7 +47,7 @@ export function useTableSound(root: RefObject<HTMLElement | null>) {
       const { TableEngine } = await import('../audio/TableEngine')
       if (!hasTurn(turn)) return
       engine.current = new TableEngine(ctx)
-      setUp(engine.current)
+      await setUp(engine.current)
     } catch {
       if (!hasTurn(turn)) return
       stop()

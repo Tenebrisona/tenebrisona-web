@@ -235,7 +235,7 @@ export const en = {
       },
       scenes: {
         title: 'Scenes that react without a cut',
-        text: 'Bring the cello, the choir and the rain as separate layers. They start together and stay in step, and the Mythos Meter opens and closes each one. When the scene changes, the music waits for the bar and crosses to the next key without a clash.',
+        text: 'Bring the cello, the choir and the drums as separate layers. They start together and stay in step, and the Mythos Meter opens and closes each one. When the scene changes, the music waits for the bar and crosses to the next key without a clash.',
         points: [
           'Vertical stems by tension level, with ambiences and stings of their own.',
           'Crossfades on the bar, at a constant volume, that take the key into account.',
@@ -244,7 +244,7 @@ export const en = {
         score: {
           hear: 'Hear the scene',
           stop: 'Stop',
-          layers: { waltz: 'Waltz', drone: 'Low drone', heart: 'Heartbeat' },
+          layers: { cello: 'Cello', choir: 'Choir', drums: 'Drums' },
           open: 'open',
           closed: 'closed'
         }

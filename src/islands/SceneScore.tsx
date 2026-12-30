@@ -13,9 +13,9 @@ interface Props {
 }
 
 const LAYERS: readonly { id: ScoreLayer; opensAt: MythosLevel }[] = [
-  { id: 'heart', opensAt: 3 },
-  { id: 'drone', opensAt: 2 },
-  { id: 'waltz', opensAt: 1 }
+  { id: 'drums', opensAt: 3 },
+  { id: 'choir', opensAt: 2 },
+  { id: 'cello', opensAt: 1 }
 ]
 const LEVELS: readonly MythosLevel[] = [1, 2, 3]
 const NUMERALS = ['I', 'II', 'III']
@@ -26,21 +26,25 @@ export default function SceneScore({ texts, mythos, failed }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const levelRef = useRef<MythosLevel>(1)
   const [level, setLevel] = useState<MythosLevel>(1)
+  const [isRunning, setIsRunning] = useState(false)
   const { sound, engine, play, stop } = useTableSound(rootRef)
   const isPlaying = sound === 'on'
 
   const choose = (next: MythosLevel) => {
     levelRef.current = next
     setLevel(next)
-    engine.current?.setMythos(next)
+    engine.current?.setRitual(next)
   }
-  const start = () => void play((table) => {
-    table.setBed('waltz')
-    table.setMythos(levelRef.current)
-  })
+  const start = () => {
+    setIsRunning(false)
+    void play(async (table) => {
+      await table.playRitual(() => levelRef.current)
+      setIsRunning(true)
+    })
+  }
 
   return (
-    <div className="score" ref={rootRef} data-playing={isPlaying || undefined} data-level={level}>
+    <div className="score" ref={rootRef} data-playing={(isPlaying && isRunning) || undefined} data-level={level}>
       <div className="score-controls">
         <button type="button" className="button" aria-pressed={isPlaying} onClick={() => (isPlaying ? stop() : start())}>
           {isPlaying ? <PiStopFill aria-hidden /> : <PiPlayFill aria-hidden />} {isPlaying ? texts.stop : texts.hear}

@@ -40,6 +40,17 @@ CC0 1.0. Um efeito com uma fonte em outra licença não pode entrar.
 | `bout-phobia.mp3` | `phobia_01`, `phobia_02` | [giddster, “Bowing broken violin string 22 (tremolo)”](https://freesound.org/s/805599/)<br>[zombieallen, “Fiddle Hit”](https://freesound.org/s/725208/)<br>[Wigglesworth, “Clawing or Scratching at wood”](https://freesound.org/s/830466/) |
 | `bout-mania.mp3` | `mania_02`, `mania_01` | [Robo9418, “Pocket Watch Ticking Loop”](https://freesound.org/s/874974/)<br>[Teh_Bucket, “bodhran hits.wav”](https://freesound.org/s/521586/)<br>[USC Cinema / Sunset Editorial, “R28-22-Small Clock Ticking.wav”](https://archive.org/details/Red_Library_Machines_2)<br>[Anthousai, “writing - pen - wide 01.wav”](https://freesound.org/s/337087/)<br>[yzhamua, “Signature Writing Pencil”](https://freesound.org/s/134059/) |
 
+## Música
+
+As camadas saem da segunda metade de “Abyssal Choir and Percussion Theme Ritual Climax”, do Tenebrisona Cosmic Horror Pack, refeita em
+três partes com as mesmas notas e as mesmas gravações. O violoncelo e os tambores estão mais altos do que na mistura do pacote.
+
+| Arquivo | Camada | Fontes, todas em CC0 1.0 |
+| --- | --- | --- |
+| `ritual-cello.mp3` | Violoncelos e contrabaixo | [Versilian Studios, VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) |
+| `ritual-choir.mp3` | Coro e órgão | [DiArchangeli, “Choir.aif”](https://freesound.org/s/458144/)<br>[Versilian Studios, VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) |
+| `ritual-drums.mp3` | Tambores, tímpanos, gongo e prato | [Versilian Studios, VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) |
+
 ## Vozes
 
 Leituras voluntárias do LibriVox, que as entrega ao domínio público. Os dois textos também estão em domínio público.
