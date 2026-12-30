@@ -173,6 +173,8 @@ export const en = {
         title: 'Chase',
         lead: 'Something is behind them. Choose how far.',
         distances: { 5: 'Far', 4: 'Ahead', 3: 'On the trail', 2: 'Close', 1: 'At the heels' },
+        place: 'Where the chase is',
+        places: { foot: 'On foot', vehicle: 'By car', underground: 'Underground', cosmic: 'Cosmic' },
         bpm: '{bpm} BPM',
         distance: 'Distance {distance}',
         escaped: 'They escaped',
@@ -202,13 +204,27 @@ export const en = {
         title: 'The rules of madness, in the sound',
         text: 'Tenebrisona knows the Sanity rules of the 7th Edition. You click the loss, and it tracks the INT roll, the day’s total and the average of the group. As the table loses its mind, the music detunes, skips and sinks.',
         points: [
-          'The 10 bouts of madness of Table VII, each with its own sounds, until you end them.',
+          'The 10 bouts of madness of Table VII: each has its opening blow and what comes after, at its own pace, until you end it.',
           'Private whispers: a player reads a QR code, and only their headphones hear the voices.',
           'It works on the Wi-Fi of the house, and through Foundry VTT for those who play online.'
         ],
+        bouts: {
+          title: 'Hear the ten bouts of Table VII',
+          names: {
+            amnesia: { name: 'Amnesia', heard: 'A music box runs down, and the room goes under water.' },
+            psychosomatic: { name: 'Psychosomatic disability', heard: 'The chest wheezes, and the heart hurries.' },
+            violence: { name: 'Violence', heard: 'A chair breaks, and somebody sharpens a blade.' },
+            paranoia: { name: 'Paranoia', heard: 'A door opens by itself, and there are boots behind it.' },
+            significant: { name: 'Significant person', heard: 'Somebody you know is crying.' },
+            faint: { name: 'Faint', heard: 'A body falls once. Then, only breath and heart.' },
+            flee: { name: 'Flee in panic', heard: 'Running feet, and no air.' },
+            hysteria: { name: 'Hysteria', heard: 'Glass breaks, and the laughter does not end.' },
+            phobia: { name: 'Phobia', heard: 'A bow scrapes a broken string, and something claws at the wood.' },
+            mania: { name: 'Mania', heard: 'The clock does not stop, and neither does the pen.' }
+          }
+        },
         whispers: {
           label: 'Whose headphones you put on',
-          keeper: 'Keeper',
           start: 'Someone at this table hears voices. Put on the headphones of each one and find out who.',
           calm: '{name}: only the music. Try other headphones.',
           calmAfter: '{name}: only the music, suspecting nothing.',
@@ -238,8 +254,8 @@ export const en = {
         text: 'Chapter 7 chases have locations, obstacles and dice, and no time left for a playlist. Say how close the pursuer is: the score speeds up, closes in and circles the headphones.',
         points: [
           'Five distances, from 108 to 172 beats a minute.',
-          'Four terrains: on foot, 1920s vehicle, underground and cosmic.',
-          'If they escape, the music and the tension from before come back.'
+          'Four terrains, each with its own recordings: on foot, 1920s vehicle, underground and cosmic.',
+          'If they escape, a sigh, a cello, and the music and the tension from before come back.'
         ],
         hint: 'Touch a distance to hear it. It is worse with headphones.'
       },
@@ -279,21 +295,39 @@ export const en = {
       },
       foundry: {
         title: 'A bridge to Foundry VTT',
-        text: 'Mark the loss on the CoC7 sheet and the music breaks by itself. Pushed rolls, combat, chases and maps also reach the app, and the private whispers go back to the browser of the right player.',
-        points: [
-          'A free module for Foundry 12 to 14, exported by the app itself.',
-          'Buttons in your Journals that play a scene or start a chase.',
-          'The bridge listens only inside your computer, with a token.'
-        ],
+        logo: 'Foundry Virtual Tabletop, community content',
+        text: 'What happens on your map and on the CoC7 sheets sets off the sound of the table, and the private whispers go back to the browser of the right player. Try it here: each action plays what the app would play.',
         bridge: {
-          sheet: 'Sheet in Foundry VTT',
-          sanity: 'Sanity',
-          lose: 'Lose {loss} points',
-          again: 'Start again',
-          hear: 'Hear the music',
-          stop: 'Stop'
+          map: 'Map of an old house in Foundry VTT: a library, a door, and a well in the next room, with three tokens',
+          hint: 'Choose an action to see it on the map and hear it.',
+          heard: 'In Tenebrisona',
+          stop: 'Stop',
+          region: {
+            name: 'Region: whisper',
+            do: 'Take Armitage to the well',
+            undo: 'Bring Armitage back',
+            why: 'A Region of the map sets off a sound when a token enters, leaves or starts its turn there.',
+            heard: 'Only the headphones of Armitage hear the voices. The others go on with the waltz.',
+            left: 'Armitage left the Region, and the voices are gone.'
+          },
+          loss: {
+            do: 'Mark a loss of {loss} on the sheet',
+            undo: 'Give the Sanity back',
+            why: 'The card in the chat confirms what was sent, and resends the bout with another sound.',
+            sanity: 'Sanity',
+            sent: '✓ Loss sent to Tenebrisona'
+          },
+          macro: {
+            do: 'Click the Mythos III macro',
+            undo: 'Click the macro again',
+            why: 'Drag Scenes, effects, playlists and loops from the Keeper’s console to the macro bar or to a journal.',
+            heard: 'The drone and the heart come in under the music.',
+            left: 'The tension goes down, and only the music is left.'
+          }
         },
-        link: 'How to connect it'
+        more: 'The module is free, for Foundry VTT 12 to 14, and the app itself exports it. Regions need version 13. The bridge listens only inside your computer, with a token.',
+        link: 'How to connect it',
+        unofficial: 'Community module. Foundry Virtual Tabletop belongs to Foundry Gaming, LLC, which has no part in Tenebrisona and does not endorse it.'
       }
     },
     faq: {

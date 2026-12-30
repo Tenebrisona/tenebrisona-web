@@ -1,3 +1,4 @@
+import type { ChaseStyle } from './chase.types'
 import { SHORTEST_RAMP, safeRamp } from './table-rules'
 
 /**
@@ -7,13 +8,26 @@ import { SHORTEST_RAMP, safeRamp } from './table-rules'
  */
 const LOOP_SECONDS = {
   ambience: 40, drone: 43.7, heartbeat: 24.827583, hum: 26, whispersMid: 16, whispersPanic: 13.8,
-  tension: 14.545458, chasePulse: 14.545458, chasePursuer: 14.545458
+  tension: 14.545458, chasePulse: 14.545458, chasePursuer: 14.545458,
+  chasePulseVehicle: 14.545458, chasePursuerVehicle: 14.545458, chasePulseUnderground: 14.545458, chasePursuerUnderground: 14.545458,
+  chasePulseCosmic: 15.909083, chasePursuerCosmic: 14.545458
 } as const
 const LOOP_START = 0.15
 
 export type LoopId = keyof typeof LOOP_SECONDS
-export type ShotId = 'success' | 'failure' | 'escape' | 'caught'
+/** The bouts of madness of Table VII, in its order: the blow that opens each one, and a sound that comes after it. */
+export const BOUTS = ['amnesia', 'psychosomatic', 'violence', 'paranoia', 'significant', 'faint', 'flee', 'hysteria', 'phobia', 'mania'] as const
+export type BoutId = (typeof BOUTS)[number]
+export type ShotId = 'success' | 'failure' | 'escape' | 'caught' | 'caughtVehicle' | 'caughtUnderground' | 'caughtCosmic' | `bout${Capitalize<BoutId>}`
 export type RecordingId = LoopId | ShotId
+
+/** What each place of the chase plays. The escape is the same in all of them. */
+export const CHASE_SOUNDS = {
+  foot: { pulse: 'chasePulse', pursuer: 'chasePursuer', caught: 'caught' },
+  vehicle: { pulse: 'chasePulseVehicle', pursuer: 'chasePursuerVehicle', caught: 'caughtVehicle' },
+  underground: { pulse: 'chasePulseUnderground', pursuer: 'chasePursuerUnderground', caught: 'caughtUnderground' },
+  cosmic: { pulse: 'chasePulseCosmic', pursuer: 'chasePursuerCosmic', caught: 'caughtCosmic' }
+} as const satisfies Record<ChaseStyle, { pulse: LoopId; pursuer: LoopId; caught: ShotId }>
 
 /** Beats a minute of the recordings of the chase, at their own speed. */
 export const CHASE_RECORDED_BPM = 132
@@ -46,6 +60,8 @@ export interface RecordingHandle {
   stop(fadeSeconds?: number): void
   /** 1 is the speed of the recording. */
   setSpeed(speed: number, seconds: number): void
+  /** Called when a sound that plays once is over by itself. */
+  onEnd?: () => void
 }
 
 interface Options {
@@ -73,12 +89,15 @@ export function playRecording(ctx: BaseAudioContext, destination: AudioNode, id:
     const seconds = id in LOOP_SECONDS ? LOOP_SECONDS[id as LoopId] : null
     source = new AudioBufferSourceNode(ctx, { buffer, playbackRate: pace, ...(seconds && { loop: true, loopStart: LOOP_START, loopEnd: LOOP_START + seconds }) })
     source.connect(fade)
-    source.onended = () => fade.disconnect()
+    source.onended = () => {
+      fade.disconnect()
+      if (!isOver) handle.onEnd?.()
+    }
     source.start(ctx.currentTime, seconds ? LOOP_START : 0)
     move(fade.gain, level, fadeIn)
   }).catch(() => fade.disconnect())
 
-  return {
+  const handle: RecordingHandle = {
     setSpeed(next, seconds) {
       pace = next
       if (source && !isOver) move(source.playbackRate, next, seconds)
@@ -94,4 +113,5 @@ export function playRecording(ctx: BaseAudioContext, destination: AudioNode, id:
       source.stop(ctx.currentTime + safeRamp(fadeSeconds) + 0.02)
     }
   }
+  return handle
 }

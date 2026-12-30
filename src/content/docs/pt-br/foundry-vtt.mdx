@@ -6,14 +6,16 @@ keywords: [CoC7, módulo, token, Forge, journal, ponte]
 ---
 A ponte funciona entre dois programas no computador do Guardião. O módulo é gratuito e vem dentro do app.
 
-Ele precisa do Foundry 12 a 14, com o sistema CoC7. O CoC7 9.2 exige o Foundry 13.
+Ele precisa do Foundry VTT 12 a 14, com o sistema CoC7. O CoC7 9.2 exige o Foundry VTT 13.
 
 ## Instalar
 
 1. No Tenebrisona, abra as **Configurações**, ligue a ponte do VTT e escolha **Copiar token**.
 2. Escolha **Exportar módulo Foundry VTT** e salve na pasta `Data/modules` do Foundry. Reinicie o Foundry.
-3. No seu mundo, ative o módulo **Tenebrisona**. Em **Configurar ajustes**, cole o token e marque **Ligar ao Tenebrisona**.
+3. No seu mundo, ative o módulo **Tenebrisona**. Em **Configurar ajustes**, abra **Configurar ponte e elenco**, cole o token e marque **Ligar ao Tenebrisona**.
 4. Olhe as Configurações do app: aparece **Conectado**, com as versões.
+
+Essa janela mostra por que a ponte não conecta e abre uma investigação do app. Nela você também diz quem é cada ficha: um investigador que já existe, um novo ou ninguém.
 
 Para atualizar, exporte o módulo de novo por cima do antigo e reinicie o Foundry.
 
@@ -41,7 +43,7 @@ Cada um tem o seu ajuste. Nada do que você faz no Tenebrisona muda as fichas do
 
 Na configuração de um mapa, escolha a cena e o nível que começam quando ele é ativado.
 
-Em um Journal, escreva uma destas linhas, e ela vira um botão só para você:
+Em um Journal, o menu **Tenebrisona** do editor escreve o botão para você. Também dá para escrever uma destas linhas:
 
 ```text
 @Tenebrisona[scene:O Porão]{Descer}
@@ -50,6 +52,21 @@ Em um Journal, escreva uma destas linhas, e ela vira um botão só para você:
 @Tenebrisona[chase:foot:3]
 @Tenebrisona[chase:end:escaped]
 ```
+
+## Regiões
+
+No Foundry VTT 13 ou mais novo, adicione a uma Região do mapa o comportamento **Tenebrisona: Gatilho Sonoro**. Quando um token entra, sai ou começa o turno ali, ele toca uma Cena ou um efeito, liga o Vácuo ou o Modo Diálogo, ou sussurra só para o jogador do token.
+
+## Console do Guardião
+
+O botão com as máscaras, nos controles de tokens, abre o console. Ele tem três abas: **Palco**, **Tensão & Fuga** e **Elenco & Loucura**. Arraste dele uma Cena, um efeito, uma playlist ou um loop para a barra de macros ou para um Journal.
+
+| Atalho | O que faz |
+|---|---|
+| `Alt+Shift+K` | Abre ou fecha o console |
+| `Alt+Shift+Q`, `W`, `E` | Mythos I, II e III |
+| `Alt+Shift+V` | Vácuo |
+| `Alt+Shift+0` | Para tudo |
 
 ## Sussurros para quem joga on-line
 

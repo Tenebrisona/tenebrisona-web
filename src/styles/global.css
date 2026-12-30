@@ -168,6 +168,7 @@ button, input { font: inherit; }
   text-decoration: none;
   transition: color var(--time-fast), border-color var(--time-fast);
 }
+@media (min-width: 62.01rem) and (max-width: 70rem) { .site-nav { gap: 0; } .site-nav a:not(.icon-link) { padding-inline: 0.5rem; white-space: nowrap; } }
 .site-nav a:hover { color: var(--color-lamp); }
 .site-nav a[aria-current] { border-color: var(--color-lamp); color: var(--color-bone-bright); }
 /* Baixar vira botão onde a página não tem o seu: em todas, menos no alto da inicial */

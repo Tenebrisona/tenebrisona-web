@@ -51,6 +51,6 @@ The same workflow looks for a new release of the app every 15 minutes, and publi
 
 ## License
 
-The code is under [Apache-2.0](LICENSE). The voices are CC0. Icons from [Game-icons.net](https://game-icons.net) (CC BY 3.0) and [Phosphor](https://phosphoricons.com) (MIT). IM Fell English and Source Sans 3 are under the OFL. Aon Cari Celtic is by Cari Buziak.
+The code is under [Apache-2.0](LICENSE). The voices are CC0. Icons from [Game-icons.net](https://game-icons.net) (CC BY 3.0) and [Phosphor](https://phosphoricons.com) (MIT). IM Fell English and Source Sans 3 are under the OFL. Aon Cari Celtic is by Cari Buziak. The scenes of the home page use CC0 objects from [Poly Haven](https://polyhaven.com), and the Foundry VTT logo belongs to Foundry Gaming, LLC: both are in [`src/assets/CREDITS.md`](src/assets/CREDITS.md).
 
 This website uses trademarks and/or copyrights owned by Chaosium Inc/Moon Design Publications LLC, which are used under Chaosium Inc's [Fan Material Policy](https://www.chaosium.com/fan-material-policy/). We are expressly prohibited from charging you to use or access this content. This website is not published, endorsed, or specifically approved by Chaosium Inc. For more information about Chaosium Inc's products, please visit [www.chaosium.com](https://www.chaosium.com).
