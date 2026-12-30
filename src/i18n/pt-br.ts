@@ -236,7 +236,7 @@ export const ptBr: Dictionary = {
       },
       scenes: {
         title: 'Cenas que reagem sem corte',
-        text: 'Traga o violoncelo, o coro e a chuva em camadas separadas. Elas começam juntas e seguem no mesmo passo, e o Mythos Meter abre e fecha cada uma. Quando a cena muda, a música espera o compasso e passa para o outro tom sem choque.',
+        text: 'Traga o violoncelo, o coro e os tambores em camadas separadas. Elas começam juntas e seguem no mesmo passo, e o Mythos Meter abre e fecha cada uma. Quando a cena muda, a música espera o compasso e passa para o outro tom sem choque.',
         points: [
           'Camadas verticais por nível de tensão, com ambientes e stings próprios.',
           'Transições no compasso, com volume constante, que levam o tom em conta.',
@@ -245,7 +245,7 @@ export const ptBr: Dictionary = {
         score: {
           hear: 'Ouvir a cena',
           stop: 'Parar',
-          layers: { waltz: 'Valsa', drone: 'Drone grave', heart: 'Coração' },
+          layers: { cello: 'Violoncelo', choir: 'Coro', drums: 'Tambores' },
           open: 'aberta',
           closed: 'fechada'
         }

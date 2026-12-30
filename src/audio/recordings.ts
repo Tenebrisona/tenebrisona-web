@@ -10,7 +10,8 @@ const LOOP_SECONDS = {
   ambience: 40, drone: 43.7, heartbeat: 24.827583, hum: 26, whispersMid: 16, whispersPanic: 13.8,
   tension: 14.545458, chasePulse: 14.545458, chasePursuer: 14.545458,
   chasePulseVehicle: 14.545458, chasePursuerVehicle: 14.545458, chasePulseUnderground: 14.545458, chasePursuerUnderground: 14.545458,
-  chasePulseCosmic: 15.909083, chasePursuerCosmic: 14.545458
+  chasePulseCosmic: 15.909083, chasePursuerCosmic: 14.545458,
+  ritualCello: 40, ritualChoir: 40, ritualDrums: 40
 } as const
 const LOOP_START = 0.15
 
@@ -51,6 +52,9 @@ export function loadSound(ctx: BaseAudioContext, url: string): Promise<AudioBuff
   return buffer
 }
 
+/** Reads one sound, and fails if it cannot be read. */
+export const readRecording = (ctx: BaseAudioContext, id: RecordingId): Promise<AudioBuffer> => loadSound(ctx, urlOf(id))
+
 /** Reads what comes next, so that it answers at once. */
 export const prepareRecordings = async (ctx: BaseAudioContext, ids: readonly RecordingId[]): Promise<void> => {
   await Promise.allSettled(ids.map((id) => loadSound(ctx, urlOf(id))))
@@ -68,10 +72,12 @@ interface Options {
   level?: number
   speed?: number
   fadeIn?: number
+  /** When to start, for sounds that go together. */
+  at?: number
 }
 
 /** Plays a recording as soon as it is read, unless it was stopped before that. A loop goes on until it is stopped. */
-export function playRecording(ctx: BaseAudioContext, destination: AudioNode, id: RecordingId, { level = 1, speed = 1, fadeIn = SHORTEST_RAMP }: Options = {}): RecordingHandle {
+export function playRecording(ctx: BaseAudioContext, destination: AudioNode, id: RecordingId, { level = 1, speed = 1, fadeIn = SHORTEST_RAMP, at = 0 }: Options = {}): RecordingHandle {
   const fade = new GainNode(ctx, { gain: 0 })
   fade.connect(destination)
   let source: AudioBufferSourceNode | null = null
@@ -93,7 +99,7 @@ export function playRecording(ctx: BaseAudioContext, destination: AudioNode, id:
       fade.disconnect()
       if (!isOver) handle.onEnd?.()
     }
-    source.start(ctx.currentTime, seconds ? LOOP_START : 0)
+    source.start(Math.max(at, ctx.currentTime), seconds ? LOOP_START : 0)
     move(fade.gain, level, fadeIn)
   }).catch(() => fade.disconnect())
 

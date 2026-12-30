@@ -1,7 +1,7 @@
 import { RECORD_FRAMES, readingOrder, recordFrame } from '../lib/descent'
 import type { RecordShape } from '../lib/descent'
 
-const AT_ONCE = 4
+const AT_ONCE = 8
 
 /** The film of the record. The page is its projector: `draw` shows any point of it, from 0 to 1. */
 export function createRecordFilm(canvas: HTMLCanvasElement, onFirst: () => void) {

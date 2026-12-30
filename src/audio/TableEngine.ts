@@ -3,7 +3,7 @@ import { ACOUSTICS, ACOUSTIC_STAGES } from './acoustics'
 import type { AcousticId } from './acoustics'
 import type { ChaseDistance, ChaseStyle } from './chase.types'
 import { createLimiter } from './limiter'
-import { CHASE_RECORDED_BPM, CHASE_SOUNDS, playRecording, prepareRecordings } from './recordings'
+import { CHASE_RECORDED_BPM, CHASE_SOUNDS, playRecording, prepareRecordings, readRecording } from './recordings'
 import type { BoutId, RecordingHandle, RecordingId } from './recordings'
 import { CHASE_SPOTS, SANITY_SOUNDS, VACUUM_SECONDS, chaseBpm, safeRamp } from './table-rules'
 import type { Bed, MythosLevel, SanityThreshold } from './table-rules'
@@ -21,6 +21,9 @@ const BED_LEVEL: Record<Exclude<Bed, 'none'>, number> = { waltz: 0.95, cosmic: 1
 const LEVEL = { drone: 0.6, heartbeat: 0.7, hum: 0.12, whispersMid: 0.8, whispersPanic: 0.8, tension: 0.8, success: 0.8, failure: 0.9, chase: 0.8, outcome: 0.85, bout: 0.9 } as const
 /** The clock and the heart of the tension hurry, up to this speed, in these seconds. */
 const TENSION = { speed: 1.3, seconds: 13 }
+/** The layers of the ritual, in the order that the Mythos Meter opens them. */
+const RITUAL = ['ritualCello', 'ritualChoir', 'ritualDrums'] as const
+const RITUAL_LEVEL = 0.95
 /** Between the silence of a disaster and its blow. */
 const DISASTER_WAIT_MS = 900
 const DISASTER_MUSIC_WAIT_MS = 4500
@@ -41,10 +44,10 @@ interface Chase {
 
 /**
  * The sound of the mini-table: the same graph of the app, reduced to one screen, with the same recordings.
- * Only the waltz and the dust of its record are synthesized.
+ * Only the waltz and the dust of its record are synthesized. The ritual is a piece of the Cosmic Horror Pack.
  *
  *   bed → low-pass → wow → skips → echo → bass → acoustics → duck ┐
- *   drone, heart, chase, whispers ────────────────────────────────┴ gate → master → limiter → analyser → out
+ *   drone, heart, chase, whispers, ritual ────────────────────────┴ gate → master → limiter → analyser → out
  *   stings and residual hum ────────────────────────────────────────────────┘
  *
  * The AudioContext belongs to the page (page-audio.ts). Every change of gain is a ramp, so
@@ -65,6 +68,7 @@ export class TableEngine {
   private readonly swing: OscillatorNode
   private volume = 1
   private isMuted = false
+  private isGone = false
 
   private bed: { kind: Bed; handles: SoundHandle[]; level: GainNode } | null = null
   private threshold: SanityThreshold = 'normal'
@@ -81,6 +85,7 @@ export class TableEngine {
   private chase: Chase | null = null
   private chaseStyle: ChaseStyle = 'foot'
   private bout: RecordingHandle | null = null
+  private ritual: { layers: RecordingHandle[]; levels: GainNode[] } | null = null
   private readonly timers = new Set<ReturnType<typeof setTimeout>>()
 
   constructor(readonly ctx: AudioContext) {
@@ -204,6 +209,20 @@ export class TableEngine {
     }
   }
 
+  /** The three layers of the ritual start together and never stop. The level only opens and closes them. */
+  async playRitual(levelNow: () => MythosLevel): Promise<void> {
+    await Promise.all(RITUAL.map((id) => readRecording(this.ctx, id)))
+    if (this.isGone || this.ritual) return
+    const at = this.ctx.currentTime + 0.05
+    const levels = RITUAL.map((_, i) => new GainNode(this.ctx, { gain: levelNow() > i ? 1 : 0 }))
+    for (const level of levels) level.connect(this.gate)
+    this.ritual = { levels, layers: RITUAL.map((id, i) => playRecording(this.ctx, levels[i], id, { level: RITUAL_LEVEL, fadeIn: 0.3, at })) }
+  }
+
+  setRitual(level: MythosLevel): void {
+    this.ritual?.levels.forEach(({ gain }, i) => this.ramp(gain, level > i ? 1 : 0, level > i ? 0.8 : 1.6))
+  }
+
   setVacuum(isOn: boolean): void {
     if (isOn === (this.hum !== null)) return
     this.ramp(this.gate.gain, isOn ? 0 : 1, isOn ? VACUUM_SECONDS : 2)
@@ -301,11 +320,12 @@ export class TableEngine {
 
   /** Everything fades out and lets go of its nodes. The context stays, for whoever plays next. */
   async destroy(): Promise<void> {
+    this.isGone = true
     this.clearTimers()
     this.ramp(this.master.gain, 0, 0.25)
     await new Promise((resolve) => setTimeout(resolve, 320))
     this.skips.stop()
-    const sounds = [...(this.bed?.handles ?? []), this.whispers, this.privateWhispers, this.omen, this.encounter, this.hum, this.heart, this.bout, this.chase?.pulse, this.chase?.pursuer]
+    const sounds = [...(this.bed?.handles ?? []), this.whispers, this.privateWhispers, this.omen, this.encounter, this.hum, this.heart, this.bout, ...(this.ritual?.layers ?? []), this.chase?.pulse, this.chase?.pursuer]
     for (const sound of sounds) sound?.stop(0)
     this.chase?.orbit.stop()
     this.swing.stop()

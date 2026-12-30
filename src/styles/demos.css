@@ -35,8 +35,8 @@
 .pillar .score-layers li { padding: 0; }
 .pillar .score-layers li::before { content: none; }
 .layer { --layer: var(--color-lamp); position: relative; height: clamp(6rem, 11vw, 9rem); overflow: hidden; }
-.layer.is-drone { --layer: var(--accent-verdigris); }
-.layer.is-heart { --layer: var(--sanity-broken); }
+.layer.is-choir { --layer: var(--accent-verdigris); }
+.layer.is-drums { --layer: var(--sanity-broken); }
 .layer + .layer { border-top: 1px solid var(--line-soft); }
 .layer > p { position: absolute; z-index: 1; inset: 0 auto 0 0; display: grid; align-content: center; width: calc(max(var(--gutter), 50vw - var(--page) / 2) + 17rem); padding-left: max(var(--gutter), 50vw - var(--page) / 2); background: linear-gradient(to right, var(--backdrop) 78%, transparent); }
 .layer strong { color: var(--color-bone-bright); font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 400; line-height: 1.1; }
@@ -45,10 +45,10 @@
 .layer::after { content: ''; position: absolute; top: 50%; right: 0; left: 0; height: 1px; background: var(--layer); opacity: 0.35; }
 .layer-track { height: 100%; opacity: 0.4; transform: scaleY(0.03); transition: transform 900ms var(--ease-out), opacity 900ms var(--ease-out); }
 .layer[data-open] .layer-track { opacity: 1; transform: none; }
-.layer svg { display: block; width: max(200vw, 150rem); height: 100%; }
+.layer svg { display: block; width: max(400vw, 300rem); height: 100%; }
 .layer path { fill: none; stroke: var(--layer); stroke-width: 2.5; }
 @media (prefers-reduced-motion: no-preference) {
-  .layer svg { animation: run 14s linear infinite paused; }
+  .layer svg { animation: run 40s linear infinite paused; }
   .score[data-playing] .layer svg { animation-play-state: running; }
 }
 @media (prefers-reduced-motion: reduce) { .layer-track { transition: none; } }
