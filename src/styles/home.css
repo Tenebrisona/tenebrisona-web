@@ -48,6 +48,13 @@
 .download-facts a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; color: var(--color-bone); }
 .download-facts svg { color: var(--color-lamp); }
 
+/* A abertura do app: tudo escuro até o olho se abrir, e o texto entra com o eclipse. As opacidades vêm do relógio da cena */
+.is-opening .hero-art picture { opacity: 0; }
+.is-opening .cosmic-eye { transition-duration: 300ms; }
+.is-opening .hero-text { pointer-events: none; }
+.is-opening .hero h1 { opacity: var(--title-in, 0); }
+.is-opening .hero-text > :not(h1) { opacity: var(--text-in, 0); }
+
 .smartscreen { position: relative; color: var(--color-bone); font-size: var(--text-m); }
 .smartscreen summary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; cursor: pointer; list-style: none; text-decoration: underline; text-decoration-color: var(--line-control); text-underline-offset: 0.25em; }
 .smartscreen summary::-webkit-details-marker { display: none; }
@@ -152,6 +159,7 @@
 }
 @keyframes pass { to { transform: scale(1.6); } }
 /* A página abre os olhos. No fim não sobra recorte nenhum */
+@media (prefers-reduced-motion: no-preference) { :is(.is-opening, .is-opened) .hero-art { animation-name: pass-dim, none; } }
 @keyframes eyelid { from { clip-path: ellipse(75% 0.5% at 50% 34%); } to { clip-path: ellipse(130% 125% at 50% 34%); } }
 @keyframes pass-dim { to { opacity: 0.2; } }
 @keyframes eclipse { from { background-size: 100% 100%, max(190vw, 170rem) auto; } to { background-size: 100% 100%, max(100vw, 90rem) auto; } }

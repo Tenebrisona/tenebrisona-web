@@ -6,14 +6,16 @@ keywords: [CoC7, module, token, Forge, journal, bridge]
 ---
 The bridge works between two programs on the Keeper's computer. The module is free and comes inside the app.
 
-It needs Foundry 12 to 14, with the CoC7 system. CoC7 9.2 asks for Foundry 13.
+It needs Foundry VTT 12 to 14, with the CoC7 system. CoC7 9.2 asks for Foundry VTT 13.
 
 ## Install
 
 1. In Tenebrisona, open **Settings**, turn on the VTT bridge and choose **Copy token**.
 2. Choose **Export Foundry VTT module** and save it in the `Data/modules` folder of Foundry. Restart Foundry.
-3. In your world, activate the **Tenebrisona** module. In **Configure Settings**, paste the token and mark the connection to Tenebrisona.
+3. In your world, activate the **Tenebrisona** module. In **Configure Settings**, open **Set up bridge and cast**, paste the token and mark the connection to Tenebrisona.
 4. Look at the Settings of the app: it says **Connected**, with the versions.
+
+That window shows why the bridge does not connect, and opens an investigation of the app. There you also say who each sheet is: an investigator that exists, a new one or nobody.
 
 To update, export the module again over the old one and restart Foundry.
 
@@ -41,7 +43,7 @@ Each has its own switch. Nothing you do in Tenebrisona changes the sheets in Fou
 
 In the configuration of a map, choose the scene and the level that start when it is activated.
 
-In a Journal, write one of these, and it becomes a button only for you:
+In a Journal, the **Tenebrisona** menu of the editor writes the button for you. You can also write one of these:
 
 ```text
 @Tenebrisona[scene:The Cellar]{Go down}
@@ -51,10 +53,25 @@ In a Journal, write one of these, and it becomes a button only for you:
 @Tenebrisona[chase:end:escaped]
 ```
 
+## Regions
+
+On Foundry VTT 13 or newer, add the **Tenebrisona: Sound Trigger** behavior to a Region of the map. When a token enters, leaves or starts its turn there, it plays a Scene or an effect, turns on the Vacuum or Dialogue mode, or whispers only to the player of the token.
+
+## Keeper’s console
+
+The button with the masks, in the token controls, opens the console. It has three tabs: **Stage**, **Tension & Chase** and **Cast & Madness**. Drag a Scene, an effect, a playlist or a loop from it to the macro bar or to a Journal.
+
+| Keys | What they do |
+|---|---|
+| `Alt+Shift+K` | Opens or closes the console |
+| `Alt+Shift+Q`, `W`, `E` | Mythos I, II and III |
+| `Alt+Shift+V` | Vacuum |
+| `Alt+Shift+0` | Stops everything |
+
 ## Whispers for those who play online
 
 Private bouts and whispers play in the browser of the owner of the character. Each player must click once on the Foundry page after opening it, or the browser keeps silent.
 
 > The bridge is tested by automated programs, and not yet in many real tables. If something does not match, [tell us](https://github.com/Tenebrisona/tenebrisona-app/issues) your versions of Foundry and CoC7.
 
-The [full guide of the module](https://github.com/Tenebrisona/tenebrisona-app/tree/main/integrations/foundry-tenebrisona), with the macros, is in Portuguese.
+The [full guide of the module](https://github.com/Tenebrisona/tenebrisona-app/tree/main/integrations/foundry-tenebrisona) also has the macros.

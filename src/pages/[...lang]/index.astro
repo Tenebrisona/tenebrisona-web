@@ -13,7 +13,7 @@ import screenPt from '../../assets/shots/pt-br/live.png'
 import Faq from '../../components/Faq.astro'
 import Lightbox from '../../components/Lightbox.astro'
 import Shot from '../../components/Shot.astro'
-import { GiPortal, GiMusicalScore, GiRun, GiSpellBook } from 'react-icons/gi'
+import { GiMusicalScore, GiRun, GiSpellBook } from 'react-icons/gi'
 import { PiWaveformFill } from 'react-icons/pi'
 import Seal from '../../components/Seal'
 import { APP_URL, LICENSE_URL, OG_IMAGE, RELEASES_URL, SITE } from '../../config/site'
@@ -23,6 +23,7 @@ import AcousticRooms from '../../islands/AcousticRooms'
 import AudioConsole from '../../islands/AudioConsole'
 import ChaseLadder from '../../islands/ChaseLadder'
 import CosmicEye from '../../islands/CosmicEye'
+import BoutList from '../../islands/BoutList'
 import Descent from '../../islands/Descent'
 import DownloadButton from '../../islands/DownloadButton'
 import FoundryBridge from '../../islands/FoundryBridge'
@@ -58,13 +59,12 @@ const screen = lang === 'pt-br' ? screenPt : screenEn
 const SCREEN_SIZES = '(max-width: 40rem) 1000px, (min-width: 80rem) 76rem, 92vw'
 const live = await getImage({ src: screen, widths: [1200, 1824], sizes: SCREEN_SIZES, quality: 82 })
 
-/** The ones with the same page of the book. Madness and the voice have a stage of their own. */
-type PillarId = Exclude<keyof typeof pillars, 'title' | 'live' | 'sanity' | 'voice'>
-const spreads: { id: PillarId; layout: string; icon: typeof GiRun; sizes: string; href?: string }[] = [
+/** The ones with the same page of the book. Madness, the voice and Foundry VTT have a stage of their own. */
+type PillarId = Exclude<keyof typeof pillars, 'title' | 'live' | 'sanity' | 'voice' | 'foundry'>
+const spreads: { id: PillarId; layout: string; icon: typeof GiRun; sizes: string }[] = [
   { id: 'scenes', layout: 'is-wide', icon: GiMusicalScore, sizes: '' },
   { id: 'chase', layout: 'is-chase', icon: GiRun, sizes: '' },
-  { id: 'liber', layout: 'is-wide', icon: GiSpellBook, sizes: '(min-width: 80rem) 50rem, (min-width: 56rem) 62vw, 92vw' },
-  { id: 'foundry', layout: 'is-right', icon: GiPortal, sizes: '', href: '/docs/foundry-vtt/' }
+  { id: 'liber', layout: 'is-wide', icon: GiSpellBook, sizes: '(min-width: 80rem) 50rem, (min-width: 56rem) 62vw, 92vw' }
 ]
 
 const app = {
@@ -96,6 +96,15 @@ const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
     <link rel="preload" as="image" href="/eye-wide.webp" type="image/webp" media="(min-width: 40.01rem)" fetchpriority="high" />
     <link rel="preload" as="image" href="/eye-tall.webp" type="image/webp" media="(max-width: 40rem)" fetchpriority="high" />
     <link rel="preload" href="/fonts/aon-cari-celtic.woff2" as="font" type="font/woff2" crossorigin />
+    {/* Before the first paint: the page starts in the dark, for the opening of the eye. If the eye does not come in time, everything shows */}
+    <script is:inline>
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches && scrollY === 0 && !location.hash && window.WebGLRenderingContext) {
+        const root = document.documentElement
+        root.classList.add('is-opening')
+        for (const type of ['pointerdown', 'keydown', 'wheel', 'touchmove']) addEventListener(type, () => root.classList.add('is-hurried'), { once: true, passive: true })
+        setTimeout(() => { if (!root.classList.contains('is-opened')) root.classList.remove('is-opening') }, 4500)
+      }
+    </script>
   </Fragment>
 
   <section class="hero">
@@ -104,7 +113,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
         <source media="(max-width: 40rem)" srcset="/eye-tall.webp" type="image/webp" />
         <img src="/eye-wide.webp" alt="" width="1920" height="1080" fetchpriority="high" />
       </picture>
-      <CosmicEye client:idle />
+      <CosmicEye client:load />
       <div class="film" aria-hidden="true"><div class="film-grain"></div><div class="film-vignette"></div></div>
     </div>
     <div class="hero-text">
@@ -143,11 +152,14 @@ const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
       <div class="stage-text">
         <h3>{pillars.sanity.title}</h3>
         <p>{pillars.sanity.text}</p>
-        <ul>{pillars.sanity.points.map((point) => <li>{point}</li>)}</ul>
       </div>
       <WhisperTable client:visible texts={pillars.sanity.whispers} failed={table.failed} />
+      <div class="stage-more">
+        <ul>{pillars.sanity.points.map((point) => <li>{point}</li>)}</ul>
+        <BoutList client:visible texts={pillars.sanity.bouts} failed={table.failed} />
+      </div>
     </article>
-    {spreads.map(({ id, layout, icon, sizes, href }, i) => {
+    {spreads.map(({ id, layout, icon, sizes }, i) => {
       const pillar = pillars[id]
       return (
         <>
@@ -156,12 +168,10 @@ const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
             <div class="pillar-head"><Seal icon={icon} seed={i * 2} isSmall /><h3>{pillar.title}</h3></div>
             <p>{pillar.text}</p>
             <ul>{pillar.points.map((point) => <li>{point}</li>)}</ul>
-            {href && 'link' in pillar && <a class="pillar-link" href={localPath(lang, href)}>{pillar.link}</a>}
           </div>
           <figure>
             {id === 'chase' ? <ChaseLadder client:visible texts={table.chase} hint={pillars.chase.hint} failed={table.failed} />
               : id === 'scenes' ? <SceneScore client:visible texts={pillars.scenes.score} mythos={table.mythos} failed={table.failed} />
-              : id === 'foundry' ? <FoundryBridge client:visible texts={pillars.foundry.bridge} sanity={table.sanity} failed={table.failed} />
               : <div class="shelf"><Shot lang={lang} name="liber" alt={pillars.liber.alt} sizes={sizes} /><AcousticRooms client:visible texts={pillars.liber.rooms} failed={table.failed} /></div>}
           </figure>
         </article>
@@ -178,6 +188,17 @@ const schema = { '@context': 'https://schema.org', '@graph': [app, questions] }
         </>
       )
     })}
+    <article class="foundry">
+      <div class="foundry-head">
+        <img src="/fvtt-community-content.png" alt={pillars.foundry.logo} width="840" height="420" loading="lazy" />
+        <div><h3>{pillars.foundry.title}</h3><p>{pillars.foundry.text}</p></div>
+      </div>
+      <FoundryBridge client:visible texts={pillars.foundry.bridge} sanity={table.sanity} failed={table.failed} />
+      <div class="foundry-foot">
+        <p>{pillars.foundry.more} <a class="pillar-link" href={localPath(lang, '/docs/foundry-vtt/')}>{pillars.foundry.link}</a></p>
+        <small>{pillars.foundry.unofficial}</small>
+      </div>
+    </article>
   </section>
 
   <Faq lang={lang} />

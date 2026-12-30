@@ -1,6 +1,7 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { SANITY_STOPS, sanityThreshold } from '../src/audio/table-rules'
-import { cameraAt, fallAt, sanityAt } from '../src/lib/descent'
+import { RECORD_FRAMES, fallAt, readingOrder, recordFrame, sanityAt } from '../src/lib/descent'
 
 const steps = Array.from({ length: 201 }, (_, i) => i / 200)
 
@@ -17,18 +18,14 @@ describe('the fall', () => {
       expect(steps.filter((step) => fallAt(step) === i).length).toBeGreaterThan(15)
     })
   })
-  it('rises from the needle until it faces the eye', () => {
-    for (const shape of [0.46, 1, 1.6, 2.4]) {
-      const tilts = [0, 1, 2, 3].map((fall) => cameraAt(fall, shape).tilt)
-      expect(tilts).toEqual([...tilts].sort((a, b) => b - a))
-      expect(tilts[3]).toBe(0)
+  it('has every picture of the record, wide and tall', () => {
+    for (let i = 0; i < RECORD_FRAMES; i++) {
+      for (const shape of ['wide', 'tall'] as const) expect(existsSync(`public${recordFrame(shape, i)}`), recordFrame(shape, i)).toBe(true)
     }
   })
-  it('keeps the whole eye on the screen', () => {
-    for (const shape of [0.46, 0.75, 1, 1.6, 2.4]) {
-      const { place, distance, zoom } = cameraAt(3, shape)
-      expect(Math.abs(place[0]) + zoom / distance).toBeLessThan(shape * 1.02)
-      expect(Math.abs(place[1]) + zoom / distance).toBeLessThan(1)
-    }
+  it('reads each picture once, and the whole way before the details', () => {
+    const order = readingOrder(RECORD_FRAMES)
+    expect([...order].sort((a, b) => a - b)).toEqual(Array.from({ length: RECORD_FRAMES }, (_, i) => i))
+    expect(order.slice(0, 6)).toEqual([0, 12, 24, 36, 48, 60])
   })
 })

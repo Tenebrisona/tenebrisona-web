@@ -10,6 +10,9 @@ export const ECLIPSE_AT = 5.3
 /** How long the rest takes when the opening is hurried by a click or was already seen, as after a reload. */
 export const HURRIED_SECONDS = 1
 
+/** The site is read, and not only watched: its opening leaves out the first dark second, and runs faster. */
+export const SITE_OPENING = { startAt: 1, rate: 1.7 }
+
 export interface IntroPose {
   stars: number
   /** Speed of the fall, from 1 down to 0. */

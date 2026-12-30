@@ -174,6 +174,8 @@ export const ptBr: Dictionary = {
         title: 'Perseguição',
         lead: 'Há algo atrás deles. Escolha a que distância.',
         distances: { 5: 'Distante', 4: 'Vantagem', 3: 'Em rota', 2: 'Perto', 1: 'Na nuca' },
+        place: 'Onde é a perseguição',
+        places: { foot: 'A pé', vehicle: 'De carro', underground: 'No subterrâneo', cosmic: 'No cósmico' },
         bpm: '{bpm} BPM',
         distance: 'Distância {distance}',
         escaped: 'Escaparam',
@@ -203,13 +205,27 @@ export const ptBr: Dictionary = {
         title: 'As regras da loucura, no som',
         text: 'O Tenebrisona conhece as regras de Sanidade da 7ª edição. Você clica na perda, e ele acompanha o teste de INT, o total do dia e a média do grupo. Conforme a mesa enlouquece, a música desafina, salta e afunda.',
         points: [
-          'Os 10 surtos de loucura da Tabela VII, cada um com seus sons, até você encerrar.',
+          'Os 10 surtos de loucura da Tabela VII: cada um tem o seu golpe de abertura e o que vem depois, no ritmo dele, até você encerrar.',
           'Sussurros privados: o jogador lê um QR Code, e só o fone dele ouve as vozes.',
           'Funciona no Wi-Fi de casa e, pelo Foundry VTT, para quem joga on-line.'
         ],
+        bouts: {
+          title: 'Ouça os dez surtos da Tabela VII',
+          names: {
+            amnesia: { name: 'Amnésia', heard: 'Uma caixinha de música perde a corda, e a sala afunda.' },
+            psychosomatic: { name: 'Deficiência psicossomática', heard: 'O peito chia, e o coração corre.' },
+            violence: { name: 'Violência', heard: 'Uma cadeira quebra, e alguém afia uma lâmina.' },
+            paranoia: { name: 'Paranoia', heard: 'Uma porta se abre sozinha, e há botas atrás dela.' },
+            significant: { name: 'Pessoa significativa', heard: 'Alguém que você conhece está chorando.' },
+            faint: { name: 'Desmaio', heard: 'Um corpo cai uma vez. Depois, só fôlego e coração.' },
+            flee: { name: 'Fuga em pânico', heard: 'Pés correndo, e nenhum ar.' },
+            hysteria: { name: 'Histeria', heard: 'Um vidro quebra, e a risada não acaba.' },
+            phobia: { name: 'Fobia', heard: 'Um arco raspa numa corda quebrada, e algo arranha a madeira.' },
+            mania: { name: 'Mania', heard: 'O relógio não para, e a caneta também não.' }
+          }
+        },
         whispers: {
           label: 'De quem é o fone que você põe',
-          keeper: 'Guardião',
           start: 'Alguém nesta mesa ouve vozes. Ponha o fone de cada um e descubra quem.',
           calm: '{name}: só a música. Tente outro fone.',
           calmAfter: '{name}: só a música, sem desconfiar de nada.',
@@ -239,8 +255,8 @@ export const ptBr: Dictionary = {
         text: 'As perseguições do capítulo 7 têm locais, obstáculos e dados, e não sobra tempo para uma playlist. Diga a que distância está quem persegue: a trilha acelera, chega perto e dá voltas nos fones.',
         points: [
           'Cinco distâncias, de 108 a 172 batidas por minuto.',
-          'Quatro terrenos: a pé, veículo de 1920, subterrâneo e cósmico.',
-          'Se escaparem, voltam a música e a tensão de antes.'
+          'Quatro terrenos, cada um com as suas gravações: a pé, veículo de 1920, subterrâneo e cósmico.',
+          'Se escaparem, um suspiro, um violoncelo, e voltam a música e a tensão de antes.'
         ],
         hint: 'Toque em uma distância para ouvi-la. Com fones, fica pior.'
       },
@@ -280,21 +296,39 @@ export const ptBr: Dictionary = {
       },
       foundry: {
         title: 'Uma ponte para o Foundry VTT',
-        text: 'Marque a perda na ficha do CoC7 e a música quebra sozinha. Rolagens forçadas, combate, perseguições e mapas também chegam ao app, e os sussurros privados voltam para o navegador do jogador certo.',
-        points: [
-          'Um módulo gratuito para o Foundry 12 a 14, que o próprio app exporta.',
-          'Botões nos seus Journals que tocam uma cena ou começam uma perseguição.',
-          'A ponte só escuta dentro do seu computador, com um token.'
-        ],
+        logo: 'Foundry Virtual Tabletop, conteúdo da comunidade',
+        text: 'O que acontece no seu mapa e nas fichas do CoC7 dispara o som da mesa, e os sussurros privados voltam para o navegador do jogador certo. Experimente aqui: cada ação toca o que o app tocaria.',
         bridge: {
-          sheet: 'Ficha no Foundry VTT',
-          sanity: 'Sanidade',
-          lose: 'Perder {loss} pontos',
-          again: 'Recomeçar',
-          hear: 'Ouvir a música',
-          stop: 'Parar'
+          map: 'Mapa de uma casa antiga no Foundry VTT: uma biblioteca, uma porta e um poço na sala ao lado, com três tokens',
+          hint: 'Escolha uma ação para ver no mapa e ouvir.',
+          heard: 'No Tenebrisona',
+          stop: 'Parar',
+          region: {
+            name: 'Região: sussurro',
+            do: 'Levar Armitage até o poço',
+            undo: 'Trazer Armitage de volta',
+            why: 'Uma Região do mapa dispara um som quando um token entra, sai ou começa o turno nela.',
+            heard: 'Só o fone de Armitage ouve as vozes. Os outros continuam na valsa.',
+            left: 'Armitage saiu da Região, e as vozes sumiram.'
+          },
+          loss: {
+            do: 'Marcar uma perda de {loss} na ficha',
+            undo: 'Devolver a Sanidade',
+            why: 'A carta do chat confirma o que foi enviado e reenvia o surto com outro som.',
+            sanity: 'Sanidade',
+            sent: '✓ Perda enviada ao Tenebrisona'
+          },
+          macro: {
+            do: 'Clicar na macro do Mythos III',
+            undo: 'Clicar na macro de novo',
+            why: 'Arraste Cenas, efeitos, playlists e loops do console do Guardião para a barra de macros ou para um diário.',
+            heard: 'O drone e o coração entram por baixo da música.',
+            left: 'A tensão baixa, e só a música fica.'
+          }
         },
-        link: 'Como conectar'
+        more: 'O módulo é gratuito, para o Foundry VTT 12 a 14, e o próprio app o exporta. As Regiões pedem a versão 13. A ponte só escuta dentro do seu computador, com um token.',
+        link: 'Como conectar',
+        unofficial: 'Módulo da comunidade. O Foundry Virtual Tabletop é da Foundry Gaming, LLC, que não participa do Tenebrisona nem o endossa.'
       }
     },
     faq: {
@@ -321,8 +355,8 @@ export const ptBr: Dictionary = {
   copy: { copy: 'Copiar', copied: 'Copiado', hash: 'Copiar o SHA-256 de {name}' },
 
   voicePreview: {
-    line: 'Meia-noite. Ao meu quarto me recolho. Meu Deus! E este morcego!',
-    source: 'De “O Morcego”, de Augusto dos Anjos (1912). Leitura de Leni para o LibriVox, em domínio público.',
+    line: 'Uma luz raiou súbito pelas fisgas da porta. A porta abriu-se. Entrou uma mulher vestida de negro.',
+    source: 'De “Noite na Taverna”, de Álvares de Azevedo (1855). Leitura de Thiago para o LibriVox, em domínio público.',
     choose: 'Quem fala através dela',
     label: 'Prévia da voz',
     hear: 'Ouvir voz',

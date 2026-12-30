@@ -60,31 +60,74 @@
   .layer > p { width: 12.5rem; }
 }
 
-/* A ponte: a ficha de um lado, o app do outro, e o fio por onde a perda passa */
-.bridge { display: grid; grid-template-columns: minmax(0, 1fr) clamp(2.5rem, 7vw, 6rem) minmax(0, 1.15fr); align-items: center; }
-.bridge > section { display: grid; align-content: space-between; justify-items: start; gap: 1rem; min-height: 19rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.bridge > .bridge-app { border-color: var(--color-brass); }
-.bridge h4 { font-size: 1.375rem; }
-.bridge-value { display: grid; }
-.bridge-value .numeric { color: var(--bridge-tone); font-size: clamp(4rem, 8vw, 6rem); font-weight: 600; line-height: 1; transition: color 600ms; }
-.bridge { --bridge-tone: var(--sanity-normal); }
+/* A ponte: o mapa do Foundry VTT visto de cima, com a carta do chat e a barra de macros, e o que a mesa ouve */
+.foundry { display: grid; gap: 1.75rem clamp(2rem, 4vw, 4rem); margin-bottom: var(--section); }
+.foundry-head { display: grid; gap: 1.25rem clamp(1.5rem, 3vw, 3rem); align-items: center; }
+.foundry-head img { width: clamp(11rem, 20vw, 17rem); height: auto; }
+.foundry-head h3 { font-size: clamp(2.5rem, 5.4vw, 4.75rem); line-height: 1; text-wrap: balance; }
+.foundry-head p { max-width: 44rem; margin-top: 1rem; }
+.foundry-foot { display: grid; gap: 0.5rem 3rem; color: var(--color-bone-dim); }
+.foundry-foot p { max-width: 44rem; }
+.foundry-foot .pillar-link { display: inline; }
+.foundry-foot small { font-size: var(--text-m); }
+@media (min-width: 48rem) { .foundry-head { grid-template-columns: auto minmax(0, 1fr); } }
+
+.bridge { --bridge-tone: var(--sanity-normal); display: grid; gap: 1.25rem clamp(1.5rem, 3vw, 2.5rem); }
 .bridge[data-sanity='stressed'] { --bridge-tone: var(--sanity-stressed); }
 .bridge[data-sanity='broken'] { --bridge-tone: var(--sanity-broken); }
 .bridge[data-sanity='abyss'] { --bridge-tone: var(--sanity-abyss); }
-.bridge-state { display: grid; gap: 0.5rem; }
-.bridge-state strong { color: var(--bridge-tone); font-family: var(--font-display); font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 400; line-height: 1.05; transition: color 600ms 350ms; }
-.bridge-wire { position: relative; height: 2px; background: var(--color-brass); }
-.bridge-wire i { position: absolute; top: 50%; left: 0; width: 0.9rem; height: 0.9rem; margin: -0.45rem; border-radius: 50%; background: var(--bridge-tone); opacity: 0; }
-@media (prefers-reduced-motion: no-preference) { .bridge-wire i { animation: cross 500ms cubic-bezier(0.5, 0, 0.3, 1); } }
-@keyframes cross { 0%, 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
-@media (max-width: 40rem) {
-  .bridge { grid-template-columns: minmax(0, 1fr); }
-  .bridge > section { min-height: 0; }
-  .bridge .button { width: 100%; }
-  .bridge-wire { justify-self: center; width: 2px; height: 2.5rem; }
-  .bridge-wire i { top: 0; left: 50%; }
-  @keyframes cross { 0%, 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+.bridge-map { position: relative; overflow: hidden; aspect-ratio: 8 / 5; border: 1px solid #000; background: #0b0a09; box-shadow: var(--shadow-overlay); color: var(--color-bone-bright); font-size: clamp(0.8125rem, 1.15vw, 1rem); }
+.bridge-map > img:first-child { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* A grade do mapa, na mesma proporção da foto */
+.bridge-map::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0, 0, 0, 0.3) 1px, transparent 1px) 0 0 / 6.25% 100%, linear-gradient(rgba(0, 0, 0, 0.3) 1px, transparent 1px) 0 0 / 100% 10%; pointer-events: none; }
+.bridge-region { position: absolute; top: 20%; left: 68.75%; width: 25%; height: 50%; border: 2px dashed rgba(236, 226, 208, 0.5); background: repeating-linear-gradient(-45deg, rgba(236, 226, 208, 0.1) 0 2px, transparent 2px 12px); transition: border-color 500ms, background-color 500ms; }
+.bridge[data-well] .bridge-region { border-color: var(--aura-depths); background-color: rgba(60, 170, 130, 0.14); }
+.bridge-region b { position: absolute; top: 100%; right: -2px; left: -2px; padding: 0.3rem 0.5rem; background: rgba(9, 7, 6, 0.86); font-weight: 600; line-height: 1.25; }
+.bridge-token { position: absolute; z-index: 1; width: 8.6%; height: auto; filter: drop-shadow(0 0.3rem 0.35rem rgba(0, 0, 0, 0.75)); translate: -50% -50%; }
+.bridge-token[data-token='morgan'] { top: 25%; left: 40.6%; }
+.bridge-token[data-token='rice'] { top: 75%; left: 28.1%; }
+.bridge-token[data-token='armitage'] { z-index: 2; top: 55%; left: 46.9%; transition: left 1400ms cubic-bezier(0.45, 0, 0.3, 1), top 1400ms cubic-bezier(0.45, 0, 0.3, 1); }
+.bridge[data-well] .bridge-token[data-token='armitage'] { top: 45%; left: 71.9%; }
+.bridge-bar { position: absolute; z-index: 3; bottom: 3%; left: 3%; display: flex; gap: 3px; }
+.bridge-bar kbd { display: grid; place-items: center; width: clamp(2.5rem, 5vw, 4rem); aspect-ratio: 1; padding: 0.15rem; border: 1px solid #000; border-radius: 3px; background: rgba(20, 17, 15, 0.88); box-shadow: inset 0 0 0 1px rgba(236, 226, 208, 0.18); color: inherit; font: 600 0.8125rem/1.1 var(--font-ui); text-align: center; }
+.bridge-bar kbd[data-on] { box-shadow: inset 0 0 0 2px var(--sanity-broken); color: var(--sanity-broken); }
+.bridge-card { position: absolute; z-index: 3; top: 4%; right: 2.5%; display: grid; gap: 0.2rem; min-width: 13em; padding: 0.7rem 0.9rem; background: #d9cdb2 url('/grain.png'); box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.7); color: #221a12; line-height: 1.35; }
+.bridge-card b { font-family: var(--font-display); font-size: 1.25em; font-weight: 400; }
+.bridge-card strong { color: inherit; font-size: 1.5em; line-height: 1; }
+.bridge-card s { opacity: 0.75; }
+.bridge-card small { padding-top: 0.35rem; border-top: 1px solid rgba(34, 26, 18, 0.35); font-size: 1em; }
+@media (prefers-reduced-motion: no-preference) { .bridge-card { animation: dealt 320ms var(--ease-out); } }
+@media (prefers-reduced-motion: reduce) { .bridge-token[data-token='armitage'] { transition: none; } }
+@keyframes dealt { from { opacity: 0; translate: 0 -0.75rem; } }
+.bridge-actions { padding: 0; margin: 0; list-style: none; }
+.bridge-actions button { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.9rem; width: 100%; padding: 1rem 0.5rem 1rem 0; border: 0; border-bottom: 1px solid var(--line); background: linear-gradient(to right, transparent, var(--tint)) no-repeat 0 0 / 0 100%; color: var(--color-bone-dim); font-size: var(--text-l); line-height: 1.45; text-align: left; cursor: pointer; transition: background-size 300ms var(--ease-out), border-color var(--time-fast); }
+.bridge-actions button:is(:hover, [data-last]) { background-size: 100% 100%; }
+.bridge-actions button[data-last] { border-color: var(--color-lamp); }
+.bridge-actions svg { margin-top: 0.45rem; color: var(--color-lamp); }
+.bridge-actions strong { display: block; color: var(--color-bone-bright); font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; line-height: 1.2; }
+.bridge-heard { display: grid; gap: 0.75rem; align-content: start; justify-items: start; min-height: 7.5rem; }
+.bridge-heard p { color: var(--color-bone); font-size: 1.1875rem; line-height: 1.45; }
+.bridge-heard b { display: block; color: var(--bridge-tone); font-weight: 600; }
+@media (min-width: 62rem) {
+  .bridge { grid-template: auto 1fr / minmax(0, 12fr) minmax(0, 7fr); }
+  .bridge-map { grid-row: 1 / span 2; align-self: start; }
 }
+@media (max-width: 40rem) {
+  .bridge-map { width: 100vw; margin-left: calc(50% - 50vw); aspect-ratio: 5 / 4; }
+  .bridge-map::after, .bridge-map > img:first-child { inset: 0; }
+  .bridge-token { width: 11%; }
+  .bridge-bar kbd { width: 3.1rem; font-size: 0.75rem; }
+  .bridge-card { padding: 0.5rem 0.7rem; }
+  .bridge-bar kbd:nth-child(n + 3) { display: none; }
+}
+
+/* Onde é a perseguição, e como acaba */
+.ladder-ends { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.ladder-ends .button:disabled { opacity: 0.55; cursor: default; }
+.ladder-places { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 0.75rem; }
+.ladder-places button { min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--color-bone-dim); font-size: var(--text-l); cursor: pointer; transition: color var(--time-fast), border-color var(--time-fast); }
+.ladder-places button:hover { color: var(--color-bone-bright); }
+.ladder-places button[aria-pressed='true'] { border-color: var(--color-lamp); color: var(--color-lamp); font-weight: 600; }
 
 /* A biblioteca, e a mesma valsa em quatro lugares */
 .shelf { display: grid; gap: 1.5rem; align-items: stretch; }

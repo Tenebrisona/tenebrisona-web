@@ -133,6 +133,7 @@ export class Scene {
   private target = { x: 0, y: 0 }
   private introTime = 0
   private introRate = 1
+  private isHurried = false
   private readLevel: () => number = () => 0
   private nextBlink = Infinity
   private lastMove = -Infinity
@@ -149,7 +150,9 @@ export class Scene {
   private callbacks: SceneCallbacks = { onIntroEnd: () => {} }
 
   /** `host` is the element that holds the picture: the pointer is measured from it. */
-  constructor(private readonly host: HTMLElement, { isQuick = false } = {}) {
+  constructor(private readonly host: HTMLElement, { isQuick = false, startAt = 0, rate = 1 } = {}) {
+    this.introTime = startAt
+    this.introRate = rate
     if (isQuick) this.skipIntro()
   }
 
@@ -223,9 +226,10 @@ export class Scene {
   }
 
   skipIntro(): void {
-    if (this.introRate > 1) return
+    if (this.isHurried) return
+    this.isHurried = true
     this.introTime = Math.max(this.introTime, ECLIPSE_AT)
-    this.introRate = Math.max(1, (INTRO_SECONDS - this.introTime) / HURRIED_SECONDS)
+    this.introRate = Math.max(this.introRate, (INTRO_SECONDS - this.introTime) / HURRIED_SECONDS)
   }
 
   /** What the light of the eclipse follows: a level from 0 to 1, read at every frame. */

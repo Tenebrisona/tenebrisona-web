@@ -1,10 +1,10 @@
 import { RecordSkips } from './RecordSkips'
 import { ACOUSTICS, ACOUSTIC_STAGES } from './acoustics'
 import type { AcousticId } from './acoustics'
-import type { ChaseDistance } from './chase.types'
+import type { ChaseDistance, ChaseStyle } from './chase.types'
 import { createLimiter } from './limiter'
-import { CHASE_RECORDED_BPM, playRecording, prepareRecordings } from './recordings'
-import type { RecordingHandle, RecordingId } from './recordings'
+import { CHASE_RECORDED_BPM, CHASE_SOUNDS, playRecording, prepareRecordings } from './recordings'
+import type { BoutId, RecordingHandle, RecordingId } from './recordings'
 import { CHASE_SPOTS, SANITY_SOUNDS, VACUUM_SECONDS, chaseBpm, safeRamp } from './table-rules'
 import type { Bed, MythosLevel, SanityThreshold } from './table-rules'
 import { startOldRecord } from './sounds/record'
@@ -18,7 +18,7 @@ const ECHO_FEEDBACK = 0.45
 const MASTER = 0.9
 const BED_LEVEL: Record<Exclude<Bed, 'none'>, number> = { waltz: 0.95, cosmic: 1 }
 /** How loud each recording is, next to the waltz. */
-const LEVEL = { drone: 0.6, heartbeat: 0.7, hum: 0.12, whispersMid: 0.8, whispersPanic: 0.8, tension: 0.8, success: 0.8, failure: 0.9, chase: 0.8, outcome: 0.85 } as const
+const LEVEL = { drone: 0.6, heartbeat: 0.7, hum: 0.12, whispersMid: 0.8, whispersPanic: 0.8, tension: 0.8, success: 0.8, failure: 0.9, chase: 0.8, outcome: 0.85, bout: 0.9 } as const
 /** The clock and the heart of the tension hurry, up to this speed, in these seconds. */
 const TENSION = { speed: 1.3, seconds: 13 }
 /** Between the silence of a disaster and its blow. */
@@ -79,6 +79,8 @@ export class TableEngine {
   private hum: RecordingHandle | null = null
   private heart: RecordingHandle | null = null
   private chase: Chase | null = null
+  private chaseStyle: ChaseStyle = 'foot'
+  private bout: RecordingHandle | null = null
   private readonly timers = new Set<ReturnType<typeof setTimeout>>()
 
   constructor(readonly ctx: AudioContext) {
@@ -238,6 +240,20 @@ export class TableEngine {
     this.later(() => this.ramp(this.duck.gain, 1, 6), DISASTER_MUSIC_WAIT_MS)
   }
 
+  /** Another place, with its own pulse and pursuer. It holds from the next `setChase` on. */
+  setChaseStyle(style: ChaseStyle): void {
+    if (style === this.chaseStyle) return
+    this.endChase(null)
+    this.chaseStyle = style
+  }
+
+  /** One bout of madness at a time, over the music. */
+  playBout(id: BoutId, onEnd: () => void): void {
+    this.bout?.stop(0.2)
+    this.bout = this.record(`bout${id[0].toUpperCase()}${id.slice(1)}` as RecordingId, this.gate, LEVEL.bout)
+    this.bout.onEnd = onEnd
+  }
+
   setChase(distance: ChaseDistance): void {
     const speed = chaseBpm(distance) / CHASE_RECORDED_BPM
     if (this.chase) {
@@ -245,7 +261,7 @@ export class TableEngine {
       this.chase.pursuer.setSpeed(speed, 1)
     } else {
       this.chase = this.startChase(speed)
-      void this.prepare(['escape', 'caught'])
+      void this.prepare(['escape', CHASE_SOUNDS[this.chaseStyle].caught])
     }
     const { pulse, pursuer, width, turn } = CHASE_SPOTS[distance]
     const { chase } = this
@@ -269,7 +285,7 @@ export class TableEngine {
     setTimeout(() => chase.nodes.forEach((node) => node.disconnect()), fade * 1000 + 1500)
     this.ramp(this.bass.gain, 0, 1)
     if (outcome === 'escaped') this.record('escape', this.gate, LEVEL.outcome)
-    if (outcome === 'caught') this.record('caught', this.gate, LEVEL.outcome)
+    if (outcome === 'caught') this.record(CHASE_SOUNDS[this.chaseStyle].caught, this.gate, LEVEL.outcome)
   }
 
   setMuted(isMuted: boolean): void {
@@ -289,7 +305,7 @@ export class TableEngine {
     this.ramp(this.master.gain, 0, 0.25)
     await new Promise((resolve) => setTimeout(resolve, 320))
     this.skips.stop()
-    const sounds = [...(this.bed?.handles ?? []), this.whispers, this.privateWhispers, this.omen, this.encounter, this.hum, this.heart, this.chase?.pulse, this.chase?.pursuer]
+    const sounds = [...(this.bed?.handles ?? []), this.whispers, this.privateWhispers, this.omen, this.encounter, this.hum, this.heart, this.bout, this.chase?.pulse, this.chase?.pursuer]
     for (const sound of sounds) sound?.stop(0)
     this.chase?.orbit.stop()
     this.swing.stop()
@@ -316,8 +332,8 @@ export class TableEngine {
     pulseTone.connect(pulseLevel).connect(this.gate)
     pursuerTone.connect(pursuerLevel).connect(panner).connect(this.gate)
     return {
-      pulse: playRecording(ctx, pulseTone, 'chasePulse', { level: LEVEL.chase, speed }),
-      pursuer: playRecording(ctx, pursuerTone, 'chasePursuer', { level: LEVEL.chase, speed }),
+      pulse: playRecording(ctx, pulseTone, CHASE_SOUNDS[this.chaseStyle].pulse, { level: LEVEL.chase, speed }),
+      pursuer: playRecording(ctx, pursuerTone, CHASE_SOUNDS[this.chaseStyle].pursuer, { level: LEVEL.chase, speed }),
       pulseTone, pulseLevel, pursuerTone, pursuerLevel, orbit, width,
       nodes: [pulseTone, pulseLevel, pursuerTone, pursuerLevel, panner, orbit, width]
     }

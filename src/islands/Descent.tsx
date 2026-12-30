@@ -7,8 +7,8 @@ import type { TableEngine } from '../audio/TableEngine'
 import { SANITY_STOPS, sanityThreshold } from '../audio/table-rules'
 import type { SanityThreshold } from '../audio/table-rules'
 import type { Dictionary } from '../i18n/en'
-import { fallAt, sanityAt } from '../lib/descent'
-import { createRecordRenderer } from './record-renderer'
+import { fallAt, recordFrame, sanityAt } from '../lib/descent'
+import { createRecordFilm } from './record-film'
 
 interface Props {
   texts: Dictionary['home']['descent']
@@ -18,13 +18,12 @@ interface Props {
 
 /** The same question of home.css. Without it, the four states are a list, and nothing moves. */
 const MOVES = '(prefers-reduced-motion: no-preference) and (min-height: 34rem)'
-/** Turns in a second: 33 1/3 a minute, slowed down to be read as a record and not as a fan. */
-const SPEED = 0.18
 
-/** The promise of the app, seen and heard: the page falls, the Sanity falls with it, and the record becomes the eye. */
+/** The promise of the app, seen and heard: the page falls, the Sanity falls with it, and the record breaks until something looks back. */
 export default function Descent({ texts, sanity, failed }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const sceneRef = useRef<HTMLDivElement>(null)
+  const filmRef = useRef<HTMLCanvasElement>(null)
   const countRef = useRef<HTMLSpanElement>(null)
   const engineRef = useRef<TableEngine | null>(null)
   const turnRef = useRef<Turn | null>(null)
@@ -49,39 +48,25 @@ export default function Descent({ texts, sanity, failed }: Props) {
     let undo = () => {}
 
     const start = () => {
-      const pose = { time: 0, turn: 0, fall: 0, gaze: { x: 0, y: 0 } }
+      const canvas = filmRef.current!
+      const film = createRecordFilm(canvas, () => scene.classList.add('is-awake'))
       const pointer = { x: 0, y: 0 }
-      let record: ReturnType<typeof createRecordRenderer> | null = null
-      let isGone = false
-
-      const resize = () => record?.resize(scene.clientWidth, scene.clientHeight)
-      const emblem = new Image()
-      emblem.src = '/emblem.webp'
-      emblem.decode().then(() => {
-        if (isGone) return
-        record = createRecordRenderer(emblem)
-        scene.prepend(record.canvas)
-        resize()
-        record.draw(pose)
-        scene.classList.add('is-awake')
-        record.canvas.addEventListener('webglcontextlost', () => scene.classList.remove('is-awake'))
-      }).catch(() => {
-        // No WebGL: the still record of the page stays
-      })
+      const drift = { x: 0, y: 0 }
+      let progress = 0
 
       const loop = createFrameLoop((dt) => {
         const { top, height } = root.getBoundingClientRect()
-        const goal = fallAt(-top / Math.max(1, height - innerHeight))
-        pose.fall += (goal - pose.fall) * (1 - Math.exp(-dt / 0.14))
-        pose.time += dt
-        // A broken record drags, and the eye does not turn at all
-        pose.turn += dt * SPEED * Math.PI * 2 * Math.max(0, 1 - pose.fall / 2.9)
-        const eased = 1 - Math.exp(-dt / 0.16)
-        pose.gaze.x += (pointer.x - pose.gaze.x) * eased
-        pose.gaze.y += (pointer.y - pose.gaze.y) * eased
-        record?.draw(pose)
+        const goal = Math.min(1, Math.max(0, -top / Math.max(1, height - innerHeight)))
+        progress += (goal - progress) * (1 - Math.exp(-dt / 0.12))
+        if (Math.abs(goal - progress) < 0.0005) progress = goal
+        film.draw(progress)
+        // Whoever looks leans a little, and the lamp is never still
+        const eased = 1 - Math.exp(-dt / 0.3)
+        drift.x += (pointer.x - drift.x) * eased
+        drift.y += (pointer.y - drift.y) * eased
+        canvas.style.transform = `translate3d(${(-drift.x * 12).toFixed(2)}px, ${(-drift.y * 9).toFixed(2)}px, 0) scale(1.03)`
 
-        const average = sanityAt(pose.fall)
+        const average = sanityAt(fallAt(progress))
         countRef.current!.textContent = String(average)
         const next = sanityThreshold(average)
         if (next === thresholdRef.current) return
@@ -90,6 +75,14 @@ export default function Descent({ texts, sanity, failed }: Props) {
         engineRef.current?.setSanity(next)
       })
 
+      const resizing = new ResizeObserver(() => film.resize(scene.clientWidth, scene.clientHeight))
+      // The film is read one screen before it is seen
+      const nearing = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return
+        nearing.disconnect()
+        resizing.observe(scene)
+      }, { rootMargin: '100% 0px' })
+      nearing.observe(root)
       const seeing = new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting) loop.start()
         else {
@@ -98,25 +91,22 @@ export default function Descent({ texts, sanity, failed }: Props) {
         }
       })
       seeing.observe(root)
-      const resizing = new ResizeObserver(resize)
-      resizing.observe(scene)
       const follow = (e: PointerEvent) => {
+        if (e.pointerType !== 'mouse') return
         const { left, top, width, height } = scene.getBoundingClientRect()
-        const clamp = (value: number) => Math.min(1, Math.max(-1, value))
-        pointer.x = clamp((e.clientX - left - width / 2) / width)
-        pointer.y = clamp((e.clientY - top - height / 2) / height)
+        pointer.x = ((e.clientX - left) / width) * 2 - 1
+        pointer.y = ((e.clientY - top) / height) * 2 - 1
       }
       root.addEventListener('pointermove', follow)
 
       undo = () => {
-        isGone = true
         loop.stop()
+        nearing.disconnect()
         seeing.disconnect()
         resizing.disconnect()
         root.removeEventListener('pointermove', follow)
         scene.classList.remove('is-awake')
-        record?.canvas.remove()
-        record?.destroy()
+        film.destroy()
       }
     }
 
@@ -163,7 +153,11 @@ export default function Descent({ texts, sanity, failed }: Props) {
     <div className="descent" ref={rootRef} data-sanity={threshold}>
       <div className="descent-view">
         <div className="descent-scene" ref={sceneRef} aria-hidden="true">
-          <span className="record-still"><img src="/emblem.webp" alt="" width="256" height="256" loading="lazy" /></span>
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcSet={recordFrame('tall', 0)} type="image/webp" />
+            <img src={recordFrame('wide', 0)} alt="" width="1440" height="900" loading="lazy" decoding="async" />
+          </picture>
+          <canvas ref={filmRef}></canvas>
         </div>
         <div className="descent-head">
           <h2 id="descent-title">{texts.title}</h2>

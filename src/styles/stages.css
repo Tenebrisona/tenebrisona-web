@@ -5,89 +5,84 @@
 .stage-text p { max-width: 36rem; }
 .stage ul { padding: 0; margin: 0; list-style: none; }
 
-/* A loucura: a mesa vista de cima, na luz do lampião */
-.is-madness { display: grid; gap: 1.5rem; align-items: center; }
-.is-madness .stage-text > p { margin-top: 1.25rem; }
-.is-madness ul { display: grid; gap: 0.9rem; margin-top: 1.75rem; }
-.is-madness ul li { max-width: 32rem; padding-top: 0.9rem; border-top: 1px solid var(--line-soft); color: var(--color-bone-dim); line-height: 1.45; }
+/* A loucura: a mesa inteira na luz do lampião. A imagem é escura à esquerda, onde fica o texto */
+.is-madness { --bleed: calc(50% - 50vw); }
+.whispers-table { position: relative; }
+.whispers-views { position: absolute; inset: 0; overflow: hidden; }
+.whispers-views picture { position: absolute; inset: 0; opacity: 0; transition: opacity 900ms ease-in-out; }
+.whispers-views picture[data-on] { opacity: 1; }
+.whispers-views img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* A chama respira por cima da foto */
+.whispers-flame { position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 176, 92, 0.2), rgba(255, 150, 70, 0.07) 45%, transparent); mix-blend-mode: screen; translate: -50% -50%; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .whispers-flame { animation: flame 3.7s ease-in-out infinite alternate; }
+  .whispers[data-haunted] .whispers-views picture[data-on] img { animation: loom 7s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) { .whispers-views picture { transition: none; } }
+@keyframes flame { 0% { opacity: 0.55; } 23% { opacity: 0.9; } 31% { opacity: 0.7; } 58% { opacity: 1; } 74% { opacity: 0.8; } 100% { opacity: 0.95; } }
+@keyframes loom { to { scale: 1.018; } }
+
+/* O lugar de cada um é o botão, e o nome fica junto dele */
+.whispers-seat { position: absolute; display: grid; align-items: end; justify-items: center; padding: 0; border: 0; background: none; color: var(--color-bone-bright); font-size: var(--text-l); translate: -50% -50%; cursor: pointer; }
+.whispers-seat > span { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.25rem; padding: 0.2rem 0.75rem; border-bottom: 1px solid var(--color-brass); background: rgba(9, 7, 6, 0.82); line-height: 1.2; white-space: nowrap; transition: color var(--time-fast), border-color var(--time-fast), background-color var(--time-fast); }
+.whispers-seat svg { width: 1.1em; height: 1.1em; color: var(--color-lamp); }
+.whispers-seat:hover > span { background: rgba(38, 26, 17, 0.94); }
+.whispers-seat[aria-pressed='true'] > span { border-bottom-width: 3px; border-color: var(--color-lamp); color: var(--color-lamp); }
+.whispers[data-haunted] .whispers-seat[aria-pressed='true'] > span { border-color: var(--aura-depths); color: var(--aura-depths); }
+.whispers[data-haunted] .whispers-seat[aria-pressed='true'] svg { color: inherit; }
+.whispers-line { min-height: 2.7em; color: var(--color-bone-bright); font-family: var(--font-display); font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.3; text-wrap: balance; }
+.whispers-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; min-height: 2.75rem; margin-top: 0.75rem; }
+.whispers-told [role='alert'] { margin-top: 0.75rem; color: var(--danger-text); }
+
 @media (min-width: 60rem) {
-  .is-madness { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(1rem, 3vw, 3rem); }
-  .is-madness .whispers { margin-right: calc(-1 * var(--gutter)); }
+  .is-madness { display: grid; }
+  .is-madness .whispers { display: grid; grid-area: 1 / 1; isolation: isolate; }
+  .is-madness .whispers-table { grid-area: 1 / 1; z-index: -1; width: 100vw; margin-left: var(--bleed); aspect-ratio: 8 / 5; }
+  /* Numa tela muito larga a foto para de crescer, e as bordas somem no escuro da página */
+  .is-madness .whispers-views { mask-image: linear-gradient(transparent, #000 12% 86%, transparent); }
+  .is-madness .stage-text { grid-area: 1 / 1; z-index: 1; align-self: start; width: min(36%, 29rem); padding-top: clamp(3rem, 7vw, 8rem); pointer-events: none; }
+  .is-madness .stage-text > p { margin-top: 1.25rem; text-shadow: 0 0 1rem var(--backdrop), 0 0 0.4rem var(--backdrop); }
+  .is-madness .whispers-told { grid-area: 1 / 1; z-index: 1; align-self: end; width: min(32%, 27rem); padding-bottom: clamp(4rem, 9vw, 9rem); text-shadow: 0 0 1rem var(--backdrop); }
+  /* O texto fica sobre a foto: à esquerda ela escurece, para os tentáculos não disputarem com a leitura */
+  .whispers-views::after { content: ''; position: absolute; inset: 0 60% 0 0; background: linear-gradient(to right, var(--backdrop) 25%, transparent); opacity: 0.8; }
+  .whispers-flame { top: 21%; left: 58.7%; }
+  .whispers-seat { width: 17%; height: 25%; }
+  .whispers-seat[data-seat='left'] { top: 57%; left: 46%; }
+  .whispers-seat[data-seat='far'] { top: 34%; left: 72.5%; align-items: start; height: 27%; }
+  .whispers-seat[data-seat='right'] { top: 60%; left: 88%; }
+  .is-madness .stage-more { position: relative; z-index: 1; margin-top: clamp(-5rem, -4vw, -2rem); }
+}
+/* Entre as duas medidas a foto é baixa demais para dois textos: a fala desce */
+@media (min-width: 60rem) and (max-width: 74.99rem) {
+  .is-madness .whispers-told { grid-area: 2 / 1; width: auto; padding-bottom: 5rem; }
 }
 @media (max-width: 59.99rem) {
-  .is-madness .stage-text { display: contents; }
-  .is-madness .whispers { order: 1; }
-  .is-madness ul { order: 2; margin-top: 0.5rem; }
+  .is-madness .stage-text > p { margin-top: 1rem; }
+  .whispers-table { width: 100vw; margin: 1rem 0 0 var(--bleed); aspect-ratio: 4 / 5; }
+  .whispers-views { mask-image: linear-gradient(transparent, #000 8% 88%, transparent); }
+  .whispers-flame { top: 26%; left: 38%; width: 90%; }
+  .whispers-seat { width: 32%; height: 20%; font-size: var(--text-m); }
+  .whispers-seat > span { min-height: 2.25rem; padding-inline: 0.5rem; }
+  .whispers-seat[data-seat='left'] { top: 57%; left: 19%; }
+  .whispers-seat[data-seat='far'] { top: 34%; left: 62%; align-items: start; height: 28%; }
+  .whispers-seat[data-seat='right'] { top: 58%; left: 81%; }
+  .is-madness .stage-more { margin-top: 2.5rem; }
 }
 
-.whispers { display: grid; justify-items: center; }
-.whispers-table { position: relative; width: 100%; max-width: 60rem; aspect-ratio: 92 / 81; }
-.whispers-table svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 12% 88%, transparent), linear-gradient(transparent, #000 8% 94%, transparent); mask-composite: intersect; }
-.wt-floor { stroke: #0d0805; stroke-width: 2.5; }
-.wt-rug { fill: none; stroke: #7d4a2c; opacity: 0.6; }
-.wt-planks { stroke: #1c0f07; stroke-width: 1.6; opacity: 0.8; }
-.wt-edge { fill: none; stroke: #a8794a; stroke-width: 2; }
-.wt-paper > g > path:first-child { fill: #d9c7a3; stroke: #7d6a4b; stroke-width: 0.6; filter: drop-shadow(1px 3px 2px rgba(0, 0, 0, 0.5)); }
-.wt-ink { fill: none; stroke: #4d3a25; stroke-width: 1.7; opacity: 0.75; }
-.wt-dice path { fill: #7c2417; stroke: #dd9a6d; stroke-width: 1.2; stroke-linejoin: round; }
-.wt-dice path:nth-child(even) { fill: none; }
-.wt-screen path { fill: none; stroke: #0f0a07; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
-.wt-brass { fill: none; stroke: var(--color-brass-bright); }
-.wt-glow { mix-blend-mode: screen; }
-.wt-brim { fill: none; stroke: rgba(236, 226, 208, 0.22); stroke-width: 1.2; }
-.wt-shine { fill: rgba(236, 226, 208, 0.2); }
-.wt-strands { fill: none; stroke: #675c4d; stroke-width: 1.3; opacity: 0.7; }
-.wt-sleeve { fill: none; stroke: #59442f; stroke-width: 21; stroke-linecap: round; }
-.wt-hand { fill: #b98e68; }
-.wt-phones path { fill: none; stroke: #0c0a09; stroke-width: 7; stroke-linecap: round; transition: stroke 400ms; }
-.wt-phones rect { fill: #0c0a09; stroke: var(--color-brass); stroke-width: 1.6; transition: fill 400ms; }
-.wt-person[data-on] .wt-phones path { stroke: var(--color-lamp); }
-.wt-person[data-on] .wt-phones rect { fill: var(--color-lamp); }
-.whispers[data-haunted] .wt-person[data-on] .wt-phones path { stroke: var(--aura-depths); }
-.whispers[data-haunted] .wt-person[data-on] .wt-phones rect { fill: var(--aura-depths); }
-
-/* A sombra: humana, até deixar de ser */
-.wt-tentacles { transition: opacity 900ms; }
-.wt-tentacles { opacity: 0; fill: #020405; stroke: rgba(95, 211, 172, 0.5); stroke-width: 1.4; }
-.wt-tentacles path { scale: 0.25; transition: scale 1600ms var(--ease-out); transition-delay: calc(var(--t) * 60ms); }
-.wt-shadow[data-on] .wt-tentacles { opacity: 1; }
-.wt-shadow[data-on] .wt-tentacles path { scale: 1; }
-.wt-night { transition: transform 1100ms var(--ease-out); }
-.whispers[data-listening] .wt-glow, .whispers[data-listening] .wt-flame { opacity: 0.75; }
-.wt-murmur text { fill: var(--aura-depths); font: italic 1.3125rem var(--font-display); }
-.wt-cold { mix-blend-mode: color; opacity: 0; transition: opacity 1200ms; pointer-events: none; }
-.whispers[data-haunted] .wt-cold { opacity: 0.5; }
-@media (prefers-reduced-motion: no-preference) {
-  .whispers[data-haunted] .wt-shadow[data-on] .wt-tentacles path { animation: writhe calc(4.2s + var(--t) * 0.7s) ease-in-out calc(var(--t) * -1.3s) infinite alternate; }
-  .wt-murmur { animation: murmur-turn 46s linear infinite, murmur-in 900ms ease-out; }
-  .wt-flame { animation: flame 3.1s ease-in-out infinite alternate; }
-}
-@media (prefers-reduced-motion: reduce) { .wt-night, .wt-tentacles, .wt-tentacles path, .wt-cold { transition: none; } }
-@keyframes writhe { from { rotate: -7deg; } to { rotate: 8deg; } }
-@keyframes murmur-turn { to { rotate: -360deg; } }
-@keyframes murmur-in { from { opacity: 0; } }
-@keyframes flame { 40% { opacity: 0.85; } to { opacity: 0.95; scale: 1.1; } }
-
-/* Cada pessoa inteira é o botão, e o nome fica na etiqueta */
-.whispers-seat { position: absolute; display: grid; align-items: end; justify-items: center; width: 27%; height: 31%; padding: 0; border: 0; background: none; color: var(--color-bone); font-size: var(--text-l); translate: -50% -50%; cursor: pointer; }
-.whispers-seat > span { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2rem; padding: 0.15rem 0.7rem; border: 1px solid var(--line-control); border-radius: var(--radius-s); background: rgba(16, 13, 11, 0.88); line-height: 1.2; white-space: nowrap; transition: color var(--time-fast), border-color var(--time-fast); }
-.whispers-seat svg { position: static; width: 1.1em; height: 1.1em; mask: none; color: var(--color-brass); }
-.whispers-seat[data-seat='0'] { top: 62%; left: 20.4%; }
-.whispers-seat[data-seat='1'] { top: 26%; left: 50%; align-items: start; height: 33%; }
-.whispers-seat[data-seat='2'] { top: 62%; left: 79.6%; }
-.whispers-seat:hover > span { border-color: var(--color-brass); color: var(--color-bone-bright); }
-.whispers-seat[aria-pressed='true'] > span { border-color: var(--color-lamp); color: var(--color-lamp); }
-.whispers[data-haunted] .whispers-seat[aria-pressed='true'] > span { border-color: var(--aura-depths); color: var(--aura-depths); }
-.whispers-keeper { position: absolute; top: 95.5%; left: 50%; color: var(--color-bone-dim); font-size: var(--text-m); translate: -50% -50%; }
-.whispers-line { min-height: 2.7em; max-width: 34rem; margin-top: 0.75rem; color: var(--color-bone-bright); font-family: var(--font-display); font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.3; text-align: center; text-wrap: balance; }
-.whispers-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; min-height: 2.75rem; margin-top: 0.5rem; }
-@media (max-width: 40rem) {
-  .whispers { margin-inline: calc(-1 * var(--gutter)); }
-  .whispers-line { padding-inline: var(--gutter); }
-  .whispers-seat { width: 32%; font-size: var(--text-m); }
-  .whispers-seat > span { padding-inline: 0.45rem; }
-  @media (max-width: 23rem) { .whispers-seat svg { display: none; } }
-}
+/* Os dez surtos: uma lista para ler e ouvir, como a tabela do livro */
+.stage-more { display: grid; gap: 2rem clamp(2rem, 5vw, 5rem); align-items: start; }
+.stage-more > ul { display: grid; gap: 1rem; color: var(--color-bone-dim); line-height: 1.5; }
+.bouts h4 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; }
+.bouts ol { margin: 1rem 0 0; padding: 0; columns: 19rem 2; column-gap: clamp(1.5rem, 3vw, 3rem); list-style: none; }
+.bouts li { break-inside: avoid; }
+.bouts button { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; width: 100%; min-height: 2.75rem; padding: 0.55rem 0; border: 0; border-bottom: 1px solid var(--line-soft); background: none; color: var(--color-bone-dim); font-size: var(--text-m); line-height: 1.4; text-align: left; cursor: pointer; transition: color var(--time-fast), border-color var(--time-fast); }
+.bouts button svg { align-self: center; color: var(--color-brass); }
+.bouts strong { margin-right: 0.35rem; color: var(--color-bone-bright); font-family: var(--font-display); font-size: 1.25rem; font-weight: 400; }
+.bouts button:hover { border-color: var(--color-brass); color: var(--color-bone); }
+.bouts button[aria-pressed='true'] { border-color: var(--color-lamp); color: var(--color-bone); }
+.bouts button[aria-pressed='true'] :is(svg, strong) { color: var(--color-lamp); }
+.bouts [role='alert'] { margin-top: 0.75rem; color: var(--danger-text); }
+@media (min-width: 60rem) { .stage-more { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
 
 /* A voz: a frase em cima da água, e embaixo dela o que responde */
 .is-voice { padding-block: clamp(4rem, 9vw, 8rem) clamp(2rem, 5vw, 4rem); }

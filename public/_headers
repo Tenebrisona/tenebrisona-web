@@ -13,6 +13,10 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Os nomes não mudam quando a imagem muda: uma semana, e não para sempre
+/scenes/*
+  Cache-Control: public, max-age=604800
+
 /voices/*
   Content-Disposition: attachment
 

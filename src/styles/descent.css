@@ -1,13 +1,13 @@
-/* A queda: o disco enlouquece com a Sanidade, até virar o olho.
+/* A queda: o disco entorta e racha com a Sanidade, até o que estava embaixo dele abrir o olho.
    Sem movimento, sem JavaScript ou em janela baixa, é só uma lista ao lado de um disco parado. */
 .descent { position: relative; }
 .descent-view { position: relative; isolation: isolate; display: grid; gap: 2rem clamp(1.5rem, 5vw, 5rem); align-items: center; padding: var(--section) max(var(--gutter), 50% - 41rem); }
 .descent-head h2 { max-width: 12ch; font-size: clamp(2.5rem, 6.4vw, 6rem); line-height: 0.98; text-wrap: balance; }
 .descent-head p { max-width: 24rem; margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.45; }
 
-.record-still { display: grid; place-items: center; }
-.record-still::before { content: ''; grid-area: 1 / 1; width: min(100%, 34rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle closest-side, #24170d 35%, var(--color-brass) 35.5% 36%, transparent 36.5%), conic-gradient(from 20deg, transparent, rgba(230, 189, 125, 0.3) 8%, transparent 16% 50%, rgba(230, 189, 125, 0.3) 58%, transparent 66%), repeating-radial-gradient(circle closest-side, #0d0b0a 0 0.6%, #191512 1.1%, #0d0b0a 1.6%); box-shadow: var(--shadow-overlay); }
-.record-still img { grid-area: 1 / 1; width: 7rem; }
+.descent-scene picture { display: block; }
+.descent-scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; }
+.descent-scene canvas { display: none; }
 
 .descent-count { display: none; }
 .descent-state ol { display: grid; gap: 1.25rem; padding: 0; margin: 0 0 1.75rem; list-style: none; }
@@ -16,7 +16,7 @@
 .descent-state li p { max-width: 26rem; margin-top: 0.3rem; font-size: 1.1875rem; line-height: 1.45; }
 .descent-state [role='alert'] { margin-top: 0.75rem; color: var(--danger-text); }
 .hear-fall { min-height: 3.25rem; padding-inline: 1.5rem; }
-@media (max-width: 55.99rem) { .descent-head { order: -1; } .record-still::before { width: min(70%, 20rem); } .record-still img { width: 4rem; } }
+@media (max-width: 55.99rem) { .descent-head { order: -1; } .descent-scene { margin-inline: calc(-1 * var(--gutter)); } .descent-scene picture { max-height: 26rem; overflow: hidden; } }
 @media (min-width: 56rem) {
   .descent-view { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .descent-scene { grid-row: 1 / span 2; grid-column: 2; }
@@ -29,10 +29,10 @@
   .descent { height: 420svh; }
   .descent-view { position: sticky; top: 0; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; height: 100svh; padding-block: clamp(6rem, 15svh, 9.5rem) clamp(1.25rem, 6svh, 4rem); overflow: hidden; }
   .descent-scene { position: absolute; z-index: -1; inset: 0; grid-area: auto; mask-image: linear-gradient(transparent, #000 14% 90%, transparent); }
-  .descent-scene > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .descent-scene canvas { opacity: 0; transition: opacity 600ms ease-out; }
+  .descent-scene { margin: 0; }
+  .descent-scene > * { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; }
+  .descent-scene canvas { display: block; opacity: 0; transform: scale(1.03); transition: opacity 500ms ease-out; }
   .descent-scene.is-awake canvas { opacity: 1; }
-  .descent-scene.is-awake .record-still { visibility: hidden; }
   /* O texto se lê até com o olho atrás dele */
   .descent-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(4, 9, 10, 0.88), rgba(4, 9, 10, 0.5) 32%, transparent 55%); }
   .descent-head { grid-row: 1; grid-column: 1; align-self: start; }
